@@ -25,7 +25,7 @@ function deleteJoinRows(email) {
 }
 
 test('empty submit shows every required error', async ({ page }) => {
-  await page.goto('/join')
+  await page.goto('/club/join')
   await page.getByRole('button', { name: 'Envoyer ma demande' }).click()
 
   await expect(page.getByText('Ton nom est trop court (2 caractères minimum).')).toBeVisible()
@@ -36,7 +36,7 @@ test('empty submit shows every required error', async ({ page }) => {
 })
 
 test('invalid email is rejected', async ({ page }) => {
-  await page.goto('/join')
+  await page.goto('/club/join')
   await page.locator('#join-name').fill('Étudiant Test')
   await page.locator('#join-email').fill('pas-un-email')
   await page.getByRole('button', { name: 'Envoyer ma demande' }).click()
@@ -47,7 +47,7 @@ test('invalid email is rejected', async ({ page }) => {
 
 test('valid request is saved and reaches the success state', async ({ page }, testInfo) => {
   const email = `etudiant-${testInfo.project.name}@nextgen.test`
-  await page.goto('/join')
+  await page.goto('/club/join')
 
   const storage = await page.locator('form').getAttribute('data-storage')
   test.skip(storage !== 'local', 'Supabase is configured; the local SQLite test does not apply')
@@ -85,7 +85,7 @@ test('valid request is saved and reaches the success state', async ({ page }, te
 })
 
 test('message length is capped at 1000 characters', async ({ page }) => {
-  await page.goto('/join')
+  await page.goto('/club/join')
   await page.locator('#join-name').fill('Étudiant Test')
   await page.locator('#join-email').fill('etudiant@example.com')
   await page.locator('#join-track-design').check({ force: true })

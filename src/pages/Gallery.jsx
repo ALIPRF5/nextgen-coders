@@ -36,7 +36,7 @@ export default function Gallery() {
 
   return (
     <>
-      <Seo page="gallery" path="/gallery" />
+      <Seo page="gallery" path="/club/gallery" />
 
       <PageHeader
         eyebrow={t.gallery.eyebrow}

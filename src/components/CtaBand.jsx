@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n'
 import { ArrowRight, SparkleIcon } from './icons'
 
-export default function CtaBand({ eyebrow, title, text, to = '/join', label, children }) {
+export default function CtaBand({ eyebrow, title, text, to = '/club/join', label, children }) {
   const { t } = useI18n()
 
   return (

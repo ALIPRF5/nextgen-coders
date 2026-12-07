@@ -14,7 +14,7 @@ export default function Events() {
 
   return (
     <>
-      <Seo page="events" path="/events" />
+      <Seo page="events" path="/club/events" />
 
       <PageHeader
         eyebrow={t.events.eyebrow}

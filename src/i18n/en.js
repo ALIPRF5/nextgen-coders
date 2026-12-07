@@ -40,6 +40,36 @@ export default {
       description:
         'Contact NEXTGEN CODERS, the coding club of EST Laayoune: Instagram, email and location.',
     },
+    landing: {
+      title: 'NEXTGEN CODERS — The club & the start-up · EST Laayoune',
+      description:
+        'The NEXTGEN CODERS portal: the student club and the start-up, two websites under one identity at EST Laayoune.',
+    },
+    startupHome: {
+      title: 'Start-up — NEXTGEN CODERS · Web, AI & automation',
+      description:
+        'The NEXTGEN CODERS start-up builds websites, applications and automations for organisations.',
+    },
+    startupServices: {
+      title: 'Services — NEXTGEN CODERS Start-up',
+      description:
+        'Websites, applications, AI, automation, cybersecurity, embedded systems and design: the services of the NEXTGEN CODERS start-up.',
+    },
+    startupProjects: {
+      title: 'Projects — NEXTGEN CODERS Start-up',
+      description:
+        'Projects delivered by the NEXTGEN CODERS team, and the slots reserved for upcoming references.',
+    },
+    startupFounders: {
+      title: 'Founders — NEXTGEN CODERS Start-up',
+      description:
+        'The team behind NEXTGEN CODERS: the club board, which also carries the start-up projects.',
+    },
+    startupContact: {
+      title: 'Contact — NEXTGEN CODERS Start-up',
+      description:
+        'Talk to the NEXTGEN CODERS start-up about your project: email, Instagram, form and address at EST Laayoune.',
+    },
     notFound: {
       title: 'Page not found — NEXTGEN CODERS',
       description: 'This page does not exist on the NEXTGEN CODERS website.',
@@ -76,6 +106,10 @@ export default {
     backHome: 'Back home',
     school: 'EST Laayoune',
     location: 'EST Laayoune · Morocco',
+    portal: 'Portal home',
+    clubSite: 'Club website',
+    startupSite: 'Start-up website',
+    backToPortal: 'Back to the portal',
   },
 
   home: {
@@ -125,6 +159,35 @@ export default {
     ctaEyebrow: 'What comes next',
     ctaTitle: 'Ready to build with us?',
     ctaText: "You don't need to be an expert. You just need to want to make things.",
+  },
+
+  landing: {
+    eyebrow: 'NEXTGEN CODERS · EST Laayoune',
+    title: 'Two doors. One ambition.',
+    lead: 'NEXTGEN CODERS is a student club that learns by building, and a team that puts that experience to work on real projects. Pick your entrance.',
+    selectorLabel: 'Choose a website',
+    club: {
+      number: '01',
+      kicker: 'The student club',
+      title: 'The Club',
+      text: 'Five tracks, workshops, hackathons and a community of students going from idea to project.',
+      points: ['5 tech tracks', 'Workshops & hackathons', 'Join the club'],
+      cta: 'Enter the club website',
+      alt: 'Open the NEXTGEN CODERS club website',
+    },
+    startup: {
+      number: '02',
+      kicker: 'The project team',
+      title: 'The Start-up',
+      text: 'The same team, on the professional side: websites, applications and automations designed for organisations.',
+      points: ['Websites & applications', 'AI & automation', 'Projects & references'],
+      cta: 'Enter the start-up website',
+      alt: 'Open the NEXTGEN CODERS start-up website',
+    },
+    noteTitle: 'One domain, two websites.',
+    noteText:
+      'The club trains and experiments. The start-up designs and delivers. Both share the same identity, the same team and the same standards.',
+    footerNote: 'NEXTGEN CODERS portal',
   },
 
   announcement: {
@@ -348,6 +411,278 @@ export default {
     partnersTitle: 'For partners',
     partnersText:
       'The club runs workshops and hackathons with companies and associations. Email us to talk about it.',
+  },
+
+  startup: {
+    nav: {
+      home: 'Home',
+      services: 'Services',
+      projects: 'Projects',
+      founders: 'Founders',
+      contact: 'Contact',
+      clubSite: 'Club website',
+      mainNav: 'Start-up navigation',
+      mobileNav: 'Start-up mobile navigation',
+    },
+    footer: {
+      blurb:
+        'The project arm of NEXTGEN CODERS: websites, applications and automation, built by the club team.',
+      label: 'Start-up · EST Laayoune',
+      navTitle: 'Navigation',
+      contactTitle: 'Contact',
+      rights: '© 2026 NEXTGEN CODERS · Start-up',
+    },
+    home: {
+      eyebrow: 'Start-up · NEXTGEN CODERS',
+      titleLine1: 'We design. We build.',
+      titleLine2: 'We ship.',
+      lead: 'The NEXTGEN CODERS start-up turns an idea into a website, an application or an automation — with the team that has already run hackathons, workshops and competitions at EST Laayoune.',
+      primaryCta: 'Talk about your project',
+      secondaryCta: 'See the services',
+      badge: 'Club team · EST Laayoune',
+      imageAlt: 'A member presents a project in front of the NEXTGEN CODERS banner at EST Laayoune.',
+      stats: [
+        { value: '5', label: 'areas of expertise' },
+        { value: '115', label: 'people in the community' },
+        { value: '48 h', label: 'for a full hackathon' },
+      ],
+      servicesEyebrow: 'Services',
+      servicesTitle: 'What we can build for you.',
+      servicesLead:
+        'Clear scopes, no jargon, delivered by students who already write code every day.',
+      servicesCta: 'All services',
+      projectsEyebrow: 'Projects',
+      projectsTitle: 'Real things, already shipped.',
+      projectsLead:
+        'The projects below come from the club and its team. Start-up references will be added here.',
+      projectsCta: 'See the projects',
+      whyEyebrow: 'Why us',
+      whyTitle: 'The same standards as a hackathon.',
+      whyText:
+        'Forty-eight hours to deliver teaches you to focus. We keep that method: a clear scope, regular check-ins, a demo at the end.',
+      values: [
+        {
+          title: 'Clear scope',
+          text: 'We write down what is included, what is not, and what it costs.',
+        },
+        {
+          title: 'Regular check-ins',
+          text: 'You follow the progress, not just the final result.',
+        },
+        {
+          title: 'Readable code',
+          text: 'A project that can be picked up again, not a black box.',
+        },
+      ],
+      foundersEyebrow: 'The team',
+      foundersTitle: 'The faces behind NEXTGEN CODERS.',
+      foundersText:
+        'The start-up is carried by the club board. Start-up roles will be detailed here.',
+      foundersCta: 'Meet the team',
+      ctaEyebrow: 'Got a project?',
+      ctaTitle: "Let's build it together.",
+      ctaText:
+        'Describe your idea in a few lines. We reply with a first read and the next steps.',
+      ctaCta: 'Contact us',
+    },
+    services: {
+      eyebrow: 'Services',
+      meta: 'On quote · Reply within 48 h',
+      title: 'What we build.',
+      lead: 'Five areas, one method: understand the need, ship something that works, then improve it.',
+      items: [
+        {
+          title: 'Websites & applications',
+          text: 'Showcase sites, platforms and custom web applications, from design to launch.',
+          deliverables: ['Responsive website', 'Admin interface when needed', 'Launch and follow-up'],
+        },
+        {
+          title: 'AI & automation',
+          text: 'Scripts, agents and workflows that remove repetitive work — the same ground as our AI and n8n workshops.',
+          deliverables: ['Audit of repetitive tasks', 'n8n or API automations', 'Simple documentation'],
+        },
+        {
+          title: 'Cybersecurity & audit',
+          text: 'An attacker’s look at your application: what breaks, what leaks, what to fix first.',
+          deliverables: ['Review of entry points', 'Prioritised report', 'Concrete recommendations'],
+        },
+        {
+          title: 'Systems & connected devices',
+          text: 'Hardware and embedded software prototypes, from the sensor to a small robot.',
+          deliverables: ['Prototype framing', 'Embedded code', 'Working prototype'],
+        },
+        {
+          title: 'UI/UX design',
+          text: 'A clear interface, tested with real users, before the first line of code.',
+          deliverables: ['Figma mockups', 'User journey', 'Basic design system'],
+        },
+      ],
+      deliverablesLabel: 'What we deliver',
+      priceLabel: 'Price',
+      priceValue: 'On quote',
+      priceNote:
+        'Every project is different. We quote after a first free conversation.',
+      processEyebrow: 'Method',
+      processTitle: 'How we work.',
+      process: [
+        {
+          title: 'Conversation',
+          text: 'A call or a message to understand the need and the context.',
+        },
+        {
+          title: 'Proposal',
+          text: 'A written scope, a schedule and a clear price.',
+        },
+        {
+          title: 'Build',
+          text: 'Regular check-ins and a demo at every important step.',
+        },
+        {
+          title: 'Delivery',
+          text: 'Launch, handover and support after release.',
+        },
+      ],
+      note:
+        'Services are delivered by the NEXTGEN CODERS team. Prices and timelines depend on the scope.',
+      ctaTitle: 'A specific need?',
+      ctaText: 'Send us the context. We will tell you honestly if we can help.',
+      ctaCta: 'Request a quote',
+    },
+    projects: {
+      eyebrow: 'Projects',
+      meta: '3 documented projects · 3 open slots',
+      title: 'What we have built so far.',
+      lead:
+        'Real projects delivered by the NEXTGEN CODERS team. No fake clients, no invented metrics.',
+      statusLabel: 'Status',
+      built: 'Delivered',
+      placeholder: 'To complete',
+      placeholderTag: 'Reserved slot',
+      placeholderTitle: 'Upcoming project',
+      placeholderText:
+        'This slot is waiting for a real reference: the client, the need, the team’s role and the result. Nothing is invented.',
+      factsLabel: 'Highlights',
+      items: [
+        {
+          id: 'school-site',
+          title: 'The school’s new website',
+          kind: 'Website',
+          year: '2026',
+          text: 'The EST Laayoune website rebuilt by the club team, launched in August 2026.',
+          facts: [{ value: 'August 2026', label: 'launch' }],
+        },
+        {
+          id: 'best-website',
+          title: 'Best Website Competition',
+          kind: 'Competition',
+          year: '2026',
+          text: 'The club’s first website competition: several teams, one brief, one winner.',
+          facts: [{ value: 'March 2026', label: 'first edition' }],
+        },
+        {
+          id: 'health-hackathon',
+          title: 'Health-tech hackathon',
+          kind: 'Hackathon · 48 h',
+          year: '2026',
+          text: 'A 48-hour hackathon organised by the club: 31 participants and 9 projects around health.',
+          facts: [
+            { value: '31', label: 'participants' },
+            { value: '9', label: 'projects' },
+          ],
+        },
+      ],
+      note:
+        'Slots marked “To complete” are waiting for a real reference: name, context, the team’s role and the result.',
+      ctaTitle: 'Your project could be the next one.',
+      ctaText: 'Tell us what you want to build.',
+      ctaCta: 'Start a project',
+    },
+    founders: {
+      eyebrow: 'Founders',
+      meta: '6 board members · EST Laayoune',
+      title: 'The team behind NEXTGEN CODERS.',
+      lead:
+        'The start-up is carried by the club board. These are the people coordinating the tracks, workshops and projects today.',
+      presidentLabel: 'Leadership',
+      presidentRole: 'Club president',
+      presidentText: 'The club and the start-up are led by Ali El Amrani.',
+      teamEyebrow: 'The board',
+      teamTitle: 'A student team',
+      teamText:
+        'These are the club roles. Responsibilities within the start-up will be detailed here.',
+      memberText: 'Board member of NEXTGEN CODERS at EST Laayoune.',
+      photoAlt: 'Portrait of',
+      note:
+        'The start-up does not have a separate founding team yet: it relies on the club board.',
+      ctaTitle: 'Want to work with us?',
+      ctaText: 'Email us: we will tell you who follows your project.',
+      ctaCta: 'Contact the team',
+    },
+    contact: {
+      eyebrow: 'Contact',
+      meta: 'Quote · Partnership · Question',
+      title: "Let's talk about your project.",
+      lead:
+        'Describe your need in a few lines. We reply with a first read, a possible scope and the next steps.',
+      emailTitle: 'Email',
+      emailText: 'The most direct route for a brief or a quote.',
+      emailCta: 'Write an email',
+      instagramTitle: 'Instagram',
+      instagramText: 'Behind the scenes, projects and announcements.',
+      instagramCta: 'Open @nextgen_coders_estl',
+      locationTitle: 'Where we work',
+      locationText: 'École Supérieure de Technologie, Laayoune, Morocco.',
+      phoneTitle: 'Phone',
+      phoneValue: 'To be confirmed',
+      phoneText: 'No public number for now. Email us in the meantime.',
+      formTitle: 'Send a message',
+      formLead:
+        'The form opens your email app with the message already filled in. No data is stored on this website.',
+      name: 'Your name',
+      namePlaceholder: 'First and last name',
+      email: 'Your email',
+      emailPlaceholder: 'your.email@example.com',
+      subject: 'Subject',
+      subjectPlaceholder: 'Choose a subject',
+      subjects: [
+        'Website',
+        'Application',
+        'AI & automation',
+        'Cybersecurity',
+        'Design',
+        'Partnership',
+        'Other',
+      ],
+      message: 'Your message',
+      messagePlaceholder: 'The context, what you want to build, your deadline…',
+      submit: 'Open the email',
+      privacy: 'We use this information only to reply to you.',
+      requiredNote: 'Fields marked * are required.',
+      errors: {
+        name: 'Your name is too short (2 characters minimum).',
+        email: 'A valid email is needed so we can reply.',
+        message: 'Write at least 10 characters.',
+      },
+      mailSubject: 'NEXTGEN CODERS project',
+      asideTitle: 'No backend form.',
+      asideText:
+        'Your message leaves directly from your email address: nothing is stored here.',
+      faqTitle: 'Before you write',
+      faq: [
+        {
+          q: 'Do you work with associations?',
+          a: 'Yes. Write to us with the context and an approximate budget.',
+        },
+        {
+          q: 'What are the timelines?',
+          a: 'They depend on the scope. We set them in the proposal, not before.',
+        },
+        {
+          q: 'Does it cost anything?',
+          a: 'Every project is quoted. The first conversation is free.',
+        },
+      ],
+    },
   },
 
   notFound: {

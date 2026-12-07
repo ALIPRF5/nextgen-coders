@@ -20,7 +20,7 @@ export default function Board() {
 
   return (
     <>
-      <Seo page="board" path="/board" />
+      <Seo page="board" path="/club/board" />
 
       <PageHeader
         eyebrow={t.board.eyebrow}
@@ -100,7 +100,7 @@ export default function Board() {
             <h2 className="display mt-4 text-4xl sm:text-5xl">{t.board.photosTitle}</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">{t.board.photosText}</p>
           </div>
-          <Link to="/gallery" className="btn-outline shrink-0">
+          <Link to="/club/gallery" className="btn-outline shrink-0">
             {t.board.photosCta}
             <ArrowRight className="h-4 w-4" />
           </Link>

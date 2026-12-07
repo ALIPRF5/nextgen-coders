@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { PORTAL_PATH, clubPath } from '../data/routes'
 import { SITE } from '../data/site'
 import { useI18n } from '../i18n'
 import { LogoMark } from './Logo'
@@ -8,13 +9,13 @@ export default function Footer() {
   const { t } = useI18n()
 
   const links = [
-    { to: '/about', label: t.nav.about },
-    { to: '/tracks', label: t.nav.tracks },
-    { to: '/events', label: t.nav.events },
-    { to: '/gallery', label: t.nav.gallery },
-    { to: '/board', label: t.nav.board },
-    { to: '/join', label: t.nav.join },
-    { to: '/contact', label: t.nav.contact },
+    { to: clubPath('/about'), label: t.nav.about },
+    { to: clubPath('/tracks'), label: t.nav.tracks },
+    { to: clubPath('/events'), label: t.nav.events },
+    { to: clubPath('/gallery'), label: t.nav.gallery },
+    { to: clubPath('/board'), label: t.nav.board },
+    { to: clubPath('/join'), label: t.nav.join },
+    { to: clubPath('/contact'), label: t.nav.contact },
   ]
 
   return (
@@ -32,7 +33,7 @@ export default function Footer() {
       <div className="shell relative pt-14 sm:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_0.8fr_0.9fr] lg:gap-16">
           <div>
-            <Link to="/" className="group flex items-center gap-3" aria-label="NEXTGEN CODERS">
+            <Link to={PORTAL_PATH} className="group flex items-center gap-3" aria-label="NEXTGEN CODERS">
               <LogoMark className="h-12 w-12" />
               <span className="display text-3xl leading-none text-white">
                 Nextgen Coders<span className="text-accent">.</span>
@@ -119,7 +120,15 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/15 py-6 text-[12px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>{t.footer.rights}</p>
-          <p className="font-bold uppercase tracking-[0.14em]">{t.common.school}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link
+              to={PORTAL_PATH}
+              className="font-bold uppercase tracking-[0.14em] transition-colors hover:text-white"
+            >
+              {t.common.portal}
+            </Link>
+            <p className="font-bold uppercase tracking-[0.14em]">{t.common.school}</p>
+          </div>
         </div>
       </div>
       <div className="h-16" aria-hidden="true" />

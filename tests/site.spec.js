@@ -1,14 +1,20 @@
 import { expect, test } from '@playwright/test'
 
 const pages = [
-  { name: 'home', path: '/', heading: /On n'apprend pas seulement à coder/ },
-  { name: 'about', path: '/about', heading: /Un club né pour construire/ },
-  { name: 'tracks', path: '/tracks', heading: /Cinq façons d'entrer dans la tech/ },
-  { name: 'events', path: '/events', heading: /ateliers, des compétitions, des hackathons/ },
-  { name: 'gallery', path: '/gallery', heading: /Le club, en images/ },
-  { name: 'board', path: '/board', heading: /Les visages derrière le club/ },
-  { name: 'join', path: '/join', heading: /Rejoins NEXTGEN CODERS/ },
-  { name: 'contact', path: '/contact', heading: /Parlons code/ },
+  { name: 'portal', path: '/', heading: /Deux portes\. Une même ambition\./ },
+  { name: 'home', path: '/club', heading: /On n'apprend pas seulement à coder/ },
+  { name: 'about', path: '/club/about', heading: /Un club né pour construire/ },
+  { name: 'tracks', path: '/club/tracks', heading: /Cinq façons d'entrer dans la tech/ },
+  { name: 'events', path: '/club/events', heading: /ateliers, des compétitions, des hackathons/ },
+  { name: 'gallery', path: '/club/gallery', heading: /Le club, en images/ },
+  { name: 'board', path: '/club/board', heading: /Les visages derrière le club/ },
+  { name: 'join', path: '/club/join', heading: /Rejoins NEXTGEN CODERS/ },
+  { name: 'contact', path: '/club/contact', heading: /Parlons code/ },
+  { name: 'startup-home', path: '/startup', heading: /On conçoit\. On construit\./ },
+  { name: 'startup-services', path: '/startup/services', heading: /Ce qu’on construit/ },
+  { name: 'startup-projects', path: '/startup/projects', heading: /Ce qu’on a déjà construit/ },
+  { name: 'startup-founders', path: '/startup/founders', heading: /L’équipe derrière NEXTGEN CODERS/ },
+  { name: 'startup-contact', path: '/startup/contact', heading: /Parlons de ton projet/ },
 ]
 
 for (const pageInfo of pages) {
@@ -50,20 +56,53 @@ for (const pageInfo of pages) {
   })
 }
 
-test('desktop navbar reaches every page', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'desktop navbar only')
+test('portal sends to both websites', async ({ page }) => {
   await page.goto('/')
+
+  await page.getByRole('link', { name: /Ouvrir le site du club/ }).click()
+  await expect(page).toHaveURL(/\/club$/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText("On n'apprend")
+
+  await page.goto('/')
+  await page.getByRole('link', { name: /Ouvrir le site de la start-up/ }).click()
+  await expect(page).toHaveURL(/\/startup$/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('On conçoit')
+})
+
+test('desktop navbar reaches every club page', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'desktop navbar only')
+  await page.goto('/club')
 
   const nav = page.getByRole('navigation', { name: 'Navigation principale' })
   const links = [
-    ['À propos', '/about'],
-    ['Parcours', '/tracks'],
-    ['Événements', '/events'],
-    ['Galerie', '/gallery'],
-    ['Bureau', '/board'],
-    ['Rejoindre', '/join'],
-    ['Contact', '/contact'],
-    ['Accueil', '/'],
+    ['À propos', '/club/about'],
+    ['Parcours', '/club/tracks'],
+    ['Événements', '/club/events'],
+    ['Galerie', '/club/gallery'],
+    ['Bureau', '/club/board'],
+    ['Rejoindre', '/club/join'],
+    ['Contact', '/club/contact'],
+    ['Accueil', '/club'],
+  ]
+
+  for (const [label, path] of links) {
+    await nav.getByRole('link', { name: label }).click()
+    await expect(page).toHaveURL(new RegExp(`${path.replace('/', '\\/')}$`))
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  }
+})
+
+test('startup navbar reaches every startup page', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'desktop navbar only')
+  await page.goto('/startup')
+
+  const nav = page.getByRole('navigation', { name: 'Navigation de la start-up' })
+  const links = [
+    ['Services', '/startup/services'],
+    ['Projets', '/startup/projects'],
+    ['Fondateurs', '/startup/founders'],
+    ['Contact', '/startup/contact'],
+    ['Accueil', '/startup'],
   ]
 
   for (const [label, path] of links) {
@@ -75,20 +114,20 @@ test('desktop navbar reaches every page', async ({ page }, testInfo) => {
 
 test('mobile menu opens, navigates and closes', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', 'mobile menu only')
-  await page.goto('/')
+  await page.goto('/club')
 
   await page.getByRole('button', { name: 'Ouvrir le menu' }).click()
   const menu = page.getByRole('navigation', { name: 'Navigation mobile' })
   await expect(menu).toBeVisible()
 
   await menu.getByRole('link', { name: 'Parcours' }).click()
-  await expect(page).toHaveURL(/\/tracks$/)
+  await expect(page).toHaveURL(/\/club\/tracks$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText("Cinq façons d'entrer")
   await expect(menu).toHaveCount(0)
 })
 
 test('language toggle switches to English and remembers it', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/club')
   await page.getByRole('button', { name: 'English' }).click()
 
   await expect(page.locator('h1')).toContainText("We don't just learn code")
@@ -101,8 +140,19 @@ test('language toggle switches to English and remembers it', async ({ page }) =>
   await expect(page.locator('h1')).toContainText("On n'apprend pas seulement")
 })
 
+test('startup pages switch to English', async ({ page }) => {
+  await page.goto('/startup')
+  await page.getByRole('button', { name: 'English' }).click()
+
+  await expect(page.locator('h1')).toContainText('We design. We build.')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+
+  await page.goto('/startup/services')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/What we build/)
+})
+
 test('theme toggle switches to dark mode and remembers it', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/club')
   const html = page.locator('html')
   await expect(html).toHaveAttribute('data-theme', 'light')
   const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
@@ -121,10 +171,25 @@ test('theme toggle switches to dark mode and remembers it', async ({ page }) => 
 
 test('English version fits a phone on every page', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', 'mobile viewport only')
-  await page.goto('/')
+  await page.goto('/club')
   await page.getByRole('button', { name: 'English' }).click()
 
-  for (const path of ['/', '/about', '/tracks', '/events', '/gallery', '/board', '/join', '/contact']) {
+  for (const path of [
+    '/',
+    '/club',
+    '/club/about',
+    '/club/tracks',
+    '/club/events',
+    '/club/gallery',
+    '/club/board',
+    '/club/join',
+    '/club/contact',
+    '/startup',
+    '/startup/services',
+    '/startup/projects',
+    '/startup/founders',
+    '/startup/contact',
+  ]) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const overflow = await page.evaluate(
@@ -135,7 +200,7 @@ test('English version fits a phone on every page', async ({ page }, testInfo) =>
 })
 
 test('gallery filters keep only the chosen category', async ({ page }) => {
-  await page.goto('/gallery')
+  await page.goto('/club/gallery')
 
   const figures = page.locator('section figure')
   await expect(figures.first()).toBeVisible()
@@ -153,7 +218,7 @@ test('gallery filters keep only the chosen category', async ({ page }) => {
 })
 
 test('board page names the confirmed president', async ({ page }) => {
-  await page.goto('/board')
+  await page.goto('/club/board')
   await expect(page.getByRole('heading', { name: 'Ali El Amrani', exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Écrire au président' })).toHaveAttribute(
     'href',
@@ -173,13 +238,37 @@ test('board page names the confirmed president', async ({ page }) => {
   await expect(page.getByText('Adam Elmallaly')).toHaveCount(0)
 })
 
+test('startup projects mark their placeholders', async ({ page }) => {
+  await page.goto('/startup/projects')
+  await expect(page.getByText('À compléter', { exact: true })).toHaveCount(3)
+  await expect(page.getByText('Emplacement réservé', { exact: true }).first()).toBeVisible()
+})
+
+test('startup contact form validates before opening the email app', async ({ page }) => {
+  await page.goto('/startup/contact')
+  await page.getByRole('button', { name: /^Ouvrir l.email$/ }).click()
+
+  await expect(page.getByText('Ton nom est trop court (2 caractères minimum).')).toBeVisible()
+  await expect(page.getByText('Un email valide est nécessaire pour te répondre.')).toBeVisible()
+  await expect(page.getByText('Écris au moins 10 caractères.')).toBeVisible()
+})
+
+test('old club URLs redirect under /club', async ({ page }) => {
+  await page.goto('/about')
+  await expect(page).toHaveURL(/\/club\/about$/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Un club né pour construire')
+
+  await page.goto('/join')
+  await expect(page).toHaveURL(/\/club\/join$/)
+})
+
 test('unknown URL shows the 404 page with a way home', async ({ page }) => {
   await page.goto('/page-qui-nexiste-pas')
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     "Cette page n'existe pas.",
   )
-  await page.getByRole('link', { name: "Retour à l'accueil" }).click()
+  await page.getByRole('link', { name: 'Retour au portail' }).click()
   await expect(page).toHaveURL(/\/$/)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText("On n'apprend pas")
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Deux portes')
 })

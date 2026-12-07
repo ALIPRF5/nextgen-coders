@@ -25,7 +25,7 @@ export default function Home() {
 
   return (
     <>
-      <Seo page="home" path="/" />
+      <Seo page="home" path="/club" />
 
       <section className="paper overflow-x-clip border-b-2 border-fg/10">
         <div className="shell pt-10 sm:pt-14">
@@ -47,11 +47,11 @@ export default function Home() {
               {t.home.lead}
             </p>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Link to="/join" className="btn-primary">
+              <Link to="/club/join" className="btn-primary">
                 {t.common.joinCta}
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link to="/events" className="btn-outline">
+              <Link to="/club/events" className="btn-outline">
                 {t.common.seeEvents}
               </Link>
             </div>
@@ -221,7 +221,7 @@ export default function Home() {
               {t.home.tracksLead}
             </p>
             <Link
-              to="/tracks"
+              to="/club/tracks"
               className="mt-5 inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.14em] text-fg hover:text-accent-text"
             >
               {t.common.seeTracks}
@@ -258,7 +258,7 @@ export default function Home() {
               </p>
             </div>
             <Link
-              to="/tracks"
+              to="/club/tracks"
               className="hidden items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.14em] text-fg hover:text-accent-text sm:inline-flex"
             >
               {t.common.seeTracks}
@@ -287,7 +287,7 @@ export default function Home() {
                 </h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-white/65">{t.tracks.ctaText}</p>
               </div>
-              <Link to="/join" className="btn-invert mt-7 w-fit">
+              <Link to="/club/join" className="btn-invert mt-7 w-fit">
                 {t.common.joinCta}
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -295,7 +295,7 @@ export default function Home() {
           </div>
 
           <Link
-            to="/tracks"
+            to="/club/tracks"
             className="mt-6 inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.14em] text-fg sm:hidden"
           >
             {t.common.seeTracks}
@@ -344,7 +344,7 @@ export default function Home() {
             </p>
           </div>
           <div data-reveal className="flex flex-wrap gap-3 lg:justify-end">
-            <Link to="/events" className="btn-primary">
+            <Link to="/club/events" className="btn-primary">
               {t.home.nextCta}
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -386,7 +386,7 @@ export default function Home() {
             <p className="eyebrow">{t.home.aboutEyebrow}</p>
             <h2 className="display mt-4 text-4xl sm:text-5xl lg:text-6xl">{t.home.aboutTitle}</h2>
             <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-muted">{t.home.aboutText}</p>
-            <Link to="/about" className="btn-outline mt-8">
+            <Link to="/club/about" className="btn-outline mt-8">
               {t.home.aboutCta}
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -399,7 +399,7 @@ export default function Home() {
         title={t.home.ctaTitle}
         text={t.home.ctaText}
       >
-        <Link to="/join" className="btn-on-accent">
+        <Link to="/club/join" className="btn-on-accent">
           {t.common.joinCta}
           <ArrowRight className="h-4 w-4" />
         </Link>

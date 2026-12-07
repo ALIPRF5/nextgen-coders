@@ -13,7 +13,7 @@ export default function About() {
 
   return (
     <>
-      <Seo page="about" path="/about" />
+      <Seo page="about" path="/club/about" />
 
       <PageHeader
         eyebrow={t.about.eyebrow}
@@ -80,7 +80,7 @@ export default function About() {
               {t.about.galleryTeaserText}
             </p>
           </div>
-          <Link to="/gallery" className="btn-invert shrink-0">
+          <Link to="/club/gallery" className="btn-invert shrink-0">
             {t.about.galleryCta}
             <ArrowRight className="h-4 w-4" />
           </Link>

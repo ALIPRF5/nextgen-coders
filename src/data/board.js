@@ -1,3 +1,10 @@
+export const president = {
+  id: 'ali-el-amrani',
+  name: 'Ali El Amrani',
+  role: { fr: 'Président', en: 'President' },
+  photo: '/images/board/ali-el-amrani.webp',
+}
+
 export const boardMembers = [
   {
     id: 'issam-brahmi',

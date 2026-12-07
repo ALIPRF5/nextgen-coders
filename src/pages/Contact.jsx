@@ -10,7 +10,7 @@ export default function Contact() {
 
   return (
     <>
-      <Seo page="contact" path="/contact" />
+      <Seo page="contact" path="/club/contact" />
 
       <PageHeader
         eyebrow={t.contact.eyebrow}

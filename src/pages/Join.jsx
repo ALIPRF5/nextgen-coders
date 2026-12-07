@@ -10,7 +10,7 @@ export default function Join() {
 
   return (
     <>
-      <Seo page="join" path="/join" />
+      <Seo page="join" path="/club/join" />
 
       <PageHeader
         eyebrow={t.join.eyebrow}

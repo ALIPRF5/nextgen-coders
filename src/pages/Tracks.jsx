@@ -10,7 +10,7 @@ export default function Tracks() {
 
   return (
     <>
-      <Seo page="tracks" path="/tracks" />
+      <Seo page="tracks" path="/club/tracks" />
 
       <PageHeader
         eyebrow={t.tracks.eyebrow}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import { ArrowRight, SparkleIcon } from '../components/icons'
+import { CLUB_BASE, PORTAL_PATH } from '../data/routes'
 import { useI18n } from '../i18n'
 
 export default function NotFound() {
@@ -35,10 +36,15 @@ export default function NotFound() {
           <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted sm:text-base">
             {t.notFound.text}
           </p>
-          <Link to="/" className="btn-primary mt-8">
-            {t.common.backHome}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to={PORTAL_PATH} className="btn-primary">
+              {t.common.backToPortal}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to={CLUB_BASE} className="btn-outline">
+              {t.common.clubSite}
+            </Link>
+          </div>
         </div>
       </section>
     </>

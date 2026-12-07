@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { PORTAL_PATH, clubPath } from '../data/routes'
 import { useI18n } from '../i18n'
 import { Logo } from './Logo'
 import LanguageToggle from './LanguageToggle'
@@ -25,14 +26,14 @@ export default function Navbar() {
   }, [open])
 
   const links = [
-    { to: '/', label: t.nav.home },
-    { to: '/about', label: t.nav.about },
-    { to: '/tracks', label: t.nav.tracks },
-    { to: '/events', label: t.nav.events },
-    { to: '/gallery', label: t.nav.gallery },
-    { to: '/board', label: t.nav.board },
-    { to: '/join', label: t.nav.join },
-    { to: '/contact', label: t.nav.contact },
+    { to: clubPath(''), label: t.nav.home },
+    { to: clubPath('/about'), label: t.nav.about },
+    { to: clubPath('/tracks'), label: t.nav.tracks },
+    { to: clubPath('/events'), label: t.nav.events },
+    { to: clubPath('/gallery'), label: t.nav.gallery },
+    { to: clubPath('/board'), label: t.nav.board },
+    { to: clubPath('/join'), label: t.nav.join },
+    { to: clubPath('/contact'), label: t.nav.contact },
   ]
 
   const desktopLink = ({ isActive }) =>
@@ -44,13 +45,13 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-50 border-b-2 border-fg/10 bg-ink/95 backdrop-blur-md">
         <div className="shell flex h-[72px] items-center justify-between gap-4">
-          <Link to="/" aria-label={`NEXTGEN CODERS — ${t.nav.home}`} className="shrink-0">
+          <Link to={PORTAL_PATH} aria-label={`NEXTGEN CODERS — ${t.common.portal}`} className="shrink-0">
             <Logo compactOnMobile />
           </Link>
 
           <nav aria-label={t.common.mainNav} className="hidden items-center gap-1 lg:flex">
             {links.map((link) => (
-              <NavLink key={link.to} to={link.to} end={link.to === '/'} className={desktopLink}>
+              <NavLink key={link.to} to={link.to} end={link.to === clubPath('')} className={desktopLink}>
                 {link.label}
               </NavLink>
             ))}
@@ -59,7 +60,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <LanguageToggle />
             <ThemeToggle />
-            <Link to="/join" className="btn-primary btn-sm hidden xl:inline-flex">
+            <Link to={clubPath('/join')} className="btn-primary btn-sm hidden xl:inline-flex">
               {t.common.joinCta}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -88,7 +89,7 @@ export default function Navbar() {
                 <NavLink
                   key={link.to}
                   to={link.to}
-                  end={link.to === '/'}
+                  end={link.to === clubPath('')}
                   className={({ isActive }) =>
                     `flex items-baseline justify-between gap-4 border-b-2 border-fg/10 py-3 ${
                       isActive ? 'text-accent-text' : 'text-fg'
@@ -100,9 +101,15 @@ export default function Navbar() {
                 </NavLink>
               ))}
             </div>
-            <Link to="/join" className="btn-primary mt-6 w-full">
+            <Link to={clubPath('/join')} className="btn-primary mt-6 w-full">
               {t.common.joinCta}
               <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to={PORTAL_PATH}
+              className="mt-3 text-center text-[11px] font-bold uppercase tracking-[0.16em] text-muted hover:text-fg"
+            >
+              {t.common.portal}
             </Link>
             <p className="mt-4 flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
               <SparkleIcon className="h-3 w-3 text-accent" />

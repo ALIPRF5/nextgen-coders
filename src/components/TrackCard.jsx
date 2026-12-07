@@ -61,7 +61,7 @@ export default function TrackCard({ track, index, detailed = false }) {
 
   return (
     <Link
-      to="/tracks"
+      to="/club/tracks"
       data-reveal
       className={`perk group flex h-full flex-col justify-between p-6 transition-transform duration-200 hover:-translate-y-1.5 sm:p-7 ${tint}`}
     >
