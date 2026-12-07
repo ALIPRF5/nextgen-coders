@@ -30,7 +30,6 @@ export default function Gallery() {
       <Seo page="gallery" path="/club/gallery" />
 
       <PageHeader
-        eyebrow={t.gallery.eyebrow}
         title={t.gallery.title}
         lead={t.gallery.lead}
         meta={`${gallery.length} ${t.gallery.unitPhotos} · 2026`}
@@ -38,7 +37,7 @@ export default function Gallery() {
 
       <section className="shell overflow-x-clip py-10 sm:py-14">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div role="group" aria-label={t.gallery.filterLabel} className="flex flex-wrap gap-2">
+          <div role="group" aria-label={t.gallery.filterLabel} className="flex flex-wrap gap-x-6 gap-y-2">
             {GALLERY_CATEGORIES.map((category) => {
               const label = category === 'all' ? t.gallery.all : t.gallery.categories[category]
               const isActive = active === category
@@ -48,10 +47,10 @@ export default function Gallery() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActive(category)}
-                  className={`rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+                  className={`border-b-2 pb-1.5 font-mono text-[11.5px] transition-colors ${
                     isActive
-                      ? 'border-accent bg-accent text-night'
-                      : 'border-fg/15 bg-surface text-muted hover:border-fg/40 hover:text-fg'
+                      ? 'border-accent text-fg'
+                      : 'border-transparent text-muted hover:text-fg'
                   }`}
                 >
                   {label}
@@ -72,8 +71,7 @@ export default function Gallery() {
             {photos.map((photo, index) => (
               <figure
                 key={photo.src}
-                data-reveal
-                className="photo-frame group cursor-pointer transition-transform duration-300 hover:z-10 hover:-translate-y-1"
+                className="group cursor-pointer"
                 onClick={() => openLightbox(index)}
                 role="button"
                 tabIndex={0}
@@ -85,7 +83,7 @@ export default function Gallery() {
                   }
                 }}
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-raised">
+                <div className="relative aspect-[4/3] overflow-hidden border border-line bg-raised">
                   <img
                     src={photo.src}
                     alt={pick(photo.alt, lang)}
@@ -93,29 +91,15 @@ export default function Gallery() {
                     height={photo.height}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
-                  <span className="pill absolute left-2.5 top-2.5 border border-night/15 bg-white/90 py-1 text-night backdrop-blur-sm">
-                    {t.gallery.categories[photo.category]}
-                  </span>
-                  <span
-                    className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full border border-night/15 bg-white/90 text-night opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                    aria-hidden="true"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
                 </div>
-                <figcaption className="flex items-start justify-between gap-3 px-1 pb-1 pt-3">
-                  <span className="text-[13px] font-bold leading-snug text-night">
+                <figcaption className="mt-3 flex items-baseline justify-between gap-4">
+                  <span className="text-[13.5px] leading-snug text-fg">
                     {pick(photo.caption, lang)}
                   </span>
-                  <span className="shrink-0 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-night/45">
-                    {String(index + 1).padStart(2, '0')}
+                  <span className="shrink-0 font-mono text-[10.5px] text-muted">
+                    {t.gallery.categories[photo.category]}
                   </span>
                 </figcaption>
               </figure>

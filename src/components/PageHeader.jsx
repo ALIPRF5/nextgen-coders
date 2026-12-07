@@ -1,21 +1,26 @@
-export default function PageHeader({ eyebrow, title, lead, meta, children }) {
+export default function PageHeader({ title, lead, meta, children }) {
+  const metaLines = meta
+    ? meta
+        .split(' · ')
+        .map((line) => line.trim())
+        .filter(Boolean)
+    : []
+
   return (
-    <section className="paper border-b border-fg/10">
-      <div className="shell pb-10 pt-12 sm:pb-16 sm:pt-16">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="eyebrow">
-            <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-            {eyebrow}
-          </p>
-          {meta && (
-            <p className="pill border-fg/15 bg-ink/80 text-muted backdrop-blur-sm">{meta}</p>
+    <section className="border-b border-line">
+      <div className="shell pb-10 pt-14 sm:pb-14 sm:pt-20">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <h1 className="display max-w-4xl text-[clamp(2.55rem,6vw,5.1rem)]">{title}</h1>
+          {metaLines.length > 0 && (
+            <div className="mb-2 space-y-1 text-left font-mono text-[11.5px] leading-relaxed text-muted sm:text-right">
+              {metaLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
           )}
         </div>
-        <h1 className="display animate-rise mt-7 max-w-5xl text-[clamp(2.85rem,7.2vw,6.4rem)]">
-          {title}
-        </h1>
         {lead && (
-          <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-muted sm:text-lg">{lead}</p>
+          <p className="mt-6 max-w-[58ch] text-[16.5px] leading-relaxed text-muted">{lead}</p>
         )}
         {children}
       </div>

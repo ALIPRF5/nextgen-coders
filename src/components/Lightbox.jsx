@@ -24,20 +24,18 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
 
   if (!photo) return null
 
+  const control =
+    'absolute z-10 grid h-11 w-11 place-items-center border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-black'
+
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-night/90 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={pick(photo.alt, lang)}
     >
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Fermer"
-        className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
-      >
+      <button type="button" onClick={onClose} aria-label="Fermer" className={`${control} right-4 top-4`}>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -62,7 +60,7 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
             onPrev()
           }}
           aria-label="Photo précédente"
-          className="absolute left-4 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+          className={`${control} left-4 top-1/2 -translate-y-1/2`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -88,7 +86,7 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
             onNext()
           }}
           aria-label="Photo suivante"
-          className="absolute right-4 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+          className={`${control} right-4 top-1/2 -translate-y-1/2`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -106,16 +104,13 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
         </button>
       )}
 
-      <figure
-        className="max-h-[90vh] max-w-[90vw]"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <figure className="max-h-[90vh] max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
         <img
           src={photo.src}
           alt={pick(photo.alt, lang)}
-          className="max-h-[82vh] max-w-full rounded-[10px] border-4 border-white object-contain"
+          className="max-h-[82vh] max-w-full border border-white/20 object-contain"
         />
-        <figcaption className="mt-3 text-center text-sm font-semibold text-white/85">
+        <figcaption className="mt-3 text-center font-mono text-[11px] text-white/70">
           {pick(photo.caption, lang)}
         </figcaption>
       </figure>

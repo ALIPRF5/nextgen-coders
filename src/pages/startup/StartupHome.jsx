@@ -1,16 +1,9 @@
 import { Link } from 'react-router-dom'
 import CtaBand from '../../components/CtaBand'
 import Seo from '../../components/Seo'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CheckIcon,
-} from '../../components/icons'
 import { president } from '../../data/board'
 import { startupPath } from '../../data/routes'
 import { useI18n } from '../../i18n'
-
-const TINTS = ['perk-yellow', 'perk-blue', 'perk-purple', 'perk-mint', 'perk-pink']
 
 export default function StartupHome() {
   const { t } = useI18n()
@@ -19,30 +12,26 @@ export default function StartupHome() {
     <>
       <Seo page="startupHome" path="/startup" />
 
-      <section className="relative overflow-hidden border-b border-white/10 bg-night text-white">
-        <div className="shell relative pb-12 pt-14 sm:pb-16 sm:pt-20">
+      <section className="border-b border-white/15 bg-night text-white">
+        <div className="shell pb-12 pt-14 sm:pb-16 sm:pt-20">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
-              <p className="inline-flex items-center gap-2 text-[11.5px] font-extrabold uppercase tracking-[0.2em] text-white/55">
-                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+              <p className="font-mono text-[11.5px] text-white/45">
                 {t.startup.home.eyebrow}
               </p>
 
-              <h1 className="display display-tight mt-7 text-[clamp(2.9rem,7.6vw,6.6rem)]">
-                <span className="animate-rise block">{t.startup.home.titleLine1}</span>
-                <span className="animate-rise block text-accent [animation-delay:120ms]">
-                  {t.startup.home.titleLine2}
-                </span>
+              <h1 className="display display-tight mt-6 text-[clamp(2.7rem,7.4vw,6.2rem)]">
+                <span className="block">{t.startup.home.titleLine1}</span>
+                <span className="block">{t.startup.home.titleLine2}</span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-white/70 sm:text-lg">
+              <p className="mt-6 max-w-[52ch] text-[16.5px] leading-relaxed text-white/65">
                 {t.startup.home.lead}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to={startupPath('/contact')} className="btn-primary">
                   {t.startup.home.primaryCta}
-                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link to={startupPath('/services')} className="btn-invert">
                   {t.startup.home.secondaryCta}
@@ -50,7 +39,7 @@ export default function StartupHome() {
               </div>
             </div>
 
-            <figure className="photo-frame mx-auto w-full max-w-[360px] lg:justify-self-end">
+            <figure className="mx-auto w-full max-w-[340px] lg:justify-self-end">
               <img
                 src="/images/about-stage.webp"
                 alt={t.startup.home.imageAlt}
@@ -58,22 +47,20 @@ export default function StartupHome() {
                 height="1000"
                 loading="eager"
                 decoding="async"
-                className="aspect-[4/5] w-full rounded-[4px] object-cover"
+                className="aspect-[4/5] w-full border border-white/25 object-cover"
               />
-              <figcaption className="flex items-center justify-between gap-2 px-1 pb-1 pt-3 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-night">
+              <figcaption className="mt-3 flex items-center justify-between gap-2 font-mono text-[11px] text-white/45">
                 <span>{t.startup.home.badge}</span>
-                <span className="text-night/50">2026</span>
+                <span>2026</span>
               </figcaption>
             </figure>
           </div>
 
-          <div className="mt-12 grid grid-cols-3 gap-4 border-t border-white/15 pt-7 sm:mt-16">
+          <div className="mt-12 grid grid-cols-3 gap-4 border-t border-white/15 pt-6 sm:mt-16">
             {t.startup.home.stats.map((stat) => (
               <div key={stat.label}>
-                <p className="display text-4xl leading-none text-white sm:text-5xl">
-                  {stat.value}
-                </p>
-                <p className="mt-2 text-[10.5px] font-bold uppercase leading-relaxed tracking-[0.12em] text-white/50">
+                <p className="display text-4xl leading-none sm:text-5xl">{stat.value}</p>
+                <p className="mt-2 font-mono text-[10.5px] leading-relaxed text-white/45">
                   {stat.label}
                 </p>
               </div>
@@ -84,73 +71,47 @@ export default function StartupHome() {
 
       <section className="shell py-14 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p className="eyebrow">
-              <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-              {t.startup.home.servicesEyebrow}
-            </p>
-            <h2 className="display mt-4 max-w-2xl text-[clamp(2rem,4.6vw,3.6rem)]">
-              {t.startup.home.servicesTitle}
-            </h2>
-          </div>
-          <Link
-            to={startupPath('/services')}
-            className="inline-flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-[0.12em] text-fg hover:text-accent-text"
-          >
-            {t.startup.home.servicesCta}
-            <ArrowUpRight className="h-4 w-4" />
+          <h2 className="display max-w-2xl text-[clamp(2rem,4.6vw,3.6rem)]">
+            {t.startup.home.servicesTitle}
+          </h2>
+          <Link to={startupPath('/services')} className="font-mono text-[11.5px] text-fg">
+            <span className="link-quiet">{t.startup.home.servicesCta}</span>
           </Link>
         </div>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+        <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-muted">
           {t.startup.home.servicesLead}
         </p>
 
-        <div className="mt-9 grid gap-4 md:grid-cols-3">
-          {t.startup.services.items.slice(0, 3).map((service, index) => (
+        <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+          {t.startup.services.items.slice(0, 3).map((service) => (
             <Link
               key={service.title}
               to={startupPath('/services')}
-              data-reveal
-              className={`perk ${TINTS[index % TINTS.length]} group flex min-h-[260px] flex-col justify-between p-6 transition-transform duration-200 hover:-translate-y-1.5`}
+              className="group border-t border-line pt-5 transition-colors hover:border-accent"
             >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-night/55">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <ArrowUpRight className="h-5 w-5 text-night/60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
-                <h3 className="display mt-8 text-[1.8rem] leading-none">{service.title}</h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-night/70">{service.text}</p>
-              </div>
+              <h3 className="display text-[1.7rem] leading-none">{service.title}</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted">{service.text}</p>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="paper border-y border-fg/10">
+      <section className="border-y border-line bg-raised">
         <div className="shell py-14 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div>
-              <p className="eyebrow">
-                <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-                {t.startup.home.whyEyebrow}
-              </p>
-              <h2 className="display mt-4 text-[clamp(2rem,4.6vw,3.6rem)]">
+              <h2 className="display text-[clamp(2rem,4.6vw,3.4rem)]">
                 {t.startup.home.whyTitle}
               </h2>
-              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">
+              <p className="mt-5 max-w-[44ch] text-[15px] leading-relaxed text-muted">
                 {t.startup.home.whyText}
               </p>
             </div>
 
-            <ul className="grid gap-4 sm:grid-cols-3">
-              {t.startup.home.values.map((value, index) => (
-                <li key={value.title} className="card flex flex-col p-5" data-reveal>
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-accent-text">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="display mt-5 text-2xl leading-none">{value.title}</h3>
+            <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
+              {t.startup.home.values.map((value) => (
+                <li key={value.title} className="border-t border-line pt-5">
+                  <h3 className="display text-2xl leading-none">{value.title}</h3>
                   <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{value.text}</p>
                 </li>
               ))}
@@ -161,53 +122,33 @@ export default function StartupHome() {
 
       <section className="shell py-14 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p className="eyebrow">
-              <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-              {t.startup.home.projectsEyebrow}
-            </p>
-            <h2 className="display mt-4 max-w-2xl text-[clamp(2rem,4.6vw,3.6rem)]">
-              {t.startup.home.projectsTitle}
-            </h2>
-          </div>
-          <Link
-            to={startupPath('/projects')}
-            className="inline-flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-[0.12em] text-fg hover:text-accent-text"
-          >
-            {t.startup.home.projectsCta}
-            <ArrowUpRight className="h-4 w-4" />
+          <h2 className="display max-w-2xl text-[clamp(2rem,4.6vw,3.6rem)]">
+            {t.startup.home.projectsTitle}
+          </h2>
+          <Link to={startupPath('/projects')} className="font-mono text-[11.5px] text-fg">
+            <span className="link-quiet">{t.startup.home.projectsCta}</span>
           </Link>
         </div>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+        <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-muted">
           {t.startup.home.projectsLead}
         </p>
 
-        <div className="mt-9 grid gap-4 md:grid-cols-3">
-          {t.startup.projects.items.map((project, index) => (
-            <article
-              key={project.id}
-              data-reveal
-              className={`perk ${TINTS[(index + 2) % TINTS.length]} flex min-h-[250px] flex-col justify-between p-6`}
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-night/55">
-                    {project.kind}
-                  </span>
-                  <span className="pill border-night/20 bg-white/70 text-night/80">
-                    {t.startup.projects.built}
-                  </span>
-                </div>
-                <h3 className="display mt-6 text-[1.7rem] leading-none">{project.title}</h3>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-night/70">{project.text}</p>
+        <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+          {t.startup.projects.items.map((project) => (
+            <article key={project.id} className="flex flex-col border-t border-line pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[10.5px] text-muted">{project.kind}</span>
+                <span className="font-mono text-[10.5px] text-accent-text">
+                  {t.startup.projects.built}
+                </span>
               </div>
-              <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-night/15 pt-3">
+              <h3 className="display mt-5 text-[1.7rem] leading-none">{project.title}</h3>
+              <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{project.text}</p>
+              <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-3">
                 {project.facts.map((fact) => (
                   <div key={fact.label}>
-                    <dt className="text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-night/50">
-                      {fact.label}
-                    </dt>
-                    <dd className="text-[15px] font-extrabold leading-tight">{fact.value}</dd>
+                    <dt className="font-mono text-[10px] text-muted">{fact.label}</dt>
+                    <dd className="mt-0.5 text-[15px] font-semibold leading-tight">{fact.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -216,10 +157,10 @@ export default function StartupHome() {
         </div>
       </section>
 
-      <section className="paper border-y border-fg/10">
+      <section className="border-y border-line">
         <div className="shell py-14 sm:py-20">
-          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
-            <figure className="photo-frame mx-auto w-full max-w-[300px]">
+          <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-16">
+            <figure className="mx-auto w-full max-w-[280px]">
               <img
                 src={president.photo}
                 alt={`${t.startup.founders.photoAlt} ${president.name}`}
@@ -227,30 +168,25 @@ export default function StartupHome() {
                 height="800"
                 loading="lazy"
                 decoding="async"
-                className="aspect-[4/5] w-full rounded-[4px] object-cover"
+                className="aspect-[4/5] w-full border border-line object-cover"
               />
-              <figcaption className="px-1 pb-1 pt-3 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-night">
-                {president.name} · {t.startup.founders.presidentRole}
+              <figcaption className="mt-3 font-mono text-[11px] text-muted">
+                {president.name}, {t.startup.founders.presidentRole}
               </figcaption>
             </figure>
 
             <div>
-              <p className="eyebrow">
-                <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-                {t.startup.home.foundersEyebrow}
-              </p>
-              <h2 className="display mt-4 text-[clamp(2rem,4.6vw,3.6rem)]">
+              <h2 className="display text-[clamp(2rem,4.6vw,3.4rem)]">
                 {t.startup.home.foundersTitle}
               </h2>
-              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
+              <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-muted">
                 {t.startup.home.foundersText}
               </p>
               <Link to={startupPath('/founders')} className="btn-outline mt-7">
                 {t.startup.home.foundersCta}
-                <ArrowRight className="h-4 w-4" />
               </Link>
-              <p className="mt-5 flex items-start gap-2 text-[12.5px] leading-relaxed text-muted">
-                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
+              <p className="mt-5 flex items-start gap-2.5 font-mono text-[11px] leading-relaxed text-muted">
+                <span className="mt-1.5 h-1 w-1 shrink-0 bg-accent" aria-hidden="true" />
                 {t.startup.founders.note}
               </p>
             </div>
@@ -263,9 +199,8 @@ export default function StartupHome() {
         title={t.startup.home.ctaTitle}
         text={t.startup.home.ctaText}
       >
-        <Link to={startupPath('/contact')} className="btn-on-accent">
+        <Link to={startupPath('/contact')} className="btn-primary">
           {t.startup.home.ctaCta}
-          <ArrowRight className="h-4 w-4" />
         </Link>
       </CtaBand>
     </>

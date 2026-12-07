@@ -20,7 +20,7 @@ export default class ErrorBoundary extends Component {
       return (
         <div className="flex min-h-[60vh] items-center justify-center px-5">
           <div className="max-w-md text-center">
-            <span className="grid mx-auto h-14 w-14 place-items-center rounded-full bg-fg text-2xl font-bold text-ink">
+            <span className="mx-auto grid h-14 w-14 place-items-center border border-fg bg-fg text-2xl font-semibold text-ink">
               !
             </span>
             <h1 className="display mt-6 text-3xl">Oops, quelque chose a cassé</h1>

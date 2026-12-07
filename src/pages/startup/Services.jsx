@@ -2,11 +2,8 @@ import { Link } from 'react-router-dom'
 import CtaBand from '../../components/CtaBand'
 import PageHeader from '../../components/PageHeader'
 import Seo from '../../components/Seo'
-import { ArrowRight, ArrowUpRight, CheckIcon } from '../../components/icons'
 import { startupPath } from '../../data/routes'
 import { useI18n } from '../../i18n'
-
-const TINTS = ['perk-yellow', 'perk-blue', 'perk-purple', 'perk-mint', 'perk-pink']
 
 export default function Services() {
   const { t } = useI18n()
@@ -16,104 +13,82 @@ export default function Services() {
       <Seo page="startupServices" path="/startup/services" />
 
       <PageHeader
-        eyebrow={t.startup.services.eyebrow}
         title={t.startup.services.title}
         lead={t.startup.services.lead}
         meta={t.startup.services.meta}
       />
 
-      <section className="shell py-10 sm:py-14">
+      <section className="shell pb-14 sm:pb-20">
         {t.startup.services.items.map((service, index) => (
           <article
             key={service.title}
             id={`service-${index + 1}`}
-            data-reveal
-            className="scroll-mt-28 border-t border-fg/10 py-10 first:border-t-0 sm:py-14"
+            className="grid scroll-mt-28 gap-8 border-t border-line py-10 first:border-t-0 first:pt-0 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14"
           >
-            <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-              <div>
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`sticker h-12 w-12 text-[13px] font-extrabold ${TINTS[index % TINTS.length]}`}
-                    aria-hidden="true"
+            <div>
+              <h2 className="display text-4xl sm:text-5xl">{service.title}</h2>
+              <p className="mt-4 max-w-lg text-[16.5px] leading-relaxed text-muted">
+                {service.text}
+              </p>
+              <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[11.5px]">
+                <span className="text-muted">{t.startup.services.priceLabel}</span>
+                <span className="text-fg">{t.startup.services.priceValue}</span>
+              </p>
+            </div>
+
+            <div className="border-t border-line pt-5">
+              <p className="meta">{t.startup.services.deliverablesLabel}</p>
+              <ul className="mt-2">
+                {service.deliverables.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-3 border-t border-line py-3 text-[15px] leading-snug text-fg/85 first:border-t-0"
                   >
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="meta">/ 05</span>
-                </div>
-                <h2 className="display mt-6 text-4xl sm:text-5xl">{service.title}</h2>
-                <p className="mt-4 max-w-lg text-[16.5px] leading-relaxed text-muted">
-                  {service.text}
-                </p>
-
-                <div className="mt-7 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-card border border-fg/15 bg-raised px-4 py-3">
-                  <span className="meta">{t.startup.services.priceLabel}</span>
-                  <span className="text-[15px] font-extrabold">{t.startup.services.priceValue}</span>
-                </div>
-              </div>
-
-              <div className="card p-5 sm:p-7">
-                <p className="meta">{t.startup.services.deliverablesLabel}</p>
-                <ul className="mt-3">
-                  {service.deliverables.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-3 border-t border-fg/10 py-3 text-[15px] leading-snug text-fg/85 first:border-t-0"
-                    >
-                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to={startupPath('/contact')}
-                  className="mt-5 inline-flex items-center gap-2 text-[12.5px] font-extrabold uppercase tracking-[0.1em] text-fg hover:text-accent-text"
-                >
-                  {t.startup.home.primaryCta}
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
+                    <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to={startupPath('/contact')}
+                className="mt-5 inline-block font-mono text-[11.5px] text-fg"
+              >
+                <span className="link-quiet">{t.startup.home.primaryCta}</span>
+              </Link>
             </div>
           </article>
         ))}
 
-        <p className="mt-6 max-w-2xl border-l-4 border-accent pl-4 text-[13px] leading-relaxed text-muted">
+        <p className="mt-8 max-w-2xl border-l-2 border-accent pl-4 font-mono text-[11.5px] leading-relaxed text-muted">
           {t.startup.services.note}
         </p>
       </section>
 
-      <section className="paper border-y border-fg/10">
+      <section className="border-y border-line bg-raised">
         <div className="shell py-14 sm:py-20">
-          <p className="eyebrow">
-            <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-            {t.startup.services.processEyebrow}
-          </p>
+          <p className="meta">{t.startup.services.processEyebrow}</p>
           <h2 className="display mt-4 max-w-2xl text-[clamp(2rem,4.6vw,3.6rem)]">
             {t.startup.services.processTitle}
           </h2>
 
-          <ol className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {t.startup.services.process.map((step, index) => (
-              <li key={step.title} className="card flex flex-col p-5" data-reveal>
-                <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-accent-text">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="display mt-5 text-2xl leading-none">{step.title}</h3>
+          <ol className="mt-9 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {t.startup.services.process.map((step) => (
+              <li key={step.title} className="border-t border-line pt-5">
+                <h3 className="display text-2xl leading-none">{step.title}</h3>
                 <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{step.text}</p>
               </li>
             ))}
           </ol>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-card border border-fg/15 bg-surface p-6">
+          <div className="mt-10 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="meta">{t.startup.services.priceLabel}</p>
-              <p className="mt-2 max-w-xl text-[15px] font-semibold leading-relaxed">
+              <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-fg">
                 {t.startup.services.priceNote}
               </p>
             </div>
-            <Link to={startupPath('/contact')} className="btn-primary">
+            <Link to={startupPath('/contact')} className="btn-primary shrink-0">
               {t.startup.services.ctaCta}
-              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -124,9 +99,8 @@ export default function Services() {
         title={t.startup.services.ctaTitle}
         text={t.startup.services.ctaText}
       >
-        <Link to={startupPath('/contact')} className="btn-on-accent">
+        <Link to={startupPath('/contact')} className="btn-primary">
           {t.startup.services.ctaCta}
-          <ArrowRight className="h-4 w-4" />
         </Link>
       </CtaBand>
     </>

@@ -3,7 +3,7 @@ import { CLUB_BASE, PORTAL_PATH, startupPath } from '../data/routes'
 import { SITE } from '../data/site'
 import { useI18n } from '../i18n'
 import { LogoMark } from './Logo'
-import { ArrowUpRight, InstagramIcon, MailIcon } from './icons'
+import { InstagramIcon, MailIcon } from './icons'
 
 export default function StartupFooter() {
   const { t } = useI18n()
@@ -16,53 +16,49 @@ export default function StartupFooter() {
   ]
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-night text-white">
-      <div className="shell relative pt-14 sm:pt-16">
+    <footer className="border-t border-white/15 bg-night text-white">
+      <div className="shell pt-14 sm:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_0.8fr_0.9fr] lg:gap-16">
           <div>
-            <Link to={startupPath('')} className="group flex items-center gap-3" aria-label="NEXTGEN CODERS">
-              <LogoMark className="h-12 w-12" />
-              <span className="display text-3xl leading-none text-white">
+            <Link to={startupPath('')} className="flex items-center gap-3" aria-label="NEXTGEN CODERS">
+              <LogoMark className="h-9 w-9" />
+              <span className="display text-2xl leading-none text-white">
                 Nextgen Coders<span className="text-accent">.</span>
               </span>
             </Link>
-            <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/70">
+            <p className="mt-5 max-w-xs text-[14.5px] leading-relaxed text-white/65">
               {t.startup.footer.blurb}
             </p>
-            <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">
-              {t.startup.footer.label}
-            </p>
+            <p className="mt-3 font-mono text-[11px] text-white/45">{t.startup.footer.label}</p>
 
-            <div className="mt-7 flex items-center gap-3">
+            <div className="mt-7 flex items-center gap-2">
               <a
                 href={SITE.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="grid h-11 w-11 place-items-center rounded-[10px] border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+                className="grid h-9 w-9 place-items-center border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-black"
                 aria-label={SITE.instagramHandle}
               >
-                <InstagramIcon className="h-5 w-5" />
+                <InstagramIcon className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${SITE.email}`}
-                className="grid h-11 w-11 place-items-center rounded-[10px] border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+                className="grid h-9 w-9 place-items-center border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-black"
                 aria-label={SITE.email}
               >
-                <MailIcon className="h-5 w-5" />
+                <MailIcon className="h-4 w-4" />
               </a>
             </div>
           </div>
 
           <nav aria-label={t.startup.footer.navTitle}>
-            <h2 className="text-[13px] font-extrabold uppercase tracking-[0.14em] text-white">
-              {t.startup.footer.navTitle}
-            </h2>
+            <h2 className="font-mono text-[11px] text-white/45">{t.startup.footer.navTitle}</h2>
             <ul className="mt-5 space-y-2.5">
               {links.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-[14px] text-white/70 transition-colors hover:text-white hover:underline hover:underline-offset-4"
+                    className="text-[13.5px] text-white/70 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -72,14 +68,12 @@ export default function StartupFooter() {
           </nav>
 
           <div>
-            <h2 className="text-[13px] font-extrabold uppercase tracking-[0.14em] text-white">
-              {t.startup.footer.contactTitle}
-            </h2>
+            <h2 className="font-mono text-[11px] text-white/45">{t.startup.footer.contactTitle}</h2>
             <ul className="mt-5 space-y-3">
               <li>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="inline-flex items-center gap-2.5 break-all text-[14px] text-white/80 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-2.5 break-all text-[13.5px] text-white/80 transition-colors hover:text-white"
                 >
                   <MailIcon className="h-4 w-4 shrink-0" />
                   {SITE.email}
@@ -90,42 +84,34 @@ export default function StartupFooter() {
                   href={SITE.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2.5 text-[14px] font-medium text-white/80 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-2.5 text-[13.5px] text-white/80 transition-colors hover:text-white"
                 >
                   <InstagramIcon className="h-4 w-4" />
                   {SITE.instagramHandle}
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </li>
               <li>
                 <Link
                   to={CLUB_BASE}
-                  className="inline-flex items-center gap-2.5 text-[14px] text-white/80 transition-colors hover:text-white"
+                  className="text-[13.5px] text-white/80 transition-colors hover:text-white"
                 >
-                  <ArrowUpRight className="h-4 w-4" />
                   {t.startup.nav.clubSite}
                 </Link>
               </li>
             </ul>
-            <p className="mt-4 max-w-[16rem] text-[12.5px] leading-relaxed text-white/45">
+            <p className="mt-4 max-w-[16rem] font-mono text-[11px] leading-relaxed text-white/40">
               {t.common.location}
             </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 py-6 text-[12px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 py-6 font-mono text-[11px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>{t.startup.footer.rights}</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link
-              to={CLUB_BASE}
-              className="font-semibold uppercase tracking-[0.14em] transition-colors hover:text-white"
-            >
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link to={CLUB_BASE} className="transition-colors hover:text-white">
               {t.startup.nav.clubSite}
             </Link>
-            <Link
-              to={PORTAL_PATH}
-              className="font-semibold uppercase tracking-[0.14em] transition-colors hover:text-white"
-            >
+            <Link to={PORTAL_PATH} className="transition-colors hover:text-white">
               {t.common.portal}
             </Link>
           </div>

@@ -21,9 +21,9 @@ export default function HeroSlideshow({ slides, lang, school }) {
   const current = slides[index]
 
   return (
-    <figure className="photo-frame relative z-10">
+    <figure>
       <div
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-night sm:aspect-[16/9]"
+        className="relative aspect-[16/10] w-full overflow-hidden border border-line bg-raised sm:aspect-[16/9]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}
@@ -43,14 +43,14 @@ export default function HeroSlideshow({ slides, lang, school }) {
               loading={slideIndex === 0 ? 'eager' : 'lazy'}
               decoding="async"
               aria-hidden={active ? undefined : 'true'}
-              className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[1600ms] ease-out motion-reduce:transition-none ${
-                active ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-out motion-reduce:transition-none ${
+                active ? 'opacity-100' : 'opacity-0'
               }`}
             />
           )
         })}
 
-        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 rounded-full bg-night/45 px-2 py-1.5 backdrop-blur-sm">
+        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 bg-black/50 p-1 backdrop-blur-sm">
           {slides.map((slide, slideIndex) => {
             const active = slideIndex === index
 
@@ -59,15 +59,13 @@ export default function HeroSlideshow({ slides, lang, school }) {
                 key={slide.src}
                 type="button"
                 onClick={() => setIndex(slideIndex)}
-                aria-label={`0${slideIndex + 1} · ${pick(slide.caption, lang)}`}
+                aria-label={`${slideIndex + 1}, ${pick(slide.caption, lang)}`}
                 aria-current={active ? 'true' : undefined}
-                className="group grid h-6 w-6 place-items-center rounded-full"
+                className="group grid h-5 w-5 place-items-center"
               >
                 <span
-                  className={`block h-2.5 rounded-full border transition-all duration-300 motion-reduce:transition-none ${
-                    active
-                      ? 'w-6 border-accent bg-accent'
-                      : 'w-2.5 border-white/80 bg-white/35 group-hover:bg-white/70'
+                  className={`block h-1.5 transition-all duration-300 motion-reduce:transition-none ${
+                    active ? 'w-5 bg-accent' : 'w-1.5 bg-white/50 group-hover:bg-white'
                   }`}
                 />
               </button>
@@ -76,11 +74,11 @@ export default function HeroSlideshow({ slides, lang, school }) {
         </div>
       </div>
 
-      <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1 pt-3 text-[11px] font-extrabold uppercase tracking-[0.12em] text-night">
+      <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 font-mono text-[11px] text-muted">
         <span>
-          0{index + 1} · {pick(current.caption, lang)}
+          {String(index + 1).padStart(2, '0')} {pick(current.caption, lang)}
         </span>
-        <span className="rounded-full bg-sun px-2.5 py-0.5">{school}</span>
+        <span>{school}</span>
       </figcaption>
     </figure>
   )

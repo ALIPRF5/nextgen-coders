@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
-import { ArrowRight } from '../components/icons'
 import { CLUB_BASE, PORTAL_PATH } from '../data/routes'
 import { useI18n } from '../i18n'
 
@@ -11,31 +10,28 @@ export default function NotFound() {
     <>
       <Seo page="notFound" path="/404" />
 
-      <section className="paper overflow-x-clip border-b border-fg/10">
+      <section className="border-b border-line">
         <div className="shell py-16 sm:py-24">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="eyebrow">
-              <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-              {t.notFound.eyebrow}
-            </p>
-            <p className="pill border-fg/15 bg-ink/80 text-muted">HTTP 404</p>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+            <p className="meta">HTTP 404</p>
+            <p className="meta">{t.notFound.eyebrow}</p>
           </div>
-          <div className="relative mt-4 w-fit">
-            <p
-              className="display display-tight select-none text-[clamp(7rem,26vw,22rem)] leading-none text-accent"
-              aria-hidden="true"
-            >
-              404
-            </p>
-          </div>
-          <h1 className="display mt-2 text-4xl sm:text-6xl lg:text-7xl">{t.notFound.title}</h1>
+
+          <p
+            className="display display-tight mt-8 select-none text-[clamp(6rem,24vw,20rem)] leading-none text-accent"
+            aria-hidden="true"
+          >
+            404
+          </p>
+
+          <h1 className="display mt-4 text-4xl sm:text-6xl lg:text-7xl">{t.notFound.title}</h1>
           <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted sm:text-base">
             {t.notFound.text}
           </p>
+
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to={PORTAL_PATH} className="btn-primary">
               {t.common.backToPortal}
-              <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to={CLUB_BASE} className="btn-outline">
               {t.common.clubSite}

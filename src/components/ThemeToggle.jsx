@@ -14,13 +14,13 @@ export default function ThemeToggle({ withLabel = false }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className={`inline-flex items-center justify-center gap-2 rounded-full border border-fg/15 text-fg transition-colors hover:border-fg/40 hover:bg-raised ${
+      className={`inline-flex items-center justify-center gap-2 border border-line text-fg transition-colors hover:border-fg ${
         withLabel ? 'h-9 px-3' : 'h-9 w-9'
       }`}
     >
       {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
       {withLabel && (
-        <span className="text-sm">{isDark ? t.common.lightMode : t.common.darkMode}</span>
+        <span className="font-mono text-[11px]">{isDark ? t.common.lightMode : t.common.darkMode}</span>
       )}
     </button>
   )

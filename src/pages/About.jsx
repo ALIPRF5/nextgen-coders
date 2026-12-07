@@ -2,11 +2,8 @@ import { Link } from 'react-router-dom'
 import CtaBand from '../components/CtaBand'
 import PageHeader from '../components/PageHeader'
 import Seo from '../components/Seo'
-import { ArrowRight } from '../components/icons'
 import { timeline } from '../data/timeline'
 import { pick, useI18n } from '../i18n'
-
-const VALUE_TINTS = ['perk-yellow', 'perk-blue', 'perk-purple']
 
 export default function About() {
   const { t, lang } = useI18n()
@@ -15,22 +12,17 @@ export default function About() {
     <>
       <Seo page="about" path="/club/about" />
 
-      <PageHeader
-        eyebrow={t.about.eyebrow}
-        title={t.about.title}
-        lead={t.about.lead}
-        meta={t.about.meta}
-      />
+      <PageHeader title={t.about.title} lead={t.about.lead} meta={t.about.meta} />
 
       <section className="shell py-14 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div data-reveal className="space-y-6">
+          <div className="space-y-6">
             {t.about.paragraphs.map((paragraph, index) => (
               <p
                 key={paragraph}
                 className={
                   index === 0
-                    ? 'max-w-3xl text-xl leading-snug tracking-[-0.01em] text-fg sm:text-2xl'
+                    ? 'max-w-3xl text-[clamp(1.35rem,2.4vw,1.9rem)] leading-[1.25] tracking-[-0.02em] text-fg'
                     : 'max-w-2xl text-[16px] leading-relaxed text-muted'
                 }
               >
@@ -39,76 +31,53 @@ export default function About() {
             ))}
           </div>
 
-          <aside data-reveal className="perk perk-yellow p-6 sm:p-7">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-night/55">
-              {t.about.presidentTitle}
+          <aside className="border-t border-line pt-5">
+            <p className="meta">{t.about.presidentTitle}</p>
+            <p className="display mt-4 text-3xl leading-none">{t.about.presidentName}</p>
+            <p className="mt-2 font-mono text-[11.5px] text-muted">{t.about.presidentRole}</p>
+            <p className="mt-5 max-w-sm text-[14.5px] leading-relaxed text-muted">
+              {t.about.presidentText}
             </p>
-            <div className="mt-6 flex items-center gap-4">
-              <span className="display grid h-14 w-14 place-items-center rounded-full border border-night/20 bg-white/80 text-xl">
-                AE
-              </span>
-              <div>
-                <p className="text-[16px] font-bold">{t.about.presidentName}</p>
-                <p className="mt-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-night/55">
-                  {t.about.presidentRole}
-                </p>
-              </div>
-            </div>
-            <p className="mt-5 text-[14px] leading-relaxed text-night/70">{t.about.presidentText}</p>
 
-            <div className="mt-6 rounded-control border border-night/10 bg-night/[0.03] p-4">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-night/55">
-                {t.about.seasonTitle}
+            <div className="mt-8 border-t border-line pt-4">
+              <p className="meta">{t.about.seasonTitle}</p>
+              <p className="mt-2 max-w-sm text-[13.5px] leading-relaxed text-muted">
+                {t.about.seasonText}
               </p>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-night/75">{t.about.seasonText}</p>
             </div>
           </aside>
         </div>
       </section>
 
       <section className="shell pb-14 sm:pb-20">
-        <div
-          data-reveal
-          className="perk perk-purple flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-9"
-        >
+        <div className="flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-night/55">
-              {t.about.galleryEyebrow}
-            </p>
+            <p className="meta">{t.about.galleryEyebrow}</p>
             <h2 className="display mt-3 text-3xl sm:text-5xl">{t.about.galleryTitle}</h2>
-            <p className="mt-3 text-[14px] leading-relaxed text-night/70">
+            <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
               {t.about.galleryTeaserText}
             </p>
           </div>
-          <Link to="/club/gallery" className="btn-invert shrink-0">
+          <Link to="/club/gallery" className="btn-outline shrink-0">
             {t.about.galleryCta}
-            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>
 
-      <section className="border-y border-fg/10 bg-raised">
+      <section className="border-y border-line bg-raised">
         <div className="shell grid gap-10 py-14 sm:py-20 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
-          <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow">{t.about.timelineEyebrow}</p>
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="meta">{t.about.timelineEyebrow}</p>
             <h2 className="display mt-4 text-4xl sm:text-5xl">{t.about.timelineTitle}</h2>
           </div>
 
           <ol>
-            {timeline.map((item, index) => (
+            {timeline.map((item) => (
               <li
                 key={item.id}
-                data-reveal
-                className="grid gap-3 border-t border-fg/10 py-6 sm:grid-cols-[0.3fr_0.7fr] sm:gap-6"
+                className="grid gap-3 border-t border-line py-6 sm:grid-cols-[0.28fr_0.72fr] sm:gap-6"
               >
-                <div>
-                  <span className="sticker h-9 w-9 bg-white text-[11px] font-extrabold">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <p className="mt-3 text-[11px] font-extrabold uppercase tracking-[0.12em] text-fg">
-                    {pick(item.date, lang)}
-                  </p>
-                </div>
+                <p className="font-mono text-[11.5px] text-fg">{pick(item.date, lang)}</p>
                 <div>
                   <h3 className="display text-xl sm:text-2xl">{pick(item.title, lang)}</h3>
                   <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted">
@@ -122,32 +91,21 @@ export default function About() {
       </section>
 
       <section className="shell py-14 sm:py-20">
-        <div data-reveal className="max-w-2xl">
-          <p className="eyebrow">{t.about.valuesEyebrow}</p>
+        <div className="max-w-2xl">
+          <p className="meta">{t.about.valuesEyebrow}</p>
           <h2 className="display mt-4 text-4xl sm:text-5xl">{t.about.valuesTitle}</h2>
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          {t.about.values.map((value, index) => (
-            <div
-              key={value.title}
-              data-reveal
-              className={`perk p-6 ${VALUE_TINTS[index % VALUE_TINTS.length]}`}
-            >
-              <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-night/55">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 className="display mt-10 text-[1.8rem] leading-none">{value.title}</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-night/70">{value.text}</p>
+        <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+          {t.about.values.map((value) => (
+            <div key={value.title} className="border-t border-line pt-5">
+              <h3 className="display text-[1.8rem] leading-none">{value.title}</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted">{value.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <CtaBand
-        eyebrow={t.home.ctaEyebrow}
-        title={t.about.ctaTitle}
-        text={t.about.ctaText}
-      />
+      <CtaBand eyebrow={t.home.ctaEyebrow} title={t.about.ctaTitle} text={t.about.ctaText} />
     </>
   )
 }

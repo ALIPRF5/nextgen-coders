@@ -1,13 +1,7 @@
 import { useState } from 'react'
 import PageHeader from '../../components/PageHeader'
 import Seo from '../../components/Seo'
-import {
-  ArrowUpRight,
-  CheckIcon,
-  InstagramIcon,
-  MailIcon,
-  MapPinIcon,
-} from '../../components/icons'
+import { CheckIcon, InstagramIcon, MailIcon, MapPinIcon } from '../../components/icons'
 import { SITE } from '../../data/site'
 import { useI18n } from '../../i18n'
 
@@ -36,8 +30,8 @@ export default function Contact() {
     setErrors(next)
     if (Object.keys(next).length > 0) return
 
-    const subject = `${copy.mailSubject} � ${form.subject || copy.subjectPlaceholder}`
-    const body = `${form.message.trim()}\n\n� ${form.name.trim()}\n${form.email.trim()}`
+    const subject = `${copy.mailSubject} — ${form.subject || copy.subjectPlaceholder}`
+    const body = `${form.message.trim()}\n\n— ${form.name.trim()}\n${form.email.trim()}`
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`
@@ -48,95 +42,66 @@ export default function Contact() {
     <>
       <Seo page="startupContact" path="/startup/contact" />
 
-      <PageHeader
-        eyebrow={copy.eyebrow}
-        title={copy.title}
-        lead={copy.lead}
-        meta={copy.meta}
-      />
+      <PageHeader title={copy.title} lead={copy.lead} meta={copy.meta} />
 
       <section className="shell py-12 sm:py-16">
-        <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
             <a
               href={`mailto:${SITE.email}`}
-              className="perk perk-yellow group flex min-h-[190px] flex-col justify-between p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6"
+              className="group border-t border-line pt-4 transition-colors hover:border-accent"
             >
-              <div>
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-night/20 bg-white/75 text-night">
-                  <MailIcon className="h-5 w-5" />
-                </span>
-                <h2 className="display mt-5 text-2xl leading-none">{copy.emailTitle}</h2>
-                <p className="mt-2 break-all text-[13px] leading-relaxed text-night/70">
-                  {SITE.email}
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.1em]">
-                {copy.emailCta}
-                <ArrowUpRight className="h-3.5 w-3.5" />
+              <span className="inline-grid h-9 w-9 place-items-center border border-line text-fg transition-colors group-hover:border-accent group-hover:text-accent-text">
+                <MailIcon className="h-4 w-4" />
               </span>
+              <p className="meta mt-4">{copy.emailTitle}</p>
+              <p className="mt-2 break-all text-[15px] text-fg">
+                <span className="link-quiet">{SITE.email}</span>
+              </p>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">{copy.emailText}</p>
             </a>
 
             <a
               href={SITE.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="perk perk-blue group flex min-h-[190px] flex-col justify-between p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6"
+              className="group border-t border-line pt-4 transition-colors hover:border-accent"
             >
-              <div>
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-night/20 bg-white/75 text-night">
-                  <InstagramIcon className="h-5 w-5" />
-                </span>
-                <h2 className="display mt-5 text-2xl leading-none">{copy.instagramTitle}</h2>
-                <p className="mt-2 text-[13px] leading-relaxed text-night/70">
-                  {SITE.instagramHandle}
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.1em]">
-                {copy.instagramCta}
-                <ArrowUpRight className="h-3.5 w-3.5" />
+              <span className="inline-grid h-9 w-9 place-items-center border border-line text-fg transition-colors group-hover:border-accent group-hover:text-accent-text">
+                <InstagramIcon className="h-4 w-4" />
               </span>
+              <p className="meta mt-4">{copy.instagramTitle}</p>
+              <p className="mt-2 text-[15px] text-fg">
+                <span className="link-quiet">{SITE.instagramHandle}</span>
+              </p>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">{copy.instagramText}</p>
             </a>
 
-            <div className="perk perk-purple flex min-h-[190px] flex-col justify-between p-5 sm:p-6">
-              <div>
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-night/20 bg-white/75 text-night">
-                  <MapPinIcon className="h-5 w-5" />
-                </span>
-                <h2 className="display mt-5 text-2xl leading-none">{copy.locationTitle}</h2>
-                <p className="mt-2 text-[13px] leading-relaxed text-night/70">
-                  {copy.locationText}
-                </p>
-              </div>
+            <div className="border-t border-line pt-4">
+              <span className="inline-grid h-9 w-9 place-items-center border border-line text-fg">
+                <MapPinIcon className="h-4 w-4" />
+              </span>
+              <p className="meta mt-4">{copy.locationTitle}</p>
+              <p className="mt-2 text-[15px] text-fg">{copy.locationText}</p>
             </div>
 
-            <div className="card flex min-h-[160px] flex-col justify-between gap-3 p-5 sm:p-6">
-              <div>
-                <p className="meta">{copy.phoneTitle}</p>
-                <p className="display mt-2 text-2xl leading-none text-muted">{copy.phoneValue}</p>
-              </div>
-              <p className="text-[12.5px] leading-relaxed text-muted">{copy.phoneText}</p>
+            <div className="border-t border-line pt-4">
+              <p className="meta">{copy.phoneTitle}</p>
+              <p className="mt-2 text-[15px] text-fg">{copy.phoneValue}</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">{copy.phoneText}</p>
             </div>
           </div>
 
-          <div data-reveal className="card p-5 sm:p-8">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 className="display text-3xl sm:text-4xl">{copy.formTitle}</h2>
-                <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-muted">
-                  {copy.formLead}
-                </p>
-              </div>
-              <span
-                className="mt-2 hidden h-2.5 w-2.5 shrink-0 rounded-full bg-accent sm:block"
-                aria-hidden="true"
-              />
-            </div>
+          <div className="panel p-6 sm:p-8">
+            <h2 className="display text-3xl sm:text-4xl">{copy.formTitle}</h2>
+            <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-muted">
+              {copy.formLead}
+            </p>
 
-            <form className="mt-7 grid gap-4" onSubmit={handleSubmit} noValidate>
-              <div className="grid gap-4 sm:grid-cols-2">
+            <form className="mt-7 grid gap-6" onSubmit={handleSubmit} noValidate>
+              <div className="grid gap-6 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="startup-name" className="mb-1.5 block text-[12.5px] font-extrabold">
+                  <label htmlFor="startup-name" className="text-[13px] font-semibold">
                     {copy.name} <span className="text-accent-text">*</span>
                   </label>
                   <input
@@ -144,7 +109,7 @@ export default function Contact() {
                     name="name"
                     type="text"
                     autoComplete="name"
-                    className={`input ${errors.name ? 'input-error' : ''}`}
+                    className={`input mt-1 ${errors.name ? 'input-error' : ''}`}
                     placeholder={copy.namePlaceholder}
                     value={form.name}
                     onChange={(event) => update('name', event.target.value)}
@@ -152,14 +117,14 @@ export default function Contact() {
                     aria-describedby={errors.name ? 'startup-name-error' : undefined}
                   />
                   {errors.name && (
-                    <p id="startup-name-error" className="mt-1.5 text-[12px] font-semibold text-red-600">
+                    <p id="startup-name-error" className="mt-2 font-mono text-[11.5px] text-accent-text">
                       {errors.name}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="startup-email" className="mb-1.5 block text-[12.5px] font-extrabold">
+                  <label htmlFor="startup-email" className="text-[13px] font-semibold">
                     {copy.email} <span className="text-accent-text">*</span>
                   </label>
                   <input
@@ -167,7 +132,7 @@ export default function Contact() {
                     name="email"
                     type="email"
                     autoComplete="email"
-                    className={`input ${errors.email ? 'input-error' : ''}`}
+                    className={`input mt-1 ${errors.email ? 'input-error' : ''}`}
                     placeholder={copy.emailPlaceholder}
                     value={form.email}
                     onChange={(event) => update('email', event.target.value)}
@@ -175,7 +140,7 @@ export default function Contact() {
                     aria-describedby={errors.email ? 'startup-email-error' : undefined}
                   />
                   {errors.email && (
-                    <p id="startup-email-error" className="mt-1.5 text-[12px] font-semibold text-red-600">
+                    <p id="startup-email-error" className="mt-2 font-mono text-[11.5px] text-accent-text">
                       {errors.email}
                     </p>
                   )}
@@ -183,13 +148,13 @@ export default function Contact() {
               </div>
 
               <div>
-                <label htmlFor="startup-subject" className="mb-1.5 block text-[12.5px] font-extrabold">
+                <label htmlFor="startup-subject" className="text-[13px] font-semibold">
                   {copy.subject}
                 </label>
                 <select
                   id="startup-subject"
                   name="subject"
-                  className="input"
+                  className="input mt-1 [&>option]:bg-ink [&>option]:text-fg"
                   value={form.subject}
                   onChange={(event) => update('subject', event.target.value)}
                 >
@@ -203,14 +168,14 @@ export default function Contact() {
               </div>
 
               <div>
-                <label htmlFor="startup-message" className="mb-1.5 block text-[12.5px] font-extrabold">
+                <label htmlFor="startup-message" className="text-[13px] font-semibold">
                   {copy.message} <span className="text-accent-text">*</span>
                 </label>
                 <textarea
                   id="startup-message"
                   name="message"
                   rows="6"
-                  className={`input resize-y ${errors.message ? 'input-error' : ''}`}
+                  className={`input mt-1 resize-y ${errors.message ? 'input-error' : ''}`}
                   placeholder={copy.messagePlaceholder}
                   value={form.message}
                   onChange={(event) => update('message', event.target.value)}
@@ -218,25 +183,24 @@ export default function Contact() {
                   aria-describedby={errors.message ? 'startup-message-error' : undefined}
                 />
                 {errors.message && (
-                  <p id="startup-message-error" className="mt-1.5 text-[12px] font-semibold text-red-600">
+                  <p id="startup-message-error" className="mt-2 font-mono text-[11.5px] text-accent-text">
                     {errors.message}
                   </p>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <button type="submit" className="btn-primary">
-                  {copy.submit}
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
-                <p className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted">
+              <div className="flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="max-w-xs font-mono text-[11px] leading-relaxed text-muted">
                   {copy.requiredNote}
                 </p>
+                <button type="submit" className="btn-primary w-full shrink-0 sm:w-auto">
+                  {copy.submit}
+                </button>
               </div>
 
               {sent && (
-                <p className="flex items-start gap-2 rounded-control border border-green-600/30 bg-green-50 px-4 py-3 text-[13px] font-semibold leading-relaxed text-green-800">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                <p className="flex items-start gap-2 border-l-2 border-accent pl-4 text-[13px] leading-relaxed text-fg">
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
                   {copy.formLead}
                 </p>
               )}
@@ -246,7 +210,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 border-t border-fg/10 pt-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
+        <div className="mt-14 grid gap-8 border-t border-line pt-8 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
             <h2 className="display text-3xl">{copy.faqTitle}</h2>
             <p className="mt-3 flex items-start gap-2 text-[12.5px] leading-relaxed text-muted">
@@ -254,10 +218,10 @@ export default function Contact() {
               {copy.asideText}
             </p>
           </div>
-          <dl className="grid gap-4 sm:grid-cols-3">
+          <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
             {copy.faq.map((item) => (
-              <div key={item.q} className="card p-5" data-reveal>
-                <dt className="text-[13.5px] font-extrabold leading-snug">{item.q}</dt>
+              <div key={item.q} className="border-t border-line pt-4">
+                <dt className="text-[13.5px] font-semibold leading-snug">{item.q}</dt>
                 <dd className="mt-2 text-[13px] leading-relaxed text-muted">{item.a}</dd>
               </div>
             ))}

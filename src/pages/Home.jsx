@@ -2,20 +2,13 @@ import { Link } from 'react-router-dom'
 import CtaBand from '../components/CtaBand'
 import HeroSlideshow from '../components/HeroSlideshow'
 import Seo from '../components/Seo'
+import Terminal from '../components/Terminal'
 import TrackCard from '../components/TrackCard'
-import {
-  ArrowRight,
-  InstagramIcon,
-  MapPinIcon,
-} from '../components/icons'
+import { InstagramIcon, MapPinIcon } from '../components/icons'
 import { heroSlides } from '../data/hero'
 import { SITE } from '../data/site'
 import { tracks } from '../data/tracks'
-import { pick, useI18n } from '../i18n'
-
-const PILLAR_TINTS = ['perk-yellow', 'perk-blue', 'perk-purple']
-
-const [mottoLead, mottoTail] = SITE.tagline.split(', ')
+import { useI18n } from '../i18n'
 
 export default function Home() {
   const { t, lang } = useI18n()
@@ -24,286 +17,236 @@ export default function Home() {
     <>
       <Seo page="home" path="/club" />
 
-      <section className="paper overflow-x-clip border-b border-fg/10">
-        <div className="shell pt-10 sm:pt-14">
-          <p className="eyebrow">
-            <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-            {t.home.eyebrow}
-          </p>
+      <section className="border-b border-line">
+        <div className="shell pt-12 sm:pt-16">
+          <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+            <div>
+              <h1 className="display display-tight text-[clamp(2.7rem,7.4vw,6rem)]">
+                <span className="block">{t.home.titleLine1}</span>
+                <span className="block">{t.home.titleLine2}</span>
+              </h1>
 
-          <h1 className="display display-tight mt-8 text-[clamp(2.9rem,8.6vw,8.4rem)]">
-            <span className="animate-rise block">{t.home.titleLine1}</span>
-            <span className="animate-rise relative block text-accent [animation-delay:120ms]">
-              {t.home.titleLine2}
-            </span>
-          </h1>
+              <p className="mt-7 max-w-[52ch] text-[16.5px] leading-relaxed text-muted">
+                {t.home.lead}
+              </p>
 
-          <div className="mt-9 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-            <p className="max-w-xl text-[17px] leading-relaxed text-muted sm:text-lg">
-              {t.home.lead}
-            </p>
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Link to="/club/join" className="btn-primary">
-                {t.common.joinCta}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link to="/club/events" className="btn-outline">
-                {t.common.seeEvents}
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/club/join" className="btn-primary">
+                  {t.common.joinCta}
+                </Link>
+                <Link to="/club/events" className="btn-outline">
+                  {t.common.seeEvents}
+                </Link>
+              </div>
+
+              <p className="mt-8 font-mono text-[11.5px] text-muted">
+                {t.common.location.replace(' · ', ', ')}
+              </p>
             </div>
+
+            <Terminal />
           </div>
 
-          <div className="relative mx-auto mt-10 max-w-5xl pb-10 sm:mt-14 sm:pb-14">
+          <div className="mt-12 sm:mt-16">
             <HeroSlideshow slides={heroSlides} lang={lang} school={t.common.school} />
           </div>
 
-          <div className="grid grid-cols-3 gap-3 border-t border-fg/10 pt-6">
+          <div className="grid grid-cols-3 gap-4 border-t border-line pt-6 pb-12 sm:pb-16">
             {t.home.stats.map((stat) => (
               <div key={stat.label}>
                 <p className="display text-4xl leading-none sm:text-5xl">{stat.value}</p>
-                <p className="meta mt-2">{stat.label}</p>
+                <p className="mt-2 font-mono text-[11px] text-muted">{stat.label}</p>
               </div>
             ))}
           </div>
-          <p className="meta mt-4 pb-10">{t.home.statsLabel}</p>
+          <p className="pb-10 font-mono text-[11px] text-muted sm:pb-14">{t.home.statsLabel}</p>
         </div>
       </section>
 
-      <section id="announcement" className="paper overflow-x-clip border-b border-fg/10">
+      <section id="announcement" className="border-b border-line">
         <div className="shell py-14 sm:py-20">
-          <div className="relative overflow-hidden rounded-card border border-fg/15 bg-surface">
-            <div className="relative grid gap-8 p-5 sm:p-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-12 lg:p-10">
-              <figure
-                data-reveal
-                className="photo-frame relative mx-auto w-full max-w-[360px] self-start lg:self-center"
-              >
-                <img
-                  src="/images/announcement-autumn-school.webp"
-                  alt={t.announcement.posterAlt}
-                  width="760"
-                  height="1051"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full rounded-[4px]"
-                />
-                <figcaption className="px-1 pb-1 pt-3 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-night">
-                  {t.announcement.posterCaption}
-                </figcaption>
-              </figure>
+          <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+            <figure className="self-start">
+              <img
+                src="/images/announcement-autumn-school.webp"
+                alt={t.announcement.posterAlt}
+                width="760"
+                height="1051"
+                loading="lazy"
+                decoding="async"
+                className="w-full max-w-[320px] border border-line"
+              />
+              <figcaption className="mt-3 font-mono text-[11px] text-muted">
+                {t.announcement.posterCaption}
+              </figcaption>
+            </figure>
 
-              <div data-reveal className="flex flex-col">
-                <p className="eyebrow">
-                  <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-                  {t.announcement.eyebrow}
-                </p>
+            <div>
+              <p className="meta">{t.announcement.eyebrow}</p>
 
-                <h2 className="display mt-4 text-[clamp(2.8rem,7vw,5rem)] leading-[0.88]">
-                  {t.announcement.badge}
-                </h2>
-                <p className="display mt-4 max-w-xl text-[clamp(1.35rem,2.6vw,2rem)] leading-[1.08]">
-                  {t.announcement.title}{' '}
-                  <span className="text-muted">{t.announcement.titleLead}</span>
-                </p>
+              <h2 className="display mt-4 text-[clamp(2.6rem,6vw,4.6rem)] leading-[0.9]">
+                {t.announcement.badge}
+              </h2>
+              <p className="display mt-4 max-w-[24ch] text-[clamp(1.3rem,2.4vw,1.9rem)] leading-[1.1]">
+                {t.announcement.title}{' '}
+                <span className="text-muted">{t.announcement.titleLead}</span>
+              </p>
 
-                <div className="mt-6 flex flex-wrap gap-2">
-                  <span className="pill border-fg/15 bg-raised text-fg">
-                    {t.announcement.dateLabel} · {t.announcement.dateNote}
-                  </span>
-                  <span className="pill border-fg/15 bg-raised text-fg">
-                    <MapPinIcon className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
-                    {t.announcement.location}
-                  </span>
-                </div>
+              <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 font-mono text-[11.5px] text-muted">
+                <span>
+                  {t.announcement.dateLabel}, {t.announcement.dateNote}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPinIcon className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
+                  {t.announcement.location}
+                </span>
+              </div>
 
-                <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-                  {t.announcement.intro}
-                </p>
+              <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-muted">
+                {t.announcement.intro}
+              </p>
 
-                <p className="meta mt-7">{t.announcement.programmeLabel}</p>
-                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {t.announcement.programme.map((item) => (
-                    <li
-                      key={item.title}
-                      className="flex items-center gap-3 rounded-control border border-fg/10 bg-raised px-4 py-3"
-                    >
-                      <span className="text-lg leading-none" aria-hidden="true">
-                        {item.emoji}
-                      </span>
-                      <span className="text-[13.5px] font-bold">{item.title}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 border-t border-fg/10 pt-5">
-                  <p className="meta">{t.announcement.partnersLabel}</p>
-                  <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-muted">
-                    {t.announcement.partnersText}
-                  </p>
-                </div>
-
-                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 pt-7">
-                  <p className="inline-flex items-center gap-2 rounded-full border border-fg bg-accent px-4 py-2 text-[10.5px] font-bold uppercase tracking-[0.1em] text-night">
-                    <span className="h-1.5 w-1.5 rounded-full bg-night" aria-hidden="true" />
-                    {t.announcement.soonLabel}
-                  </p>
-                  <p className="text-[12.5px] font-bold text-muted">{t.announcement.soonText}</p>
-                  <a
-                    href={SITE.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ml-auto inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-fg hover:text-accent-text"
+              <p className="meta mt-8">{t.announcement.programmeLabel}</p>
+              <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
+                {t.announcement.programme.map((item) => (
+                  <li
+                    key={item.title}
+                    className="flex items-center gap-3 border-t border-line py-2.5 text-[13.5px] font-medium"
                   >
-                    <InstagramIcon className="h-4 w-4" />
-                    {SITE.instagramHandle}
-                  </a>
-                </div>
+                    <span className="h-1 w-1 shrink-0 bg-accent" aria-hidden="true" />
+                    {item.title}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 border-t border-line pt-4">
+                <p className="meta">{t.announcement.partnersLabel}</p>
+                <p className="mt-2 max-w-[60ch] text-[13px] leading-relaxed text-muted">
+                  {t.announcement.partnersText}
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <p className="inline-flex items-center gap-2 font-mono text-[11px] text-accent-text">
+                  <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
+                  {t.announcement.soonLabel}
+                </p>
+                <a
+                  href={SITE.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-fg"
+                >
+                  <InstagramIcon className="h-3.5 w-3.5" />
+                  {SITE.instagramHandle}
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-accent text-night">
-        <div className="shell relative grid gap-6 py-9 sm:py-12 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-12">
-          <span className="sticker -rotate-3 justify-self-start bg-night px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
-            {t.home.mottoLabel}
-          </span>
-          <p className="display text-[clamp(2.2rem,6.4vw,5rem)] leading-[0.88]">
-            {mottoLead},{' '}
-            <span className="italic text-night/70">{mottoTail}</span>
-          </p>
+      <section className="bg-accent text-black">
+        <div className="shell grid gap-5 py-10 sm:py-12 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-14">
+          <p className="font-mono text-[11px] text-black/60">{t.home.mottoLabel}</p>
+          <p className="display text-[clamp(2rem,5.6vw,4.4rem)] leading-[0.95]">{SITE.tagline}</p>
         </div>
       </section>
 
       <section className="shell py-16 sm:py-24">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-          <div data-reveal>
-            <p className="eyebrow">{t.home.whatEyebrow}</p>
-            <h2 className="display mt-4 text-4xl sm:text-5xl lg:text-6xl">{t.home.whatTitle}</h2>
-            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted">
-              {t.home.tracksLead}
-            </p>
+        <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+          <div>
+            <h2 className="display text-4xl sm:text-5xl">{t.home.whatTitle}</h2>
             <Link
-              to="/club/tracks"
-              className="mt-5 inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.14em] text-fg hover:text-accent-text"
+              to="/club/about"
+              className="mt-6 inline-block font-mono text-[11.5px] text-fg"
             >
-              {t.common.seeTracks}
-              <ArrowRight className="h-4 w-4" />
+              <span className="link-quiet">{t.home.aboutCta}</span>
             </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            {t.home.pillars.map((pillar, index) => (
-              <div
-                key={pillar.title}
-                data-reveal
-                className={`perk flex flex-col p-5 sm:p-6 ${PILLAR_TINTS[index % PILLAR_TINTS.length]}`}
-              >
-                <span className="sticker h-10 w-10 bg-white/80 text-[12px] font-extrabold">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="display mt-12 text-[1.7rem] leading-none">{pillar.title}</h3>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-night/70">{pillar.text}</p>
+          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
+            {t.home.pillars.map((pillar) => (
+              <div key={pillar.title} className="border-t border-line pt-5">
+                <h3 className="display text-[1.6rem] leading-none">{pillar.title}</h3>
+                <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{pillar.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-y border-fg/10 bg-raised">
+      <section className="border-y border-line bg-raised">
         <div className="shell py-16 sm:py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-2xl" data-reveal>
-              <p className="eyebrow">{t.home.tracksEyebrow}</p>
-              <h2 className="display mt-4 text-4xl sm:text-5xl">{t.home.tracksTitle}</h2>
-              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
+            <div className="max-w-2xl">
+              <h2 className="display text-4xl sm:text-5xl">{t.home.tracksTitle}</h2>
+              <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-muted">
                 {t.home.tracksLead}
               </p>
             </div>
             <Link
               to="/club/tracks"
-              className="hidden items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.14em] text-fg hover:text-accent-text sm:inline-flex"
+              className="hidden font-mono text-[11.5px] text-fg sm:inline-block"
             >
-              {t.common.seeTracks}
-              <ArrowRight className="h-4 w-4" />
+              <span className="link-quiet">{t.common.seeTracks}</span>
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {tracks.map((track, index) => (
-              <TrackCard key={track.id} track={track} index={index} />
+          <div className="mt-10 grid gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+            {tracks.map((track) => (
+              <TrackCard key={track.id} track={track} />
             ))}
-            <div
-              data-reveal
-              className="relative flex flex-col justify-between overflow-hidden rounded-card border border-fg/15 bg-night p-6 text-white sm:p-7"
-            >
-              <div className="relative">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/50">
-                  {t.tracks.eyebrow}
-                </p>
-                <h3 className="display mt-12 text-[1.9rem] leading-none sm:mt-16 sm:text-3xl">
-                  {t.tracks.ctaTitle}
-                </h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-white/65">{t.tracks.ctaText}</p>
-              </div>
-              <Link to="/club/join" className="btn-invert mt-7 w-fit">
-                {t.common.joinCta}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
           </div>
 
-          <Link
-            to="/club/tracks"
-            className="mt-6 inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.14em] text-fg sm:hidden"
-          >
-            {t.common.seeTracks}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
+            <div>
+              <h3 className="display text-2xl">{t.tracks.ctaTitle}</h3>
+              <p className="mt-1 max-w-[52ch] text-[13.5px] leading-relaxed text-muted">
+                {t.tracks.ctaText}
+              </p>
+            </div>
+            <Link to="/club/join" className="btn-primary">
+              {t.common.joinCta}
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-y border-fg/15 bg-night text-white">
-        <div className="shell relative grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.5fr_0.5fr] lg:items-end">
-          <div data-reveal>
-            <p className="eyebrow text-white/55">
-              <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-              {t.home.nextEyebrow}
-            </p>
-            <h2 className="display mt-6 text-[clamp(3.4rem,11vw,9rem)] leading-[0.82] text-accent">
+      <section className="bg-night text-white">
+        <div className="shell grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
+          <div>
+            <p className="font-mono text-[11px] text-white/45">{t.home.nextEyebrow}</p>
+            <h2 className="display mt-4 text-[clamp(2.6rem,7vw,5.2rem)] leading-[0.9]">
               {t.announcement.badge}
             </h2>
-            <p className="display mt-4 max-w-2xl text-[clamp(1.4rem,2.8vw,2.1rem)] leading-[1.1] text-white">
+            <p className="display mt-4 max-w-[26ch] text-[clamp(1.3rem,2.6vw,1.9rem)] leading-[1.1] text-white/90">
               {t.announcement.title}{' '}
-              <span className="text-white/60">{t.announcement.titleLead}</span>
+              <span className="text-white/55">{t.announcement.titleLead}</span>
             </p>
-            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-accent">
+            <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11.5px] text-accent">
               <span>
-                {t.announcement.dateLabel} · {t.announcement.dateNote}
+                {t.announcement.dateLabel}, {t.announcement.dateNote}
               </span>
-              <span className="hidden h-1 w-1 rounded-full bg-accent/60 sm:block" aria-hidden="true" />
               <span className="inline-flex items-center gap-1.5">
                 <MapPinIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 {t.announcement.location}
               </span>
             </p>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70 sm:text-base">
+            <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-white/65">
               {t.announcement.intro}
             </p>
-            <p className="mt-4 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white/45">
-              {t.announcement.soonLabel}
-            </p>
+            <p className="mt-4 font-mono text-[11px] text-white/40">{t.announcement.soonLabel}</p>
           </div>
-          <div data-reveal className="flex flex-wrap gap-3 lg:justify-end">
+          <div className="flex flex-wrap gap-3 lg:justify-end">
             <Link to="/club/events" className="btn-primary">
               {t.home.nextCta}
-              <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href={SITE.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn border border-white/40 px-6 py-3 text-white hover:bg-white/10"
+              className="btn border border-white/30 text-white hover:border-white"
             >
               <InstagramIcon className="h-4 w-4" />
               {SITE.instagramHandle}
@@ -312,9 +255,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="paper border-y border-fg/10">
+      <section className="border-b border-line">
         <div className="shell grid gap-10 py-16 sm:py-24 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
-          <figure data-reveal className="photo-frame relative mx-auto w-full max-w-md">
+          <figure>
             <img
               src="/images/home-about.webp"
               alt={t.home.aboutImageAlt}
@@ -322,43 +265,29 @@ export default function Home() {
               height="667"
               loading="lazy"
               decoding="async"
-              className="aspect-[3/2] w-full rounded-[4px] object-cover"
+              className="aspect-[3/2] w-full border border-line object-cover"
             />
-            <figcaption className="px-1 pb-1 pt-3 text-[11px] font-extrabold uppercase tracking-[0.12em] text-night">
-              02 · {t.home.aboutImageCaption}
+            <figcaption className="mt-3 font-mono text-[11px] text-muted">
+              {t.home.aboutImageCaption}
             </figcaption>
           </figure>
 
-          <div data-reveal>
-            <p className="eyebrow">{t.home.aboutEyebrow}</p>
-            <h2 className="display mt-4 text-4xl sm:text-5xl lg:text-6xl">{t.home.aboutTitle}</h2>
-            <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-muted">{t.home.aboutText}</p>
+          <div>
+            <h2 className="display text-4xl sm:text-5xl">{t.home.aboutTitle}</h2>
+            <p className="mt-5 max-w-[52ch] text-[16px] leading-relaxed text-muted">
+              {t.home.aboutText}
+            </p>
             <Link to="/club/about" className="btn-outline mt-8">
               {t.home.aboutCta}
-              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      <CtaBand
-        eyebrow={t.home.ctaEyebrow}
-        title={t.home.ctaTitle}
-        text={t.home.ctaText}
-      >
-        <Link to="/club/join" className="btn-on-accent">
+      <CtaBand eyebrow={t.home.ctaEyebrow} title={t.home.ctaTitle} text={t.home.ctaText}>
+        <Link to="/club/join" className="btn-primary">
           {t.common.joinCta}
-          <ArrowRight className="h-4 w-4" />
         </Link>
-        <a
-          href={SITE.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn border border-night/40 px-6 py-3 text-night hover:bg-night/10"
-        >
-          <InstagramIcon className="h-4 w-4" />
-          {SITE.instagramHandle}
-        </a>
       </CtaBand>
     </>
   )

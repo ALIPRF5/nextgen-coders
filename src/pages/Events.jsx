@@ -17,86 +17,74 @@ export default function Events() {
       <Seo page="events" path="/club/events" />
 
       <PageHeader
-        eyebrow={t.events.eyebrow}
         title={t.events.title}
         lead={t.events.lead}
         meta={`${past.length} ${t.events.unitEvents} · ${t.announcement.dateLabel}`}
       />
 
-      <section className="shell py-14 sm:py-20">
-        <div className="flex flex-wrap items-center gap-3">
-          <h2 className="display text-3xl sm:text-4xl">{t.events.upcomingTitle}</h2>
-          <span className="pill border-accent/30 bg-accent-soft py-1.5 text-accent-text">
-            {t.announcement.dateLabel}
-          </span>
-        </div>
-
-        <div
-          data-reveal
-          className="relative mt-7 overflow-hidden rounded-card border border-fg/15 bg-accent p-6 text-night sm:p-9 lg:p-12"
-        >
-          <div className="relative grid gap-10 lg:grid-cols-[1fr_260px] lg:items-center lg:gap-12">
+      <section className="border-b border-white/15 bg-night text-white">
+        <div className="shell py-14 sm:py-20">
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-night/55">
-                {t.events.next}
-              </p>
-              <p className="display mt-4 text-[clamp(3rem,9vw,6.5rem)] leading-[0.84]">
+              <p className="font-mono text-[11.5px] text-accent">{t.events.next}</p>
+              <p className="display display-tight mt-5 text-[clamp(3rem,8vw,6rem)]">
                 {t.announcement.badge}
               </p>
-              <p className="display mt-3 max-w-2xl text-[clamp(1.2rem,2.4vw,1.7rem)] leading-[1.12]">
+              <p className="display mt-4 max-w-2xl text-[clamp(1.25rem,2.4vw,1.8rem)] leading-[1.12]">
                 {t.announcement.title}{' '}
-                <span className="text-night/65">{t.announcement.titleLead}</span>
+                <span className="text-white/55">{t.announcement.titleLead}</span>
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                <span className="pill border-night/25 bg-night/10">
-                  {t.announcement.dateLabel} · {t.announcement.dateNote}
+              <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11.5px] text-white/55">
+                <span>
+                  {t.announcement.dateLabel}, {t.announcement.dateNote}
                 </span>
-                <span className="pill border-night/25 bg-night/10">
-                  <MapPinIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPinIcon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   {t.announcement.location}
                 </span>
-              </div>
+              </p>
 
-              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-night/75">
+              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/65">
                 {t.announcement.intro}
               </p>
 
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {t.announcement.programme.map((item) => (
-                  <li
-                    key={item.title}
-                    className="pill border-night/20 bg-white/45 normal-case tracking-normal"
-                  >
-                    <span className="text-[13px] leading-none" aria-hidden="true">
-                      {item.emoji}
-                    </span>
-                    {item.title}
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-8 border-t border-white/15 pt-4">
+                <p className="font-mono text-[11px] text-white/45">
+                  {t.announcement.programmeLabel}
+                </p>
+                <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
+                  {t.announcement.programme.map((item) => (
+                    <li
+                      key={item.title}
+                      className="flex items-center gap-3 border-t border-white/10 py-2.5 text-[13.5px] text-white/80"
+                    >
+                      <span className="h-1 w-1 shrink-0 bg-accent" aria-hidden="true" />
+                      {item.title}
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-              <p className="mt-5 max-w-xl text-[12.5px] leading-relaxed text-night/60">
+              <p className="mt-5 max-w-xl text-[12.5px] leading-relaxed text-white/45">
                 {t.announcement.partnersText}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <p className="pill border-night bg-night text-accent">
-                  {t.announcement.soonLabel}
-                </p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <p className="font-mono text-[11px] text-accent">{t.announcement.soonLabel}</p>
                 <a
                   href={SITE.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn border border-night/40 px-5 py-2.5 text-night hover:bg-night/10"
+                  className="inline-flex items-center gap-2 text-[12.5px] text-white/70 transition-colors hover:text-white"
                 >
-                  <InstagramIcon className="h-4 w-4" />
+                  <InstagramIcon className="h-3.5 w-3.5" />
                   {SITE.instagramHandle}
                 </a>
               </div>
             </div>
 
-            <figure className="photo-frame mx-auto w-full max-w-[260px]">
+            <figure className="mx-auto w-full max-w-[300px] lg:justify-self-end">
               <img
                 src="/images/announcement-autumn-school.webp"
                 alt={t.announcement.posterAlt}
@@ -104,27 +92,28 @@ export default function Events() {
                 height="1051"
                 loading="lazy"
                 decoding="async"
-                className="w-full rounded-[4px]"
+                className="w-full border border-white/25"
               />
-              <figcaption className="px-1 pb-1 pt-3 text-[10px] font-extrabold uppercase tracking-[0.12em] text-night">
-                {t.announcement.dateLabel}
+              <figcaption className="mt-3 font-mono text-[11px] text-white/45">
+                {t.announcement.posterCaption}
               </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <section className="border-y border-fg/10 bg-raised">
-        <div className="shell py-14 sm:py-20">
-          <div className="max-w-xl">
-            <h2 className="display text-3xl sm:text-4xl">{t.events.pastTitle}</h2>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{t.events.note}</p>
-          </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            {past.map((event, index) => (
-              <EventCard key={event.id} event={event} index={index} />
-            ))}
-          </div>
+      <section className="shell py-14 sm:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+          <h2 className="display text-3xl sm:text-4xl">{t.events.pastTitle}</h2>
+          <p className="max-w-sm font-mono text-[11px] leading-relaxed text-muted">
+            {t.events.note}
+          </p>
+        </div>
+
+        <div>
+          {past.map((event) => (
+            <EventCard key={event.id} event={event} />
+          ))}
         </div>
       </section>
 

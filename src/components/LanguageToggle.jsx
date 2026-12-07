@@ -5,26 +5,34 @@ export default function LanguageToggle() {
 
   return (
     <div
-      className="flex items-center rounded-full border border-fg/15 p-0.5"
+      className="flex items-center gap-1.5 font-mono text-[11px]"
       role="group"
       aria-label={t.common.language}
     >
       {[
         ['fr', 'FR'],
         ['en', 'EN'],
-      ].map(([code, label]) => (
-        <button
-          key={code}
-          type="button"
-          onClick={() => setLang(code)}
-          aria-pressed={lang === code}
-          aria-label={code === 'fr' ? 'Français' : 'English'}
-          className={`rounded-full px-2.5 py-1 text-[10.5px] font-extrabold tracking-[0.08em] transition-colors ${
-            lang === code ? 'bg-fg text-ink' : 'text-muted hover:text-fg'
-          }`}
-        >
-          {label}
-        </button>
+      ].map(([code, label], index) => (
+        <span key={code} className="flex items-center gap-1.5">
+          {index === 1 && (
+            <span className="text-line" aria-hidden="true">
+              /
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => setLang(code)}
+            aria-pressed={lang === code}
+            aria-label={code === 'fr' ? 'Français' : 'English'}
+            className={`py-1 transition-colors ${
+              lang === code
+                ? 'text-fg underline decoration-accent decoration-2 underline-offset-4'
+                : 'text-muted hover:text-fg'
+            }`}
+          >
+            {label}
+          </button>
+        </span>
       ))}
     </div>
   )

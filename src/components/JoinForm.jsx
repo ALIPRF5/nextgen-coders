@@ -24,7 +24,7 @@ function validate(values, messages) {
 function FieldError({ id, message }) {
   if (!message) return null
   return (
-    <p id={id} className="mt-2 text-sm font-semibold text-accent-text">
+    <p id={id} className="mt-2 font-mono text-[11.5px] text-accent-text">
       {message}
     </p>
   )
@@ -120,14 +120,14 @@ export default function JoinForm() {
 
   if (status === 'success') {
     return (
-      <div className="perk perk-mint p-6 sm:p-9">
-        <span className="sticker h-12 w-12 bg-white text-night">
-          <CheckIcon className="h-6 w-6" />
+      <div className="panel p-6 sm:p-9">
+        <span className="grid h-11 w-11 place-items-center border border-accent bg-accent text-black">
+          <CheckIcon className="h-5 w-5" />
         </span>
         <h2 ref={successRef} tabIndex={-1} className="display mt-5 text-4xl outline-none">
           {t.join.successTitle}
         </h2>
-        <p className="mt-3 max-w-md text-[15px] leading-relaxed text-night/75">
+        <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">
           {t.join.successText}
         </p>
         <button type="button" onClick={handleReset} className="btn-outline mt-7">
@@ -142,16 +142,15 @@ export default function JoinForm() {
       noValidate
       onSubmit={handleSubmit}
       data-storage={joinStorage}
-      className="card space-y-7 p-6 sm:p-8"
+      className="panel space-y-8 p-6 sm:p-8"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-fg/10 pb-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
         <h2 className="display text-3xl">{t.join.formTitle}</h2>
         <p className="meta">{t.join.requiredNote}</p>
       </div>
 
       {joinStorage === 'local' && apiOnline !== false && (
-        <p className="flex items-start gap-2.5 rounded-[6px] border border-night/15 bg-accent px-4 py-3 text-[12.5px] font-semibold leading-relaxed text-night">
-          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-night" aria-hidden="true" />
+        <p className="border-l-2 border-accent pl-4 font-mono text-[11.5px] leading-relaxed text-muted">
           {t.join.localBanner}
         </p>
       )}
@@ -159,16 +158,15 @@ export default function JoinForm() {
       {joinStorage === 'local' && apiOnline === false && (
         <p
           role="status"
-          className="flex items-start gap-2.5 rounded-[6px] border border-night/15 bg-accent-soft px-4 py-3 text-[12.5px] font-semibold leading-relaxed text-accent-text"
+          className="border-l-2 border-accent-text pl-4 font-mono text-[11.5px] leading-relaxed text-accent-text"
         >
-          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
           {t.join.offlineBanner}
         </p>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="join-name" className="text-[13.5px] font-bold">
+          <label htmlFor="join-name" className="text-[13px] font-semibold">
             {t.join.name} <span className="text-accent-text">*</span>
           </label>
           <input
@@ -182,13 +180,13 @@ export default function JoinForm() {
             aria-required="true"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? 'join-name-error' : undefined}
-            className={`input mt-2 ${errors.name ? 'input-error' : ''}`}
+            className={`input mt-1 ${errors.name ? 'input-error' : ''}`}
           />
           <FieldError id="join-name-error" message={errors.name} />
         </div>
 
         <div>
-          <label htmlFor="join-email" className="text-[13.5px] font-bold">
+          <label htmlFor="join-email" className="text-[13px] font-semibold">
             {t.join.email} <span className="text-accent-text">*</span>
           </label>
           <input
@@ -202,14 +200,14 @@ export default function JoinForm() {
             aria-required="true"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'join-email-error' : undefined}
-            className={`input mt-2 ${errors.email ? 'input-error' : ''}`}
+            className={`input mt-1 ${errors.email ? 'input-error' : ''}`}
           />
           <FieldError id="join-email-error" message={errors.email} />
         </div>
       </div>
 
       <fieldset>
-        <legend className="text-[13.5px] font-bold">
+        <legend className="text-[13px] font-semibold">
           {t.join.track} <span className="text-accent-text">*</span>
         </legend>
         <p className="mt-1 text-xs text-muted">{t.join.trackHint}</p>
@@ -227,7 +225,7 @@ export default function JoinForm() {
                 aria-invalid={Boolean(errors.track)}
                 aria-describedby={errors.track ? 'join-track-error' : undefined}
               />
-              <span className="flex h-full items-center rounded-control border border-fg/15 px-3.5 py-3 text-sm font-semibold text-muted transition peer-checked:border-night peer-checked:bg-sun peer-checked:text-night peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
+              <span className="flex h-full items-center border border-line border-l-2 border-l-transparent px-3.5 py-3 text-sm font-medium text-muted transition-colors peer-checked:border-l-accent peer-checked:border-accent peer-checked:text-fg peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
                 {pick(track.name, lang)}
               </span>
             </label>
@@ -237,7 +235,7 @@ export default function JoinForm() {
       </fieldset>
 
       <fieldset>
-        <legend className="text-[13.5px] font-bold">
+        <legend className="text-[13px] font-semibold">
           {t.join.level} <span className="text-accent-text">*</span>
         </legend>
         <p className="mt-1 text-xs text-muted">{t.join.levelHint}</p>
@@ -255,7 +253,7 @@ export default function JoinForm() {
                 aria-invalid={Boolean(errors.level)}
                 aria-describedby={errors.level ? 'join-level-error' : undefined}
               />
-              <span className="inline-flex rounded-full border border-fg/15 px-4 py-2.5 text-sm font-semibold text-muted transition peer-checked:border-fg peer-checked:bg-fg peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
+              <span className="inline-flex border border-line border-l-2 border-l-transparent px-4 py-2.5 text-sm font-medium text-muted transition-colors peer-checked:border-l-accent peer-checked:border-accent peer-checked:text-fg peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
                 {t.join.levels[level]}
               </span>
             </label>
@@ -266,11 +264,11 @@ export default function JoinForm() {
 
       <div>
         <div className="flex items-baseline justify-between gap-3">
-          <label htmlFor="join-message" className="text-[13.5px] font-bold">
+          <label htmlFor="join-message" className="text-[13px] font-semibold">
             {t.join.message}{' '}
             <span className="font-normal text-muted">({t.join.messageOptional})</span>
           </label>
-          <span className="text-[10.5px] font-bold tabular-nums text-muted">
+          <span className="font-mono text-[10.5px] tabular-nums text-muted">
             {values.message.length} / {MESSAGE_MAX}
           </span>
         </div>
@@ -283,14 +281,14 @@ export default function JoinForm() {
           placeholder={t.join.messagePlaceholder}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'join-message-error' : undefined}
-          className={`input mt-2 resize-y ${errors.message ? 'input-error' : ''}`}
+          className={`input mt-1 resize-y ${errors.message ? 'input-error' : ''}`}
         />
         <FieldError id="join-message-error" message={errors.message} />
       </div>
 
       {status === 'error' && (
-        <div role="alert" className="rounded-control border border-red-500/50 bg-accent-soft p-4">
-          <p className="text-sm font-bold text-accent-text">{t.join.errorTitle}</p>
+        <div role="alert" className="border-l-2 border-accent-text pl-4">
+          <p className="text-sm font-semibold text-accent-text">{t.join.errorTitle}</p>
           <p className="mt-1 text-sm leading-relaxed text-muted">
             {t.join.errorText}
             {serverError ? ` (${serverError})` : ''}
@@ -301,7 +299,7 @@ export default function JoinForm() {
         </div>
       )}
 
-      <div className="flex flex-col gap-4 border-t border-fg/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xs text-[12px] leading-relaxed text-muted">{t.join.privacy}</p>
         <button
           type="submit"
