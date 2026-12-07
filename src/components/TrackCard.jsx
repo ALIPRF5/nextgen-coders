@@ -14,7 +14,7 @@ export default function TrackCard({ track, index, detailed = false }) {
       <article
         id={track.id}
         data-reveal
-        className="scroll-mt-28 border-t-2 border-fg/10 py-10 first:border-t-0 sm:py-14"
+        className="scroll-mt-28 border-t border-fg/10 py-10 first:border-t-0 sm:py-14"
       >
         <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
@@ -44,7 +44,7 @@ export default function TrackCard({ track, index, detailed = false }) {
               {pick(track.learn, lang).map((item) => (
                 <li
                   key={item}
-                  className="flex gap-3 border-t-2 border-fg/10 py-3 text-[15px] leading-snug text-fg/85 first:border-t-0"
+                  className="flex gap-3 border-t border-fg/10 py-3 text-[15px] leading-snug text-fg/85 first:border-t-0"
                 >
                   <span aria-hidden="true" className="font-bold text-accent-text">
                     →
@@ -69,7 +69,7 @@ export default function TrackCard({ track, index, detailed = false }) {
         <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-night/55">
           {number} / 05
         </span>
-        <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-night/20 bg-white/70">
+        <span className="grid h-11 w-11 place-items-center rounded-full border border-night/20 bg-white/70">
           <TrackIcon name={track.icon} className="h-5 w-5 text-night" />
         </span>
       </div>
@@ -81,7 +81,7 @@ export default function TrackCard({ track, index, detailed = false }) {
         </p>
       </div>
 
-      <span className="mt-7 inline-flex w-fit items-center gap-2 rounded-full border-2 border-night/80 bg-white/80 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.1em] text-night transition-colors group-hover:bg-night group-hover:text-white">
+      <span className="mt-7 inline-flex w-fit items-center gap-2 rounded-full border border-night/80 bg-white/80 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.1em] text-night transition-colors group-hover:bg-night group-hover:text-white">
         {t.nav.tracks}
         <ArrowUpRight className="h-3 w-3" />
       </span>

@@ -4,7 +4,7 @@ import { LEVELS, SITE } from '../data/site'
 import { TRACK_IDS, tracks } from '../data/tracks'
 import { pick, useI18n } from '../i18n'
 import { checkJoinApi, joinStorage, submitJoinRequest } from '../lib/join'
-import { CheckIcon, SparkleIcon } from './icons'
+import { CheckIcon } from './icons'
 
 const EMPTY = { name: '', email: '', track: '', level: '', message: '' }
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -144,14 +144,14 @@ export default function JoinForm() {
       data-storage={joinStorage}
       className="card space-y-7 p-6 sm:p-8"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-fg/10 pb-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-fg/10 pb-4">
         <h2 className="display text-3xl">{t.join.formTitle}</h2>
         <p className="meta">{t.join.requiredNote}</p>
       </div>
 
       {joinStorage === 'local' && apiOnline !== false && (
-        <p className="flex items-start gap-2.5 rounded-[10px] border-2 border-night/15 bg-sun px-4 py-3 text-[12.5px] font-semibold leading-relaxed text-night">
-          <SparkleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+        <p className="flex items-start gap-2.5 rounded-[6px] border border-night/15 bg-accent px-4 py-3 text-[12.5px] font-semibold leading-relaxed text-night">
+          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-night" aria-hidden="true" />
           {t.join.localBanner}
         </p>
       )}
@@ -159,9 +159,9 @@ export default function JoinForm() {
       {joinStorage === 'local' && apiOnline === false && (
         <p
           role="status"
-          className="flex items-start gap-2.5 rounded-[10px] border-2 border-night/15 bg-accent-soft px-4 py-3 text-[12.5px] font-semibold leading-relaxed text-accent-text"
+          className="flex items-start gap-2.5 rounded-[6px] border border-night/15 bg-accent-soft px-4 py-3 text-[12.5px] font-semibold leading-relaxed text-accent-text"
         >
-          <SparkleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
           {t.join.offlineBanner}
         </p>
       )}
@@ -227,7 +227,7 @@ export default function JoinForm() {
                 aria-invalid={Boolean(errors.track)}
                 aria-describedby={errors.track ? 'join-track-error' : undefined}
               />
-              <span className="flex h-full items-center rounded-control border-2 border-fg/15 px-3.5 py-3 text-sm font-semibold text-muted transition peer-checked:border-night peer-checked:bg-sun peer-checked:text-night peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
+              <span className="flex h-full items-center rounded-control border border-fg/15 px-3.5 py-3 text-sm font-semibold text-muted transition peer-checked:border-night peer-checked:bg-sun peer-checked:text-night peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
                 {pick(track.name, lang)}
               </span>
             </label>
@@ -255,7 +255,7 @@ export default function JoinForm() {
                 aria-invalid={Boolean(errors.level)}
                 aria-describedby={errors.level ? 'join-level-error' : undefined}
               />
-              <span className="inline-flex rounded-full border-2 border-fg/15 px-4 py-2.5 text-sm font-semibold text-muted transition peer-checked:border-fg peer-checked:bg-fg peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
+              <span className="inline-flex rounded-full border border-fg/15 px-4 py-2.5 text-sm font-semibold text-muted transition peer-checked:border-fg peer-checked:bg-fg peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
                 {t.join.levels[level]}
               </span>
             </label>
@@ -289,7 +289,7 @@ export default function JoinForm() {
       </div>
 
       {status === 'error' && (
-        <div role="alert" className="rounded-control border-2 border-red-500/50 bg-accent-soft p-4">
+        <div role="alert" className="rounded-control border border-red-500/50 bg-accent-soft p-4">
           <p className="text-sm font-bold text-accent-text">{t.join.errorTitle}</p>
           <p className="mt-1 text-sm leading-relaxed text-muted">
             {t.join.errorText}
@@ -301,7 +301,7 @@ export default function JoinForm() {
         </div>
       )}
 
-      <div className="flex flex-col gap-4 border-t-2 border-fg/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-t border-fg/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xs text-[12px] leading-relaxed text-muted">{t.join.privacy}</p>
         <button
           type="submit"

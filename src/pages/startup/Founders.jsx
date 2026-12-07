@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import CtaBand from '../../components/CtaBand'
 import PageHeader from '../../components/PageHeader'
 import Seo from '../../components/Seo'
-import { ArrowRight, MailIcon, SparkleIcon } from '../../components/icons'
+import { ArrowRight, MailIcon } from '../../components/icons'
 import { boardMembers, president } from '../../data/board'
 import { startupPath } from '../../data/routes'
 import { SITE } from '../../data/site'
@@ -28,7 +28,7 @@ export default function Founders() {
         <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
           <figure
             data-reveal
-            className="photo-frame relative mx-auto w-full max-w-[380px] -rotate-[1.25deg] self-start transition-transform duration-300 hover:rotate-0"
+            className="photo-frame relative mx-auto w-full max-w-[380px] self-start"
           >
             <img
               src={president.photo}
@@ -55,7 +55,7 @@ export default function Founders() {
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4 border-t-2 border-fg/10 pt-6">
+            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-fg/10 pt-6">
               <a href={`mailto:${SITE.email}`} className="btn-outline btn-sm">
                 <MailIcon className="h-4 w-4" />
                 {t.startup.founders.ctaCta}
@@ -79,10 +79,6 @@ export default function Founders() {
               data-reveal
               className={`perk ${TINTS[index % TINTS.length]} relative flex flex-col justify-between p-5 sm:p-6`}
             >
-              <SparkleIcon
-                className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 text-night/10"
-                aria-hidden="true"
-              />
               <div className="relative flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-night/55">
@@ -100,17 +96,17 @@ export default function Founders() {
                   height="300"
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[4/5] w-[38%] max-w-[120px] shrink-0 rounded-[12px] border-2 border-night/20 object-cover shadow-[0_10px_20px_-12px_rgba(23,23,29,0.8)]"
+                  className="aspect-[4/5] w-[38%] max-w-[120px] shrink-0 rounded-[4px] border border-night/20 object-cover"
                 />
               </div>
-              <p className="relative mt-5 border-t-2 border-night/15 pt-3 text-[12px] leading-relaxed text-night/60">
+              <p className="relative mt-5 border-t border-night/15 pt-3 text-[12px] leading-relaxed text-night/60">
                 {t.startup.founders.memberText}
               </p>
             </article>
           ))}
         </div>
 
-        <div className="mt-10 grid gap-4 rounded-card border-2 border-fg/15 bg-raised p-6 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+        <div className="mt-10 grid gap-4 rounded-card border border-fg/15 bg-raised p-6 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
             <p className="meta">{t.startup.founders.teamEyebrow}</p>
             <h2 className="display mt-2 text-3xl">{t.startup.founders.teamTitle}</h2>

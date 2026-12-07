@@ -1,15 +1,9 @@
-import { SparkleIcon } from './icons'
-
 export default function BoardCard({ number, label, display, name, photo, photoAlt }) {
   return (
     <article
       data-reveal
       className="perk perk-yellow relative flex min-h-[320px] flex-col justify-between p-6 sm:min-h-[340px] sm:p-8"
     >
-      <SparkleIcon
-        className="pointer-events-none absolute -right-5 -top-5 h-32 w-32 text-night/10"
-        aria-hidden="true"
-      />
       <p className="relative text-[11px] font-extrabold uppercase tracking-[0.16em] text-night/55">
         {number} · {label}
       </p>
@@ -28,7 +22,7 @@ export default function BoardCard({ number, label, display, name, photo, photoAl
             height="860"
             loading="lazy"
             decoding="async"
-            className="aspect-[3/4] w-full rounded-[14px] border-2 border-night/20 object-cover shadow-[0_14px_28px_-16px_rgba(23,23,29,0.85)]"
+            className="aspect-[3/4] w-full rounded-[4px] border border-night/20 object-cover"
           />
         </div>
       </div>

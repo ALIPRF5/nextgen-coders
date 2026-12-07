@@ -1,24 +1,16 @@
 import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n'
-import { ArrowRight, SparkleIcon } from './icons'
+import { ArrowRight } from './icons'
 
 export default function CtaBand({ eyebrow, title, text, to = '/club/join', label, children }) {
   const { t } = useI18n()
 
   return (
-    <section className="relative overflow-hidden border-y-2 border-fg bg-accent text-night">
-      <SparkleIcon
-        className="pointer-events-none absolute -left-6 top-6 h-28 w-28 text-night/10"
-        aria-hidden="true"
-      />
-      <SparkleIcon
-        className="pointer-events-none absolute -bottom-8 right-10 h-40 w-40 text-night/10"
-        aria-hidden="true"
-      />
+    <section className="relative overflow-hidden bg-accent text-night">
       <div className="shell relative grid gap-8 py-14 sm:py-20 lg:grid-cols-[1.5fr_0.5fr] lg:items-end">
         <div>
           {eyebrow && (
-            <p className="text-[11.5px] font-extrabold uppercase tracking-[0.2em] text-night/55">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-night/55">
               {eyebrow}
             </p>
           )}

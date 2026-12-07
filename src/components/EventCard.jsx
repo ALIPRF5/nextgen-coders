@@ -8,11 +8,11 @@ export default function EventCard({ event, highlight = false, priority = false }
     <article
       data-reveal
       className={`group card flex h-full flex-col overflow-hidden transition-all duration-200 hover:-translate-y-1 ${
-        highlight ? 'border-fg/25 shadow-[6px_7px_0_rgba(23,23,29,0.14)]' : ''
+        highlight ? 'border-accent/60' : ''
       }`}
     >
       {event.image ? (
-        <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-fg/10 bg-raised">
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-fg/10 bg-raised">
           <img
             src={event.image}
             alt={pick(event.imageAlt, lang)}
@@ -24,7 +24,7 @@ export default function EventCard({ event, highlight = false, priority = false }
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
           <span
-            className={`pill absolute left-3 top-3 border-2 border-night/15 ${
+            className={`pill absolute left-3 top-3 border border-night/15 ${
               isPast ? 'bg-white/90 text-night' : 'bg-accent text-night'
             }`}
           >
@@ -32,7 +32,7 @@ export default function EventCard({ event, highlight = false, priority = false }
           </span>
         </div>
       ) : (
-        <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b-2 border-fg/10 bg-raised p-5">
+        <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-fg/10 bg-raised p-5">
           <span
             className="pointer-events-none absolute -right-2 -top-4 select-none font-display text-[7rem] font-semibold leading-none tracking-[-0.06em] text-fg/[0.07]"
             aria-hidden="true"
@@ -65,7 +65,7 @@ export default function EventCard({ event, highlight = false, priority = false }
         </p>
 
         {event.facts.length > 0 && (
-          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t-2 border-fg/10 pt-4">
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-fg/10 pt-4">
             {event.facts.map((fact) => (
               <div key={`${event.id}-${fact.value}`}>
                 <p className="display text-2xl leading-none">{fact.value}</p>

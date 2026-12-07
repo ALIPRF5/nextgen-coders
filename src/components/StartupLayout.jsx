@@ -14,12 +14,12 @@ export default function StartupLayout() {
     <div className="flex min-h-screen flex-col">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:border-2 focus:border-night focus:bg-sun focus:px-5 focus:py-2 focus:text-sm focus:font-bold focus:text-night"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:border focus:border-night focus:bg-sun focus:px-5 focus:py-2 focus:text-sm focus:font-bold focus:text-night"
       >
         {t.common.skipToContent}
       </a>
       <StartupNavbar />
-      <main id="main" className="flex-1">
+      <main id="main" key={pathname} className="flex-1 animate-fade-in">
         <Outlet />
       </main>
       <StartupFooter />

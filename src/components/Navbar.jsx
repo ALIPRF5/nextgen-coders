@@ -5,7 +5,7 @@ import { useI18n } from '../i18n'
 import { Logo } from './Logo'
 import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
-import { ArrowRight, CloseIcon, MenuIcon, SparkleIcon } from './icons'
+import { ArrowRight, CloseIcon, MenuIcon } from './icons'
 
 export default function Navbar() {
   const { t } = useI18n()
@@ -37,13 +37,13 @@ export default function Navbar() {
   ]
 
   const desktopLink = ({ isActive }) =>
-    `relative whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-bold transition-colors ${
-      isActive ? 'text-accent-text' : 'text-muted hover:bg-raised hover:text-fg'
+    `nav-link relative whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-semibold transition-colors ${
+      isActive ? 'text-fg' : 'text-muted hover:text-fg'
     }`
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b-2 border-fg/10 bg-ink/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-fg/10 bg-ink/95 backdrop-blur-md">
         <div className="shell flex h-[72px] items-center justify-between gap-4">
           <Link to={PORTAL_PATH} aria-label={`NEXTGEN CODERS — ${t.common.portal}`} className="shrink-0">
             <Logo compactOnMobile />
@@ -70,7 +70,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t.common.closeMenu : t.common.menu}
-              className="grid h-9 w-9 place-items-center rounded-control border-2 border-fg/20 text-fg transition-colors hover:border-fg lg:hidden"
+              className="grid h-9 w-9 place-items-center rounded-control border border-fg/20 text-fg transition-colors hover:border-fg lg:hidden"
             >
               {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
             </button>
@@ -81,7 +81,7 @@ export default function Navbar() {
       {open && (
         <div
           id="mobile-menu"
-          className="paper fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t-2 border-fg/10 bg-ink lg:hidden"
+          className="paper fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-fg/10 bg-ink lg:hidden"
         >
           <nav aria-label={t.common.mobileNav} className="shell flex min-h-full flex-col py-6">
             <div className="flex-1">
@@ -91,7 +91,7 @@ export default function Navbar() {
                   to={link.to}
                   end={link.to === clubPath('')}
                   className={({ isActive }) =>
-                    `flex items-baseline justify-between gap-4 border-b-2 border-fg/10 py-3 ${
+                    `flex items-baseline justify-between gap-4 border-b border-fg/10 py-3 ${
                       isActive ? 'text-accent-text' : 'text-fg'
                     }`
                   }
@@ -111,8 +111,8 @@ export default function Navbar() {
             >
               {t.common.portal}
             </Link>
-            <p className="mt-4 flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
-              <SparkleIcon className="h-3 w-3 text-accent" />
+            <p className="mt-4 flex items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
               EST Laâyoune
             </p>
           </nav>

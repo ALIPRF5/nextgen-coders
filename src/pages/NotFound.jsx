@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
-import { ArrowRight, SparkleIcon } from '../components/icons'
+import { ArrowRight } from '../components/icons'
 import { CLUB_BASE, PORTAL_PATH } from '../data/routes'
 import { useI18n } from '../i18n'
 
@@ -11,7 +11,7 @@ export default function NotFound() {
     <>
       <Seo page="notFound" path="/404" />
 
-      <section className="paper overflow-x-clip border-b-2 border-fg/10">
+      <section className="paper overflow-x-clip border-b border-fg/10">
         <div className="shell py-16 sm:py-24">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="eyebrow">
@@ -27,10 +27,6 @@ export default function NotFound() {
             >
               404
             </p>
-            <SparkleIcon
-              className="absolute -right-6 -top-6 h-16 w-16 rotate-12 text-sun sm:h-24 sm:w-24"
-              aria-hidden="true"
-            />
           </div>
           <h1 className="display mt-2 text-4xl sm:text-6xl lg:text-7xl">{t.notFound.title}</h1>
           <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted sm:text-base">

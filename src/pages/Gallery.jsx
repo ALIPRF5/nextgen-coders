@@ -6,15 +6,6 @@ import Seo from '../components/Seo'
 import { GALLERY_CATEGORIES, gallery } from '../data/gallery'
 import { pick, useI18n } from '../i18n'
 
-const TILTS = [
-  '-rotate-1',
-  'rotate-1',
-  '-rotate-[0.5deg]',
-  'rotate-[0.8deg]',
-  'rotate-0',
-  '-rotate-[1.2deg]',
-]
-
 export default function Gallery() {
   const { t, lang } = useI18n()
   const [active, setActive] = useState('all')
@@ -57,9 +48,9 @@ export default function Gallery() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActive(category)}
-                  className={`rounded-full border-2 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.1em] transition-all ${
+                  className={`rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
                     isActive
-                      ? 'border-fg bg-accent text-night shadow-[2px_3px_0_rgba(23,23,29,0.25)]'
+                      ? 'border-accent bg-accent text-night'
                       : 'border-fg/15 bg-surface text-muted hover:border-fg/40 hover:text-fg'
                   }`}
                 >
@@ -82,7 +73,7 @@ export default function Gallery() {
               <figure
                 key={photo.src}
                 data-reveal
-                className={`photo-frame group cursor-pointer transition-transform duration-300 hover:z-10 hover:rotate-0 hover:scale-[1.02] ${TILTS[index % TILTS.length]}`}
+                className="photo-frame group cursor-pointer transition-transform duration-300 hover:z-10 hover:-translate-y-1"
                 onClick={() => openLightbox(index)}
                 role="button"
                 tabIndex={0}
@@ -104,11 +95,11 @@ export default function Gallery() {
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
-                  <span className="pill absolute left-2.5 top-2.5 border-2 border-night/15 bg-white/90 py-1 text-night backdrop-blur-sm">
+                  <span className="pill absolute left-2.5 top-2.5 border border-night/15 bg-white/90 py-1 text-night backdrop-blur-sm">
                     {t.gallery.categories[photo.category]}
                   </span>
                   <span
-                    className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full border-2 border-night/15 bg-white/90 text-night opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                    className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full border border-night/15 bg-white/90 text-night opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                     aria-hidden="true"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">

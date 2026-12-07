@@ -36,7 +36,7 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
         type="button"
         onClick={onClose}
         aria-label="Fermer"
-        className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full border-2 border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+        className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -62,7 +62,7 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
             onPrev()
           }}
           aria-label="Photo précédente"
-          className="absolute left-4 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+          className="absolute left-4 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -88,7 +88,7 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
             onNext()
           }}
           aria-label="Photo suivante"
-          className="absolute right-4 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+          className="absolute right-4 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

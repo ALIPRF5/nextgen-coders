@@ -28,7 +28,7 @@ export default function Services() {
             key={service.title}
             id={`service-${index + 1}`}
             data-reveal
-            className="scroll-mt-28 border-t-2 border-fg/10 py-10 first:border-t-0 sm:py-14"
+            className="scroll-mt-28 border-t border-fg/10 py-10 first:border-t-0 sm:py-14"
           >
             <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
               <div>
@@ -46,7 +46,7 @@ export default function Services() {
                   {service.text}
                 </p>
 
-                <div className="mt-7 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-card border-2 border-fg/15 bg-raised px-4 py-3">
+                <div className="mt-7 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-card border border-fg/15 bg-raised px-4 py-3">
                   <span className="meta">{t.startup.services.priceLabel}</span>
                   <span className="text-[15px] font-extrabold">{t.startup.services.priceValue}</span>
                 </div>
@@ -58,7 +58,7 @@ export default function Services() {
                   {service.deliverables.map((item) => (
                     <li
                       key={item}
-                      className="flex gap-3 border-t-2 border-fg/10 py-3 text-[15px] leading-snug text-fg/85 first:border-t-0"
+                      className="flex gap-3 border-t border-fg/10 py-3 text-[15px] leading-snug text-fg/85 first:border-t-0"
                     >
                       <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
                       {item}
@@ -82,7 +82,7 @@ export default function Services() {
         </p>
       </section>
 
-      <section className="paper border-y-2 border-fg/10">
+      <section className="paper border-y border-fg/10">
         <div className="shell py-14 sm:py-20">
           <p className="eyebrow">
             <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
@@ -104,7 +104,7 @@ export default function Services() {
             ))}
           </ol>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-card border-2 border-fg/15 bg-surface p-6">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-card border border-fg/15 bg-surface p-6">
             <div>
               <p className="meta">{t.startup.services.priceLabel}</p>
               <p className="mt-2 max-w-xl text-[15px] font-semibold leading-relaxed">

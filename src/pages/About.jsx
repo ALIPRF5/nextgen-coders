@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import CtaBand from '../components/CtaBand'
 import PageHeader from '../components/PageHeader'
 import Seo from '../components/Seo'
-import { ArrowRight, SparkleIcon } from '../components/icons'
+import { ArrowRight } from '../components/icons'
 import { timeline } from '../data/timeline'
 import { pick, useI18n } from '../i18n'
 
@@ -44,7 +44,7 @@ export default function About() {
               {t.about.presidentTitle}
             </p>
             <div className="mt-6 flex items-center gap-4">
-              <span className="display grid h-14 w-14 place-items-center rounded-full border-2 border-night/20 bg-white/80 text-xl">
+              <span className="display grid h-14 w-14 place-items-center rounded-full border border-night/20 bg-white/80 text-xl">
                 AE
               </span>
               <div>
@@ -56,7 +56,7 @@ export default function About() {
             </div>
             <p className="mt-5 text-[14px] leading-relaxed text-night/70">{t.about.presidentText}</p>
 
-            <div className="mt-6 rounded-control border-2 border-night/10 bg-white/55 p-4">
+            <div className="mt-6 rounded-control border border-night/10 bg-night/[0.03] p-4">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-night/55">
                 {t.about.seasonTitle}
               </p>
@@ -87,12 +87,11 @@ export default function About() {
         </div>
       </section>
 
-      <section className="border-y-2 border-fg/10 bg-raised">
+      <section className="border-y border-fg/10 bg-raised">
         <div className="shell grid gap-10 py-14 sm:py-20 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
           <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
             <p className="eyebrow">{t.about.timelineEyebrow}</p>
             <h2 className="display mt-4 text-4xl sm:text-5xl">{t.about.timelineTitle}</h2>
-            <SparkleIcon className="mt-8 h-14 w-14 rotate-12 text-accent" aria-hidden="true" />
           </div>
 
           <ol>
@@ -100,7 +99,7 @@ export default function About() {
               <li
                 key={item.id}
                 data-reveal
-                className="grid gap-3 border-t-2 border-fg/10 py-6 sm:grid-cols-[0.3fr_0.7fr] sm:gap-6"
+                className="grid gap-3 border-t border-fg/10 py-6 sm:grid-cols-[0.3fr_0.7fr] sm:gap-6"
               >
                 <div>
                   <span className="sticker h-9 w-9 bg-white text-[11px] font-extrabold">

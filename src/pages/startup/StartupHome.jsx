@@ -5,7 +5,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckIcon,
-  SparkleIcon,
 } from '../../components/icons'
 import { president } from '../../data/board'
 import { startupPath } from '../../data/routes'
@@ -20,21 +19,7 @@ export default function StartupHome() {
     <>
       <Seo page="startupHome" path="/startup" />
 
-      <section className="relative overflow-hidden bg-night text-white">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-70"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
-            backgroundSize: '56px 56px',
-          }}
-          aria-hidden="true"
-        />
-        <SparkleIcon
-          className="pointer-events-none absolute -right-10 top-10 h-48 w-48 text-accent/20"
-          aria-hidden="true"
-        />
-
+      <section className="relative overflow-hidden border-b border-white/10 bg-night text-white">
         <div className="shell relative pb-12 pt-14 sm:pb-16 sm:pt-20">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
@@ -44,8 +29,10 @@ export default function StartupHome() {
               </p>
 
               <h1 className="display display-tight mt-7 text-[clamp(2.9rem,7.6vw,6.6rem)]">
-                <span className="block">{t.startup.home.titleLine1}</span>
-                <span className="block text-accent">{t.startup.home.titleLine2}</span>
+                <span className="animate-rise block">{t.startup.home.titleLine1}</span>
+                <span className="animate-rise block text-accent [animation-delay:120ms]">
+                  {t.startup.home.titleLine2}
+                </span>
               </h1>
 
               <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-white/70 sm:text-lg">
@@ -63,7 +50,7 @@ export default function StartupHome() {
               </div>
             </div>
 
-            <figure className="photo-frame mx-auto w-full max-w-[360px] rotate-[1.5deg] transition-transform duration-300 hover:rotate-0 lg:justify-self-end">
+            <figure className="photo-frame mx-auto w-full max-w-[360px] lg:justify-self-end">
               <img
                 src="/images/about-stage.webp"
                 alt={t.startup.home.imageAlt}
@@ -141,7 +128,7 @@ export default function StartupHome() {
         </div>
       </section>
 
-      <section className="paper border-y-2 border-fg/10">
+      <section className="paper border-y border-fg/10">
         <div className="shell py-14 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div>
@@ -214,7 +201,7 @@ export default function StartupHome() {
                 <h3 className="display mt-6 text-[1.7rem] leading-none">{project.title}</h3>
                 <p className="mt-3 text-[13.5px] leading-relaxed text-night/70">{project.text}</p>
               </div>
-              <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t-2 border-night/15 pt-3">
+              <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-night/15 pt-3">
                 {project.facts.map((fact) => (
                   <div key={fact.label}>
                     <dt className="text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-night/50">
@@ -229,10 +216,10 @@ export default function StartupHome() {
         </div>
       </section>
 
-      <section className="paper border-y-2 border-fg/10">
+      <section className="paper border-y border-fg/10">
         <div className="shell py-14 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
-            <figure className="photo-frame mx-auto w-full max-w-[300px] -rotate-[1.5deg] transition-transform duration-300 hover:rotate-0">
+            <figure className="photo-frame mx-auto w-full max-w-[300px]">
               <img
                 src={president.photo}
                 alt={`${t.startup.founders.photoAlt} ${president.name}`}

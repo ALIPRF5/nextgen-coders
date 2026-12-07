@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import PageHeader from '../../components/PageHeader'
 import Seo from '../../components/Seo'
 import {
@@ -7,7 +7,6 @@ import {
   InstagramIcon,
   MailIcon,
   MapPinIcon,
-  SparkleIcon,
 } from '../../components/icons'
 import { SITE } from '../../data/site'
 import { useI18n } from '../../i18n'
@@ -37,8 +36,8 @@ export default function Contact() {
     setErrors(next)
     if (Object.keys(next).length > 0) return
 
-    const subject = `${copy.mailSubject} — ${form.subject || copy.subjectPlaceholder}`
-    const body = `${form.message.trim()}\n\n— ${form.name.trim()}\n${form.email.trim()}`
+    const subject = `${copy.mailSubject} � ${form.subject || copy.subjectPlaceholder}`
+    const body = `${form.message.trim()}\n\n� ${form.name.trim()}\n${form.email.trim()}`
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`
@@ -64,7 +63,7 @@ export default function Contact() {
               className="perk perk-yellow group flex min-h-[190px] flex-col justify-between p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6"
             >
               <div>
-                <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-night/20 bg-white/75 text-night">
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-night/20 bg-white/75 text-night">
                   <MailIcon className="h-5 w-5" />
                 </span>
                 <h2 className="display mt-5 text-2xl leading-none">{copy.emailTitle}</h2>
@@ -85,7 +84,7 @@ export default function Contact() {
               className="perk perk-blue group flex min-h-[190px] flex-col justify-between p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6"
             >
               <div>
-                <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-night/20 bg-white/75 text-night">
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-night/20 bg-white/75 text-night">
                   <InstagramIcon className="h-5 w-5" />
                 </span>
                 <h2 className="display mt-5 text-2xl leading-none">{copy.instagramTitle}</h2>
@@ -101,7 +100,7 @@ export default function Contact() {
 
             <div className="perk perk-purple flex min-h-[190px] flex-col justify-between p-5 sm:p-6">
               <div>
-                <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-night/20 bg-white/75 text-night">
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-night/20 bg-white/75 text-night">
                   <MapPinIcon className="h-5 w-5" />
                 </span>
                 <h2 className="display mt-5 text-2xl leading-none">{copy.locationTitle}</h2>
@@ -128,7 +127,10 @@ export default function Contact() {
                   {copy.formLead}
                 </p>
               </div>
-              <SparkleIcon className="hidden h-10 w-10 shrink-0 text-accent sm:block" aria-hidden="true" />
+              <span
+                className="mt-2 hidden h-2.5 w-2.5 shrink-0 rounded-full bg-accent sm:block"
+                aria-hidden="true"
+              />
             </div>
 
             <form className="mt-7 grid gap-4" onSubmit={handleSubmit} noValidate>
@@ -233,7 +235,7 @@ export default function Contact() {
               </div>
 
               {sent && (
-                <p className="flex items-start gap-2 rounded-control border-2 border-green-600/30 bg-green-50 px-4 py-3 text-[13px] font-semibold leading-relaxed text-green-800">
+                <p className="flex items-start gap-2 rounded-control border border-green-600/30 bg-green-50 px-4 py-3 text-[13px] font-semibold leading-relaxed text-green-800">
                   <CheckIcon className="mt-0.5 h-4 w-4 shrink-0" />
                   {copy.formLead}
                 </p>
@@ -244,7 +246,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 border-t-2 border-fg/10 pt-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
+        <div className="mt-12 grid gap-6 border-t border-fg/10 pt-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
           <div>
             <h2 className="display text-3xl">{copy.faqTitle}</h2>
             <p className="mt-3 flex items-start gap-2 text-[12.5px] leading-relaxed text-muted">

@@ -14,7 +14,7 @@ export default function ThemeToggle({ withLabel = false }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className={`inline-flex items-center justify-center gap-2 rounded-full border-2 border-fg/15 text-fg transition-colors hover:border-fg/40 hover:bg-raised ${
+      className={`inline-flex items-center justify-center gap-2 rounded-full border border-fg/15 text-fg transition-colors hover:border-fg/40 hover:bg-raised ${
         withLabel ? 'h-9 px-3' : 'h-9 w-9'
       }`}
     >

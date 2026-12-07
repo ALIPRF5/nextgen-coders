@@ -1,7 +1,7 @@
 export function LogoMark({ className = 'h-8 w-8' }) {
   return (
     <span
-      className={`grid shrink-0 place-items-center rounded-full border-2 border-night/15 bg-white shadow-[0_3px_0_rgba(23,23,29,0.18)] ${className}`}
+      className={`grid shrink-0 place-items-center rounded-full border border-night/15 bg-white ${className}`}
     >
       <img
         src="/images/logo-mark.png"

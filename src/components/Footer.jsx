@@ -3,7 +3,7 @@ import { PORTAL_PATH, clubPath } from '../data/routes'
 import { SITE } from '../data/site'
 import { useI18n } from '../i18n'
 import { LogoMark } from './Logo'
-import { ArrowUpRight, InstagramIcon, MailIcon, SparkleIcon } from './icons'
+import { ArrowUpRight, InstagramIcon, MailIcon } from './icons'
 
 export default function Footer() {
   const { t } = useI18n()
@@ -19,17 +19,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="relative overflow-hidden bg-night text-white">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-70"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-        }}
-        aria-hidden="true"
-      />
-
+    <footer className="relative overflow-hidden border-t border-white/10 bg-night text-white">
       <div className="shell relative pt-14 sm:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_0.8fr_0.9fr] lg:gap-16">
           <div>
@@ -42,8 +32,8 @@ export default function Footer() {
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/70">
               {t.footer.blurb}
             </p>
-            <p className="mt-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">
-              <SparkleIcon className="h-3 w-3 text-sun" />
+            <p className="mt-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
               {SITE.tagline}
             </p>
 
@@ -52,14 +42,14 @@ export default function Footer() {
                 href={SITE.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="grid h-11 w-11 place-items-center rounded-[10px] border-2 border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+                className="grid h-11 w-11 place-items-center rounded-[10px] border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
                 aria-label={SITE.instagramHandle}
               >
                 <InstagramIcon className="h-5 w-5" />
               </a>
               <a
                 href={`mailto:${SITE.email}`}
-                className="grid h-11 w-11 place-items-center rounded-[10px] border-2 border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+                className="grid h-11 w-11 place-items-center rounded-[10px] border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
                 aria-label={SITE.email}
               >
                 <MailIcon className="h-5 w-5" />
@@ -123,15 +113,14 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link
               to={PORTAL_PATH}
-              className="font-bold uppercase tracking-[0.14em] transition-colors hover:text-white"
+              className="font-semibold uppercase tracking-[0.14em] transition-colors hover:text-white"
             >
               {t.common.portal}
             </Link>
-            <p className="font-bold uppercase tracking-[0.14em]">{t.common.school}</p>
+            <p className="font-semibold uppercase tracking-[0.14em]">{t.common.school}</p>
           </div>
         </div>
       </div>
-      <div className="h-16" aria-hidden="true" />
     </footer>
   )
 }

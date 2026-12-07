@@ -21,7 +21,7 @@ export default function HeroSlideshow({ slides, lang, school }) {
   const current = slides[index]
 
   return (
-    <figure className="photo-frame relative z-10 -rotate-[0.6deg] sm:-rotate-[1.4deg]">
+    <figure className="photo-frame relative z-10">
       <div
         className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-night sm:aspect-[16/9]"
         onMouseEnter={() => setPaused(true)}
@@ -64,7 +64,7 @@ export default function HeroSlideshow({ slides, lang, school }) {
                 className="group grid h-6 w-6 place-items-center rounded-full"
               >
                 <span
-                  className={`block h-2.5 rounded-full border-2 transition-all duration-300 motion-reduce:transition-none ${
+                  className={`block h-2.5 rounded-full border transition-all duration-300 motion-reduce:transition-none ${
                     active
                       ? 'w-6 border-accent bg-accent'
                       : 'w-2.5 border-white/80 bg-white/35 group-hover:bg-white/70'

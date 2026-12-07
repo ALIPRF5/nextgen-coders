@@ -30,7 +30,7 @@ export default function Join() {
               <h2 className="eyebrow">{t.join.afterTitle}</h2>
               <ol className="mt-4">
                 {t.join.steps.map((step, index) => (
-                  <li key={step} className="flex gap-4 border-t-2 border-fg/10 py-4 first:border-t-0">
+                  <li key={step} className="flex gap-4 border-t border-fg/10 py-4 first:border-t-0">
                     <span className="sticker h-7 w-7 shrink-0 bg-accent text-[10px] font-extrabold text-night">
                       {index + 1}
                     </span>
@@ -43,7 +43,7 @@ export default function Join() {
             <div data-reveal className="perk perk-purple p-6">
               <h2 className="text-[15px] font-bold">{t.join.asideTitle}</h2>
               <p className="mt-2 text-[13px] leading-relaxed text-night/70">{t.join.asideText}</p>
-              <div className="mt-5 flex flex-col gap-2.5 border-t-2 border-night/15 pt-4">
+              <div className="mt-5 flex flex-col gap-2.5 border-t border-night/15 pt-4">
                 <a
                   href={SITE.instagramUrl}
                   target="_blank"

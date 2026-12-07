@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import CtaBand from '../../components/CtaBand'
 import PageHeader from '../../components/PageHeader'
 import Seo from '../../components/Seo'
-import { ArrowRight, CheckIcon, SparkleIcon } from '../../components/icons'
+import { ArrowRight, CheckIcon } from '../../components/icons'
 import { startupPath } from '../../data/routes'
 import { useI18n } from '../../i18n'
 
@@ -45,7 +45,7 @@ export default function Projects() {
                 <p className="mt-4 text-[14px] leading-relaxed text-night/75">{project.text}</p>
               </div>
 
-              <dl className="mt-8 border-t-2 border-night/15 pt-4">
+              <dl className="mt-8 border-t border-night/15 pt-4">
                 <p className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-night/45">
                   {t.startup.projects.factsLabel}
                 </p>
@@ -69,13 +69,13 @@ export default function Projects() {
             <article
               key={index}
               data-reveal
-              className="flex min-h-[280px] flex-col justify-between rounded-card border-2 border-dashed border-fg/25 bg-raised/60 p-6 sm:p-7"
+              className="flex min-h-[280px] flex-col justify-between rounded-card border border-dashed border-fg/25 bg-raised/60 p-6 sm:p-7"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="meta">{t.startup.projects.placeholderTag}</span>
                   <span className="pill border-fg/20 bg-surface text-muted">
-                    <SparkleIcon className="h-3 w-3 text-accent" />
+                    <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
                     {t.startup.projects.placeholder}
                   </span>
                 </div>

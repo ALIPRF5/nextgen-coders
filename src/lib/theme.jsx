@@ -24,7 +24,7 @@ export function ThemeProvider({ children }) {
       // Ignore blocked storage.
     }
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#17171D')
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#0A0A0A')
   }, [theme])
 
   const toggle = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))

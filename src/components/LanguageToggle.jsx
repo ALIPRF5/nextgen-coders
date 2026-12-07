@@ -5,7 +5,7 @@ export default function LanguageToggle() {
 
   return (
     <div
-      className="flex items-center rounded-full border-2 border-fg/15 p-0.5"
+      className="flex items-center rounded-full border border-fg/15 p-0.5"
       role="group"
       aria-label={t.common.language}
     >

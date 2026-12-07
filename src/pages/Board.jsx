@@ -71,7 +71,7 @@ export default function Board() {
         </div>
       </section>
 
-      <section className="border-y-2 border-fg/10 bg-raised">
+      <section className="border-y border-fg/10 bg-raised">
         <div className="shell py-14 sm:py-20">
           <p className="eyebrow">{t.board.statsTitle}</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -111,7 +111,7 @@ export default function Board() {
             <figure
               key={photo.src}
               data-reveal
-              className={`photo-frame group ${index % 2 === 0 ? '-rotate-1' : 'rotate-1'}`}
+              className="photo-frame group"
             >
               <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-raised">
                 <img

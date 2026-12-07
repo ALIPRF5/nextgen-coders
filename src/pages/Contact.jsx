@@ -28,7 +28,7 @@ export default function Contact() {
             className="perk perk-yellow group flex min-h-[300px] flex-col justify-between p-6 transition-transform duration-200 hover:-translate-y-1.5 sm:p-7"
           >
             <div>
-              <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-night/20 bg-white/75 text-night">
+              <span className="grid h-11 w-11 place-items-center rounded-full border border-night/20 bg-white/75 text-night">
                 <InstagramIcon className="h-5 w-5" />
               </span>
               <p className="mt-8 text-[11px] font-extrabold uppercase tracking-[0.14em] text-night/50">
@@ -50,7 +50,7 @@ export default function Contact() {
             className="perk perk-blue group flex min-h-[300px] flex-col justify-between p-6 transition-transform duration-200 hover:-translate-y-1.5 sm:p-7"
           >
             <div>
-              <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-night/20 bg-white/75 text-night">
+              <span className="grid h-11 w-11 place-items-center rounded-full border border-night/20 bg-white/75 text-night">
                 <MailIcon className="h-5 w-5" />
               </span>
               <p className="mt-8 text-[11px] font-extrabold uppercase tracking-[0.14em] text-night/50">
@@ -69,7 +69,7 @@ export default function Contact() {
 
           <div className="perk perk-purple flex min-h-[300px] flex-col justify-between p-6 sm:p-7">
             <div>
-              <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-night/20 bg-white/75 text-night">
+              <span className="grid h-11 w-11 place-items-center rounded-full border border-night/20 bg-white/75 text-night">
                 <MapPinIcon className="h-5 w-5" />
               </span>
               <p className="mt-8 text-[11px] font-extrabold uppercase tracking-[0.14em] text-night/50">

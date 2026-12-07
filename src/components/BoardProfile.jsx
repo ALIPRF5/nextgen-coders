@@ -36,7 +36,7 @@ export default function BoardProfile({
           <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-fg/80">{text}</p>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4 border-t-2 border-fg/10 pt-6">
+        <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-fg/10 pt-6">
           <a href={`mailto:${SITE.email}`} className="btn-outline btn-sm">
             <MailIcon className="h-4 w-4" />
             {cta}

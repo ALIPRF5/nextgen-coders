@@ -2,7 +2,7 @@ import CtaBand from '../components/CtaBand'
 import EventCard from '../components/EventCard'
 import PageHeader from '../components/PageHeader'
 import Seo from '../components/Seo'
-import { InstagramIcon, MapPinIcon, SparkleIcon } from '../components/icons'
+import { InstagramIcon, MapPinIcon } from '../components/icons'
 import { SITE } from '../data/site'
 import { useI18n } from '../i18n'
 import { useEvents } from '../lib/EventsContext'
@@ -33,16 +33,8 @@ export default function Events() {
 
         <div
           data-reveal
-          className="relative mt-7 overflow-hidden rounded-card border-2 border-fg/15 bg-accent p-6 text-night shadow-[0_18px_0_-10px_rgba(23,23,29,0.18)] sm:p-9 lg:p-12"
+          className="relative mt-7 overflow-hidden rounded-card border border-fg/15 bg-accent p-6 text-night sm:p-9 lg:p-12"
         >
-          <SparkleIcon
-            className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 text-night/10"
-            aria-hidden="true"
-          />
-          <SparkleIcon
-            className="pointer-events-none absolute -bottom-12 left-1/3 h-40 w-40 text-night/5"
-            aria-hidden="true"
-          />
           <div className="relative grid gap-10 lg:grid-cols-[1fr_260px] lg:items-center lg:gap-12">
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-night/55">
@@ -90,14 +82,13 @@ export default function Events() {
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <p className="pill border-night bg-night text-accent">
-                  <SparkleIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   {t.announcement.soonLabel}
                 </p>
                 <a
                   href={SITE.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn border-2 border-night/40 px-5 py-2.5 text-night hover:bg-night/10"
+                  className="btn border border-night/40 px-5 py-2.5 text-night hover:bg-night/10"
                 >
                   <InstagramIcon className="h-4 w-4" />
                   {SITE.instagramHandle}
@@ -105,7 +96,7 @@ export default function Events() {
               </div>
             </div>
 
-            <figure className="photo-frame mx-auto w-full max-w-[260px] rotate-[1.6deg] transition-transform duration-300 hover:rotate-0">
+            <figure className="photo-frame mx-auto w-full max-w-[260px]">
               <img
                 src="/images/announcement-autumn-school.webp"
                 alt={t.announcement.posterAlt}
@@ -123,7 +114,7 @@ export default function Events() {
         </div>
       </section>
 
-      <section className="border-y-2 border-fg/10 bg-raised">
+      <section className="border-y border-fg/10 bg-raised">
         <div className="shell py-14 sm:py-20">
           <div className="max-w-xl">
             <h2 className="display text-3xl sm:text-4xl">{t.events.pastTitle}</h2>

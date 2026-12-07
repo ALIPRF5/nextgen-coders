@@ -16,17 +16,7 @@ export default function StartupFooter() {
   ]
 
   return (
-    <footer className="relative overflow-hidden bg-night text-white">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-70"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-        }}
-        aria-hidden="true"
-      />
-
+    <footer className="relative overflow-hidden border-t border-white/10 bg-night text-white">
       <div className="shell relative pt-14 sm:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_0.8fr_0.9fr] lg:gap-16">
           <div>
@@ -48,14 +38,14 @@ export default function StartupFooter() {
                 href={SITE.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="grid h-11 w-11 place-items-center rounded-[10px] border-2 border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+                className="grid h-11 w-11 place-items-center rounded-[10px] border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
                 aria-label={SITE.instagramHandle}
               >
                 <InstagramIcon className="h-5 w-5" />
               </a>
               <a
                 href={`mailto:${SITE.email}`}
-                className="grid h-11 w-11 place-items-center rounded-[10px] border-2 border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
+                className="grid h-11 w-11 place-items-center rounded-[10px] border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-night"
                 aria-label={SITE.email}
               >
                 <MailIcon className="h-5 w-5" />
@@ -128,20 +118,19 @@ export default function StartupFooter() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link
               to={CLUB_BASE}
-              className="font-bold uppercase tracking-[0.14em] transition-colors hover:text-white"
+              className="font-semibold uppercase tracking-[0.14em] transition-colors hover:text-white"
             >
               {t.startup.nav.clubSite}
             </Link>
             <Link
               to={PORTAL_PATH}
-              className="font-bold uppercase tracking-[0.14em] transition-colors hover:text-white"
+              className="font-semibold uppercase tracking-[0.14em] transition-colors hover:text-white"
             >
               {t.common.portal}
             </Link>
           </div>
         </div>
       </div>
-      <div className="h-16" aria-hidden="true" />
     </footer>
   )
 }
