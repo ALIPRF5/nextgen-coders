@@ -188,6 +188,15 @@ export default {
     noteText:
       'Le club forme et expérimente. La start-up conçoit et livre. Les deux partagent la même identité, la même équipe et la même exigence.',
     footerNote: 'Portail NEXTGEN CODERS',
+    mapEyebrow: 'Nous trouver',
+    mapTitle: 'On est à Laâyoune.',
+    mapText:
+      'Le club et la start-up sont basés à l’EST Laâyoune, à Laâyoune, au Maroc. C’est là que se tiennent les ateliers, les hackathons et les projets.',
+    mapCity: 'Laâyoune, Maroc',
+    mapLabel: 'EST Laâyoune',
+    mapAlt: 'Carte de Laâyoune, au Maroc, avec un repère sur la ville',
+    mapCta: 'Ouvrir la carte',
+    mapNote: 'Localisation à l’échelle de la ville.',
   },
 
   announcement: {

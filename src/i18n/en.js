@@ -188,6 +188,15 @@ export default {
     noteText:
       'The club trains and experiments. The start-up designs and delivers. Both share the same identity, the same team and the same standards.',
     footerNote: 'NEXTGEN CODERS portal',
+    mapEyebrow: 'Find us',
+    mapTitle: 'We are in Laayoune.',
+    mapText:
+      'The club and the start-up are based at EST Laayoune, in Laayoune, Morocco. That is where the workshops, hackathons and projects happen.',
+    mapCity: 'Laayoune, Morocco',
+    mapLabel: 'EST Laayoune',
+    mapAlt: 'Map of Laayoune, Morocco, with a marker on the city',
+    mapCta: 'Open the map',
+    mapNote: 'City-level location.',
   },
 
   announcement: {

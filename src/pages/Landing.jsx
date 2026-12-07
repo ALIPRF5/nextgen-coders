@@ -3,10 +3,16 @@ import LanguageToggle from '../components/LanguageToggle'
 import { Logo } from '../components/Logo'
 import Seo from '../components/Seo'
 import ThemeToggle from '../components/ThemeToggle'
-import { ArrowRight, ArrowUpRight, CheckIcon, InstagramIcon } from '../components/icons'
+import { ArrowRight, ArrowUpRight, CheckIcon, InstagramIcon, MapPinIcon } from '../components/icons'
 import { CLUB_BASE, STARTUP_BASE } from '../data/routes'
 import { SITE } from '../data/site'
 import { useI18n } from '../i18n'
+
+const MAP_LAT = 27.1536
+const MAP_LON = -13.2033
+const MAP_BBOX = '-13.35,27.05,-13.05,27.26'
+const MAP_EMBED = `https://www.openstreetmap.org/export/embed.html?bbox=${MAP_BBOX}&layer=mapnik&marker=${MAP_LAT}%2C${MAP_LON}`
+const MAP_LINK = `https://www.openstreetmap.org/?mlat=${MAP_LAT}&mlon=${MAP_LON}#map=13/${MAP_LAT}/${MAP_LON}`
 
 function PortalPanel({ to, data, tint }) {
   return (
@@ -105,6 +111,62 @@ export default function Landing() {
             <p className="max-w-2xl text-[15px] leading-relaxed text-muted">
               {t.landing.noteText}
             </p>
+          </div>
+        </section>
+
+        <section className="paper border-t-2 border-fg/10">
+          <div className="shell py-12 sm:py-16">
+            <div className="grid gap-9 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12">
+              <div>
+                <p className="eyebrow">
+                  <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
+                  {t.landing.mapEyebrow}
+                </p>
+                <h2 className="display mt-4 text-[clamp(2rem,4.8vw,3.8rem)]">
+                  {t.landing.mapTitle}
+                </h2>
+                <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">
+                  {t.landing.mapText}
+                </p>
+
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <p className="pill border-fg/15 bg-surface text-fg">
+                    <MapPinIcon className="h-3.5 w-3.5 text-accent-text" />
+                    {t.landing.mapCity}
+                  </p>
+                  <a
+                    href={MAP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[12.5px] font-extrabold uppercase tracking-[0.12em] text-fg transition-colors hover:text-accent-text"
+                  >
+                    {t.landing.mapCta}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+                <p className="meta mt-4">{t.landing.mapNote}</p>
+              </div>
+
+              <figure className="photo-frame relative m-0 w-full -rotate-[0.6deg] transition-transform duration-300 hover:rotate-0">
+                <div className="relative overflow-hidden rounded-[4px] bg-raised">
+                  <iframe
+                    title={t.landing.mapAlt}
+                    src={MAP_EMBED}
+                    className="h-[320px] w-full border-0 sm:h-[430px]"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                  <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border-2 border-night bg-night px-3 py-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-white shadow-[0_4px_12px_rgba(23,23,29,0.28)]">
+                    <MapPinIcon className="h-3.5 w-3.5 text-accent" />
+                    {t.landing.mapLabel}
+                  </span>
+                </div>
+                <figcaption className="flex items-center justify-between gap-2 px-1 pb-1 pt-3 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-night">
+                  <span>{t.landing.mapCity}</span>
+                  <span className="text-night/50">{t.landing.mapLabel}</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </section>
       </main>

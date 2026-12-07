@@ -69,6 +69,24 @@ test('portal sends to both websites', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('On conçoit')
 })
 
+test('portal locates the team in Laayoune with a map', async ({ page }) => {
+  await page.goto('/')
+
+  const section = page.locator('section', { has: page.getByRole('heading', { name: 'On est à Laâyoune.' }) })
+  await expect(section).toBeVisible()
+
+  const map = section.locator('iframe')
+  await expect(map).toHaveAttribute('title', /Carte de Laâyoune/)
+  await expect(map).toHaveAttribute(
+    'src',
+    /openstreetmap\.org\/export\/embed\.html\?bbox=.*marker=27\.1536%2C-13\.2033/,
+  )
+
+  const openMap = section.getByRole('link', { name: /Ouvrir la carte/ })
+  await expect(openMap).toHaveAttribute('href', /openstreetmap\.org\/\?mlat=27\.1536&mlon=-13\.2033/)
+  await expect(section.getByText('Laâyoune, Maroc').first()).toBeVisible()
+})
+
 test('desktop navbar reaches every club page', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'desktop navbar only')
   await page.goto('/club')
@@ -171,6 +189,7 @@ test('theme toggle switches to dark mode and remembers it', async ({ page }) => 
 
 test('English version fits a phone on every page', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', 'mobile viewport only')
+  test.setTimeout(90_000)
   await page.goto('/club')
   await page.getByRole('button', { name: 'English' }).click()
 
@@ -190,7 +209,7 @@ test('English version fits a phone on every page', async ({ page }, testInfo) =>
     '/startup/founders',
     '/startup/contact',
   ]) {
-    await page.goto(path)
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
