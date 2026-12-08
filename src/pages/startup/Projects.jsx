@@ -19,7 +19,7 @@ export default function Projects() {
       />
 
       <section className="shell py-12 sm:py-16">
-        <div className="grid gap-x-10 gap-y-10 md:grid-cols-3">
+        <div data-stagger className="grid gap-x-10 gap-y-10 md:grid-cols-3">
           {t.startup.projects.items.map((project) => (
             <article key={project.id} className="border-t border-line pt-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[10.5px]">
@@ -46,26 +46,6 @@ export default function Projects() {
           ))}
         </div>
 
-        <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-3">
-          {[0, 1, 2].map((index) => (
-            <article key={index} className="border-t border-line pt-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[10.5px]">
-                <span className="text-muted">{t.startup.projects.placeholderTag}</span>
-                <span className="text-accent-text">{t.startup.projects.placeholder}</span>
-              </div>
-              <h2 className="display mt-5 text-3xl leading-none text-muted">
-                {t.startup.projects.placeholderTitle}
-              </h2>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
-                {t.startup.projects.placeholderText}
-              </p>
-            </article>
-          ))}
-        </div>
-
-        <p className="mt-10 max-w-2xl border-l-2 border-accent pl-4 font-mono text-[11.5px] leading-relaxed text-muted">
-          {t.startup.projects.note}
-        </p>
       </section>
 
       <CtaBand

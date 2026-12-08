@@ -13,6 +13,7 @@ const Gallery = lazy(() => import('./pages/Gallery'))
 const Board = lazy(() => import('./pages/Board'))
 const Join = lazy(() => import('./pages/Join'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Privacy = lazy(() => import('./pages/Privacy'))
 const StartupHome = lazy(() => import('./pages/startup/StartupHome'))
 const StartupServices = lazy(() => import('./pages/startup/Services'))
 const StartupProjects = lazy(() => import('./pages/startup/Projects'))
@@ -77,6 +78,7 @@ export default function App() {
           </Route>
 
           <Route element={<Layout />}>
+            <Route path="privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

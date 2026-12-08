@@ -15,7 +15,7 @@ export default function Contact() {
       <PageHeader title={t.contact.title} lead={t.contact.lead} meta={t.contact.meta} />
 
       <section className="shell py-14 sm:py-20">
-        <div className="grid gap-10 md:grid-cols-3 md:gap-12">
+        <div data-stagger className="grid gap-10 md:grid-cols-3 md:gap-12">
           <a
             href={SITE.instagramUrl}
             target="_blank"

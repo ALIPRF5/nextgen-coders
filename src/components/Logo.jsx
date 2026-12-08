@@ -20,11 +20,11 @@ export function Logo({ className = '', compactOnMobile = false }) {
     <span className={`flex items-center gap-2.5 ${className}`}>
       <LogoMark className="h-8 w-8" />
       <span
-        className={`text-[14px] font-semibold uppercase leading-none tracking-[-0.01em] sm:text-[15px] ${
-          compactOnMobile ? 'hidden sm:inline' : ''
+        className={`font-semibold uppercase leading-none tracking-[-0.01em] ${
+          compactOnMobile ? 'text-[12.5px] sm:text-[15px]' : 'text-[14px] sm:text-[15px]'
         }`}
       >
-        Nextgen Coders<span className="text-accent">.</span>
+        Nextgen Coders<span className="logo-dot text-accent">.</span>
       </span>
     </span>
   )

@@ -42,7 +42,7 @@ export default function Board() {
             <p className="mt-5 text-[16px] leading-relaxed text-muted">{t.board.teamText}</p>
           </div>
 
-          <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-stagger className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {boardMembers.map((member) => (
               <article key={member.id} className="border-t border-line pt-5">
                 <img
@@ -65,7 +65,7 @@ export default function Board() {
       <section className="border-y border-line bg-raised">
         <div className="shell py-14 sm:py-20">
           <p className="meta">{t.board.statsTitle}</p>
-          <div className="mt-6 grid gap-8 sm:grid-cols-3">
+          <div data-stagger className="mt-6 grid gap-8 sm:grid-cols-3">
             {t.board.stats.map((stat) => (
               <div key={stat.label} className="border-t border-line pt-5">
                 <p className="display text-5xl leading-none sm:text-6xl">
@@ -90,7 +90,7 @@ export default function Board() {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-8 sm:grid-cols-3">
+        <div data-stagger className="mt-10 grid gap-8 sm:grid-cols-3">
           {boardPhotos.map((photo) => (
             <figure key={photo.src} className="group">
               <div className="relative aspect-[4/3] overflow-hidden border border-line bg-raised">

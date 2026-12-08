@@ -108,6 +108,9 @@ export default function StartupFooter() {
         <div className="mt-12 flex flex-col gap-3 border-t border-white/15 py-6 font-mono text-[11px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>{t.startup.footer.rights}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link to="/privacy" className="transition-colors hover:text-white">
+              {t.footer.privacy}
+            </Link>
             <Link to={CLUB_BASE} className="transition-colors hover:text-white">
               {t.startup.nav.clubSite}
             </Link>

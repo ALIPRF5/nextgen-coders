@@ -21,7 +21,7 @@ export default function Join() {
           <aside className="space-y-10 lg:sticky lg:top-28">
             <div className="border-t border-line pt-5">
               <h2 className="meta">{t.join.afterTitle}</h2>
-              <ol className="mt-3">
+              <ol data-stagger className="mt-3">
                 {t.join.steps.map((step, index) => (
                   <li
                     key={step}

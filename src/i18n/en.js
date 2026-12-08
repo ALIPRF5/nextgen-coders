@@ -18,7 +18,7 @@ export default {
     events: {
       title: 'Events & hackathons — NEXTGEN CODERS',
       description:
-        'NEXTGEN CODERS events: the 2026 health-tech hackathon, n8n workshop, Best Website Competition, Computer Day and the Autumn School in Es-Smara on 4–5 December 2026.',
+        'NEXTGEN CODERS events: the health-tech hackathon, n8n workshop, Best Website Competition, Computer Day, Autumn School and the April 2027 hackathon.',
     },
     gallery: {
       title: 'Gallery — NEXTGEN CODERS',
@@ -58,17 +58,22 @@ export default {
     startupProjects: {
       title: 'Projects — NEXTGEN CODERS Start-up',
       description:
-        'Projects delivered by the NEXTGEN CODERS team, and the slots reserved for upcoming references.',
+        'Projects delivered by the NEXTGEN CODERS team at EST Laayoune.',
     },
     startupFounders: {
-      title: 'Founders — NEXTGEN CODERS Start-up',
+      title: 'Leadership — NEXTGEN CODERS Start-up',
       description:
-        'The team behind NEXTGEN CODERS: the club board, which also carries the start-up projects.',
+        'Ali El Amrani, president of the club and of the NEXTGEN CODERS start-up at EST Laayoune.',
     },
     startupContact: {
       title: 'Contact — NEXTGEN CODERS Start-up',
       description:
         'Talk to the NEXTGEN CODERS start-up about your project: email, Instagram, form and address at EST Laayoune.',
+    },
+    privacy: {
+      title: 'Privacy — NEXTGEN CODERS',
+      description:
+        'How NEXTGEN CODERS handles data sent through the join form and the contact form.',
     },
     notFound: {
       title: 'Page not found — NEXTGEN CODERS',
@@ -153,8 +158,8 @@ export default {
     aboutText:
       'In under a year: a Computer Day, an n8n workshop, a website competition, the new school website and a 48-hour health-tech hackathon.',
     aboutImageAlt:
-      "Participants gathered in the lecture hall during the club's health-tech hackathon.",
-    aboutImageCaption: 'Health-tech hackathon · October 2026',
+      'A member presents the club in front of the NEXTGEN CODERS banner.',
+    aboutImageCaption: 'Presenting the club',
     aboutCta: 'Read our story',
     ctaEyebrow: 'What comes next',
     ctaTitle: 'Ready to build with us?',
@@ -197,33 +202,6 @@ export default {
     mapAlt: 'Map of Laayoune, Morocco, with a marker on the city',
     mapCta: 'Open the map',
     mapNote: 'City-level location.',
-  },
-
-  announcement: {
-    eyebrow: 'Official announcement',
-    badge: 'Autumn School',
-    title: 'Frugal & Sovereign Artificial Intelligence',
-    titleLead: 'for Smart, Sustainable and Resilient Saharan Territories',
-    dateLabel: '4–5 December 2026',
-    dateNote: 'Friday & Saturday',
-    location: 'Es-Smara, Morocco',
-    intro:
-      'Two days to learn, build and compete around AI that fits our territories — frugal, sovereign and made for real impact.',
-    programmeLabel: "What's on the programme",
-    programme: [
-      { emoji: '🎤', title: 'Keynote talks' },
-      { emoji: '💻', title: 'Hands-on workshops' },
-      { emoji: '💬', title: 'Panel discussions' },
-      { emoji: '🏆', title: 'Hackathon' },
-    ],
-    partnersLabel: 'Partners',
-    partnersText:
-      'Organised with EST Laâyoune, alongside UM6P, UIZ, Université Abdelmalek Essaâdi, Université Hassan 1er, LIDSI, LIAS and RITM.',
-    soonLabel: 'Registration details coming soon',
-    soonText: 'Stay tuned.',
-    posterAlt:
-      'Official poster for the Autumn School in Es-Smara, 4–5 December 2026: frugal and sovereign artificial intelligence for smart, sustainable and resilient Saharan territories.',
-    posterCaption: 'Autumn School · 4–5 December 2026',
   },
 
   about: {
@@ -427,7 +405,7 @@ export default {
       home: 'Home',
       services: 'Services',
       projects: 'Projects',
-      founders: 'Founders',
+      founders: 'Leadership',
       contact: 'Contact',
       clubSite: 'Club website',
       mainNav: 'Start-up navigation',
@@ -452,7 +430,7 @@ export default {
       imageAlt: 'A member presents a project in front of the NEXTGEN CODERS banner at EST Laayoune.',
       stats: [
         { value: '5', label: 'areas of expertise' },
-        { value: '115', label: 'people in the community' },
+        { value: '3', label: 'documented projects' },
         { value: '48 h', label: 'for a full hackathon' },
       ],
       servicesEyebrow: 'Services',
@@ -483,11 +461,11 @@ export default {
           text: 'A project that can be picked up again, not a black box.',
         },
       ],
-      foundersEyebrow: 'The team',
-      foundersTitle: 'The faces behind NEXTGEN CODERS.',
+      foundersEyebrow: 'Leadership',
+      foundersTitle: 'The president behind NEXTGEN CODERS.',
       foundersText:
-        'The start-up is carried by the club board. Start-up roles will be detailed here.',
-      foundersCta: 'Meet the team',
+        'The start-up is carried by Ali El Amrani, president of the club and of the start-up.',
+      foundersCta: 'Meet the president',
       ctaEyebrow: 'Got a project?',
       ctaTitle: "Let's build it together.",
       ctaText:
@@ -496,7 +474,7 @@ export default {
     },
     services: {
       eyebrow: 'Services',
-      meta: 'On quote · Reply within 48 h',
+      meta: 'On quote · First conversation free',
       title: 'What we build.',
       lead: 'Five areas, one method: understand the need, ship something that works, then improve it.',
       items: [
@@ -552,24 +530,19 @@ export default {
         },
       ],
       note:
-        'Services are delivered by the NEXTGEN CODERS team. Prices and timelines depend on the scope.',
+        'Services are delivered by the NEXTGEN CODERS team. Prices and timelines depend on the scope. Security audits are carried out only with the client’s written permission.',
       ctaTitle: 'A specific need?',
       ctaText: 'Send us the context. We will tell you honestly if we can help.',
       ctaCta: 'Request a quote',
     },
     projects: {
       eyebrow: 'Projects',
-      meta: '3 documented projects · 3 open slots',
+      meta: '3 documented projects',
       title: 'What we have built so far.',
       lead:
         'Real projects delivered by the NEXTGEN CODERS team. No fake clients, no invented metrics.',
       statusLabel: 'Status',
       built: 'Delivered',
-      placeholder: 'To complete',
-      placeholderTag: 'Reserved slot',
-      placeholderTitle: 'Upcoming project',
-      placeholderText:
-        'This slot is waiting for a real reference: the client, the need, the team’s role and the result. Nothing is invented.',
       factsLabel: 'Highlights',
       items: [
         {
@@ -600,29 +573,21 @@ export default {
           ],
         },
       ],
-      note:
-        'Slots marked “To complete” are waiting for a real reference: name, context, the team’s role and the result.',
       ctaTitle: 'Your project could be the next one.',
       ctaText: 'Tell us what you want to build.',
       ctaCta: 'Start a project',
     },
     founders: {
-      eyebrow: 'Founders',
-      meta: '6 board members · EST Laayoune',
-      title: 'The team behind NEXTGEN CODERS.',
+      eyebrow: 'Leadership',
+      meta: 'Club president · EST Laayoune',
+      title: 'The president behind NEXTGEN CODERS.',
       lead:
-        'The start-up is carried by the club board. These are the people coordinating the tracks, workshops and projects today.',
+        'The start-up is carried by Ali El Amrani, president of the club. Other start-up roles will be detailed here.',
       presidentLabel: 'Leadership',
       presidentRole: 'Club president',
       presidentText: 'The club and the start-up are led by Ali El Amrani.',
-      teamEyebrow: 'The board',
-      teamTitle: 'A student team',
-      teamText:
-        'These are the club roles. Responsibilities within the start-up will be detailed here.',
-      memberText: 'Board member of NEXTGEN CODERS at EST Laayoune.',
       photoAlt: 'Portrait of',
-      note:
-        'The start-up does not have a separate founding team yet: it relies on the club board.',
+
       ctaTitle: 'Want to work with us?',
       ctaText: 'Email us: we will tell you who follows your project.',
       ctaCta: 'Contact the team',
@@ -641,9 +606,6 @@ export default {
       instagramCta: 'Open @nextgen_coders_estl',
       locationTitle: 'Where we work',
       locationText: 'École Supérieure de Technologie, Laayoune, Morocco.',
-      phoneTitle: 'Phone',
-      phoneValue: 'To be confirmed',
-      phoneText: 'No public number for now. Email us in the meantime.',
       formTitle: 'Send a message',
       formLead:
         'The form opens your email app with the message already filled in. No data is stored on this website.',
@@ -700,10 +662,51 @@ export default {
     text: 'The link may be broken, or the page has moved.',
   },
 
+  privacy: {
+    eyebrow: 'Privacy',
+    meta: 'Law 09-08 · CNDP',
+    title: 'Your data, plainly.',
+    lead:
+      'This website only collects what is needed to answer a membership request or a message. No advertising, no trackers, no resale.',
+    updated: 'Last updated: December 2026',
+    sections: [
+      {
+        title: 'What we collect',
+        text:
+          'The membership form asks for a name, an email, a track, a level and an optional message. The start-up contact form opens your email app: the message leaves from your own address and is not stored on this website.',
+      },
+      {
+        title: 'Why we collect it',
+        text:
+          'Only to process your request, reply to you and organise the club’s activities. No data is used for advertising or sold to a third party.',
+      },
+      {
+        title: 'How long we keep it',
+        text:
+          'Membership requests are kept for as long as needed to process the request and follow the current season. You can ask us to delete them at any time.',
+      },
+      {
+        title: 'Who can access it',
+        text:
+          'Only the club board members who manage memberships can read the requests. The database is protected by access rules and is not public.',
+      },
+      {
+        title: 'Your rights',
+        text:
+          'Under Moroccan Law 09-08 on the protection of personal data, you can ask to access, correct or delete your data, and object to its processing. The CNDP is the competent national authority.',
+      },
+    ],
+    contactTitle: 'A question?',
+    contactText:
+      'Write to us to request access, correction or deletion of your data.',
+    contactCta: 'Email NEXTGEN CODERS',
+  },
+
   footer: {
     blurb: 'The coding club of EST Laayoune. Five tracks, real projects.',
     navTitle: 'Navigation',
     followTitle: 'Follow the club',
+    privacy: 'Privacy',
     rights: '© 2026 NEXTGEN CODERS · EST Laayoune',
   },
 }

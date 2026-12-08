@@ -46,7 +46,7 @@ export default function Contact() {
 
       <section className="shell py-12 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
+          <div data-stagger className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
             <a
               href={`mailto:${SITE.email}`}
               className="group border-t border-line pt-4 transition-colors hover:border-accent"
@@ -83,12 +83,6 @@ export default function Contact() {
               </span>
               <p className="meta mt-4">{copy.locationTitle}</p>
               <p className="mt-2 text-[15px] text-fg">{copy.locationText}</p>
-            </div>
-
-            <div className="border-t border-line pt-4">
-              <p className="meta">{copy.phoneTitle}</p>
-              <p className="mt-2 text-[15px] text-fg">{copy.phoneValue}</p>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">{copy.phoneText}</p>
             </div>
           </div>
 

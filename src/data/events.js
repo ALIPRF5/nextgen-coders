@@ -26,6 +26,26 @@ export const events = [
     ],
   },
   {
+    id: 'autumn-school-2026',
+    status: 'past',
+    title: {
+      fr: 'Autumn School : IA frugale et souveraine',
+      en: 'Autumn School: frugal & sovereign AI',
+    },
+    date: { fr: '4–5 décembre 2026', en: '4–5 December 2026' },
+    badge: { top: '4–5', bottom: 'DÉC. 2026' },
+    description: {
+      fr: "Deux jours à Es-Smara autour d'une IA frugale et souveraine, pensée pour des territoires sahariens intelligents, durables et résilients.",
+      en: 'Two days in Es-Smara around frugal, sovereign AI, designed for smart, sustainable and resilient Saharan territories.',
+    },
+    image: '/images/announcement-autumn-school.webp',
+    imageAlt: {
+      fr: "Affiche de l'Autumn School à Es-Smara, les 4 et 5 décembre 2026.",
+      en: 'Poster for the Autumn School in Es-Smara, 4–5 December 2026.',
+    },
+    facts: [],
+  },
+  {
     id: 'hackathon-sante-2026',
     status: 'past',
     title: { fr: 'Hackathon santé', en: 'Health-tech hackathon' },

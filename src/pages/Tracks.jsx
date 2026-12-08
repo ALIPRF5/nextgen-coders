@@ -33,7 +33,7 @@ export default function Tracks() {
         </nav>
       </PageHeader>
 
-      <section className="shell pb-14 sm:pb-20">
+      <section data-stagger className="shell pb-14 sm:pb-20">
         {tracks.map((track) => (
           <TrackCard key={track.id} track={track} detailed />
         ))}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import CountUp from '../../components/CountUp'
 import CtaBand from '../../components/CtaBand'
 import Seo from '../../components/Seo'
 import { president } from '../../data/board'
@@ -12,7 +13,7 @@ export default function StartupHome() {
     <>
       <Seo page="startupHome" path="/startup" />
 
-      <section className="border-b border-white/15 bg-night text-white">
+      <section data-hero className="border-b border-white/15 bg-night text-white">
         <div className="shell pb-12 pt-14 sm:pb-16 sm:pt-20">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
@@ -25,11 +26,11 @@ export default function StartupHome() {
                 <span className="block">{t.startup.home.titleLine2}</span>
               </h1>
 
-              <p className="mt-6 max-w-[52ch] text-[16.5px] leading-relaxed text-white/65">
+              <p className="hero-lead mt-6 max-w-[52ch] text-[16.5px] leading-relaxed text-white/65">
                 {t.startup.home.lead}
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="hero-extra mt-8 flex flex-wrap gap-3">
                 <Link to={startupPath('/contact')} className="btn-primary">
                   {t.startup.home.primaryCta}
                 </Link>
@@ -59,7 +60,9 @@ export default function StartupHome() {
           <div className="mt-12 grid grid-cols-3 gap-4 border-t border-white/15 pt-6 sm:mt-16">
             {t.startup.home.stats.map((stat) => (
               <div key={stat.label}>
-                <p className="display text-4xl leading-none sm:text-5xl">{stat.value}</p>
+                <p className="display text-4xl leading-none sm:text-5xl">
+                  <CountUp value={stat.value} />
+                </p>
                 <p className="mt-2 font-mono text-[10.5px] leading-relaxed text-white/45">
                   {stat.label}
                 </p>
@@ -82,7 +85,7 @@ export default function StartupHome() {
           {t.startup.home.servicesLead}
         </p>
 
-        <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+        <div data-stagger className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {t.startup.services.items.slice(0, 3).map((service) => (
             <Link
               key={service.title}
@@ -108,7 +111,7 @@ export default function StartupHome() {
               </p>
             </div>
 
-            <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
+            <ul data-stagger className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
               {t.startup.home.values.map((value) => (
                 <li key={value.title} className="border-t border-line pt-5">
                   <h3 className="display text-2xl leading-none">{value.title}</h3>
@@ -133,7 +136,7 @@ export default function StartupHome() {
           {t.startup.home.projectsLead}
         </p>
 
-        <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+        <div data-stagger className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {t.startup.projects.items.map((project) => (
             <article key={project.id} className="flex flex-col border-t border-line pt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -185,10 +188,6 @@ export default function StartupHome() {
               <Link to={startupPath('/founders')} className="btn-outline mt-7">
                 {t.startup.home.foundersCta}
               </Link>
-              <p className="mt-5 flex items-start gap-2.5 font-mono text-[11px] leading-relaxed text-muted">
-                <span className="mt-1.5 h-1 w-1 shrink-0 bg-accent" aria-hidden="true" />
-                {t.startup.founders.note}
-              </p>
             </div>
           </div>
         </div>

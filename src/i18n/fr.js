@@ -18,7 +18,7 @@ export default {
     events: {
       title: 'Événements & hackathons — NEXTGEN CODERS',
       description:
-        "Les événements de NEXTGEN CODERS : hackathon santé 2026, atelier n8n, Best Website Competition, Computer Day et l'Autumn School à Es-Smara les 4–5 décembre 2026.",
+        "Les événements de NEXTGEN CODERS : hackathon santé, atelier n8n, Best Website Competition, Computer Day, Autumn School et le hackathon d'avril 2027.",
     },
     gallery: {
       title: 'Galerie — NEXTGEN CODERS',
@@ -58,17 +58,22 @@ export default {
     startupProjects: {
       title: 'Projets — NEXTGEN CODERS Start-up',
       description:
-        'Les projets réalisés par l’équipe NEXTGEN CODERS, et les emplacements réservés aux prochaines références.',
+        'Les projets réalisés par l’équipe NEXTGEN CODERS à l’EST Laâyoune.',
     },
     startupFounders: {
-      title: 'Fondateurs — NEXTGEN CODERS Start-up',
+      title: 'Présidence — NEXTGEN CODERS Start-up',
       description:
-        'L’équipe derrière NEXTGEN CODERS : le bureau du club, qui porte aussi les projets de la start-up.',
+        'Ali El Amrani, président du club et de la start-up NEXTGEN CODERS à l’EST Laâyoune.',
     },
     startupContact: {
       title: 'Contact — NEXTGEN CODERS Start-up',
       description:
         'Parle de ton projet à la start-up NEXTGEN CODERS : email, Instagram, formulaire et adresse à l’EST Laâyoune.',
+    },
+    privacy: {
+      title: 'Confidentialité — NEXTGEN CODERS',
+      description:
+        'Comment NEXTGEN CODERS traite les données envoyées via le formulaire d’adhésion et le formulaire de contact.',
     },
     notFound: {
       title: 'Page introuvable — NEXTGEN CODERS',
@@ -153,8 +158,8 @@ export default {
     aboutText:
       "En moins d'un an : un Computer Day, un atelier n8n, une compétition de sites web, le nouveau site de l'école et un hackathon santé de 48 heures.",
     aboutImageAlt:
-      "Des participants réunis dans l'amphithéâtre pendant le hackathon santé du club.",
-    aboutImageCaption: 'Hackathon santé · octobre 2026',
+      'Un membre présente le club devant la bannière NEXTGEN CODERS.',
+    aboutImageCaption: 'Présentation du club',
     aboutCta: 'Lire notre histoire',
     ctaEyebrow: 'La suite',
     ctaTitle: 'Prêt à construire avec nous ?',
@@ -197,33 +202,6 @@ export default {
     mapAlt: 'Carte de Laâyoune, au Maroc, avec un repère sur la ville',
     mapCta: 'Ouvrir la carte',
     mapNote: 'Localisation à l’échelle de la ville.',
-  },
-
-  announcement: {
-    eyebrow: 'Annonce officielle',
-    badge: 'Autumn School',
-    title: 'IA frugale et souveraine',
-    titleLead: 'pour des territoires sahariens intelligents, durables et résilients',
-    dateLabel: '4–5 décembre 2026',
-    dateNote: 'vendredi et samedi',
-    location: 'Es-Smara, Maroc',
-    intro:
-      "Deux jours pour apprendre, construire et concourir autour d'une IA qui colle à nos territoires — frugale, souveraine et pensée pour un impact réel.",
-    programmeLabel: 'Au programme',
-    programme: [
-      { emoji: '🎤', title: 'Keynotes' },
-      { emoji: '💻', title: 'Ateliers pratiques' },
-      { emoji: '💬', title: 'Tables rondes' },
-      { emoji: '🏆', title: 'Hackathon' },
-    ],
-    partnersLabel: 'Partenaires',
-    partnersText:
-      "Organisé avec l'EST Laâyoune, aux côtés de l'UM6P, l'UIZ, l'Université Abdelmalek Essaâdi, l'Université Hassan 1er, LIDSI, LIAS et RITM.",
-    soonLabel: "Les détails d'inscription arrivent bientôt",
-    soonText: "Restez à l'écoute.",
-    posterAlt:
-      "Affiche officielle de l'Autumn School à Es-Smara, les 4 et 5 décembre 2026 : IA frugale et souveraine pour des territoires sahariens intelligents, durables et résilients.",
-    posterCaption: 'Autumn School · 4–5 décembre 2026',
   },
 
   about: {
@@ -429,7 +407,7 @@ export default {
       home: 'Accueil',
       services: 'Services',
       projects: 'Projets',
-      founders: 'Fondateurs',
+      founders: 'Présidence',
       contact: 'Contact',
       clubSite: 'Site du club',
       mainNav: 'Navigation de la start-up',
@@ -454,7 +432,7 @@ export default {
       imageAlt: 'Un membre présente un projet devant la bannière NEXTGEN CODERS, à l’EST Laâyoune.',
       stats: [
         { value: '5', label: "domaines d'expertise" },
-        { value: '115', label: 'membres dans la communauté' },
+        { value: '3', label: 'projets documentés' },
         { value: '48 h', label: 'pour un hackathon complet' },
       ],
       servicesEyebrow: 'Services',
@@ -485,11 +463,11 @@ export default {
           text: 'Un projet qu’on peut reprendre, pas une boîte noire.',
         },
       ],
-      foundersEyebrow: 'L’équipe',
-      foundersTitle: 'Les visages derrière NEXTGEN CODERS.',
+      foundersEyebrow: 'Présidence',
+      foundersTitle: 'Le président derrière NEXTGEN CODERS.',
       foundersText:
-        'La start-up est portée par les membres du bureau du club. Les rôles côté start-up seront précisés ici.',
-      foundersCta: 'Voir l’équipe',
+        'La start-up est portée par Ali El Amrani, président du club et de la start-up.',
+      foundersCta: 'Voir la présidence',
       ctaEyebrow: 'Un projet en tête ?',
       ctaTitle: 'Construisons-le ensemble.',
       ctaText:
@@ -498,7 +476,7 @@ export default {
     },
     services: {
       eyebrow: 'Services',
-      meta: 'Sur devis · Réponse sous 48 h',
+      meta: 'Sur devis · Premier échange gratuit',
       title: 'Ce qu’on construit.',
       lead: "Cinq domaines, la même méthode : comprendre le besoin, livrer quelque chose qui marche, puis l'améliorer.",
       items: [
@@ -554,24 +532,19 @@ export default {
         },
       ],
       note:
-        'Les prestations sont assurées par l’équipe de NEXTGEN CODERS. Les tarifs et délais dépendent du périmètre.',
+        'Les prestations sont assurées par l’équipe de NEXTGEN CODERS. Les tarifs et délais dépendent du périmètre. Les audits de sécurité sont réalisés uniquement avec l’autorisation écrite du client.',
       ctaTitle: 'Un besoin précis ?',
       ctaText: 'Envoie-nous le contexte. On te dit franchement si on peut aider.',
       ctaCta: 'Demander un devis',
     },
     projects: {
       eyebrow: 'Projets',
-      meta: '3 projets documentés · 3 emplacements libres',
+      meta: '3 projets documentés',
       title: 'Ce qu’on a déjà construit.',
       lead:
         "Des projets réels, réalisés par l'équipe NEXTGEN CODERS. Aucun faux client, aucune métrique inventée.",
       statusLabel: 'Statut',
       built: 'Livré',
-      placeholder: 'À compléter',
-      placeholderTag: 'Emplacement réservé',
-      placeholderTitle: 'Projet à venir',
-      placeholderText:
-        'Cet emplacement attend une vraie référence : le client, le besoin, le rôle de l’équipe et le résultat. Rien n’est inventé.',
       factsLabel: 'Repères',
       items: [
         {
@@ -602,29 +575,20 @@ export default {
           ],
         },
       ],
-      note:
-        'Les emplacements marqués « À compléter » attendent une vraie référence : nom, contexte, rôle de l’équipe et résultat.',
       ctaTitle: 'Ton projet pourrait être le prochain.',
       ctaText: 'Parle-nous de ce que tu veux construire.',
       ctaCta: 'Démarrer un projet',
     },
     founders: {
-      eyebrow: 'Fondateurs',
-      meta: '6 membres du bureau · EST Laâyoune',
-      title: 'L’équipe derrière NEXTGEN CODERS.',
+      eyebrow: 'Présidence',
+      meta: 'Président du club · EST Laâyoune',
+      title: 'Le président derrière NEXTGEN CODERS.',
       lead:
-        "La start-up est portée par les membres du bureau du club. Voici les personnes qui coordonnent aujourd'hui les parcours, les ateliers et les projets.",
+        'La start-up est portée par Ali El Amrani, président du club et de la start-up.',
       presidentLabel: 'Présidence',
       presidentRole: 'Président du club',
       presidentText: 'Le club et la start-up sont présidés par Ali El Amrani.',
-      teamEyebrow: 'Le bureau',
-      teamTitle: 'Une équipe étudiante',
-      teamText:
-        'Ces rôles sont les rôles du club. Les responsabilités au sein de la start-up seront précisées ici.',
-      memberText: 'Membre du bureau de NEXTGEN CODERS à l’EST Laâyoune.',
       photoAlt: 'Portrait de',
-      note:
-        'La start-up n’a pas encore d’équipe fondatrice distincte : elle s’appuie sur le bureau du club.',
       ctaTitle: 'Tu veux travailler avec nous ?',
       ctaText: 'Écris-nous : on te dira qui suit ton projet.',
       ctaCta: 'Contacter l’équipe',
@@ -643,9 +607,6 @@ export default {
       instagramCta: 'Ouvrir @nextgen_coders_estl',
       locationTitle: 'Où on travaille',
       locationText: 'École Supérieure de Technologie, Laâyoune, Maroc.',
-      phoneTitle: 'Téléphone',
-      phoneValue: 'À confirmer',
-      phoneText: 'Aucun numéro public pour le moment. Écris par email en attendant.',
       formTitle: 'Envoyer un message',
       formLead:
         'Le formulaire ouvre ton application email avec le message déjà rempli. Aucune donnée n’est stockée sur ce site.',
@@ -702,10 +663,51 @@ export default {
     text: 'Le lien est peut-être cassé, ou la page a bougé.',
   },
 
+  privacy: {
+    eyebrow: 'Confidentialité',
+    meta: 'Loi 09-08 · CNDP',
+    title: 'Tes données, sans détour.',
+    lead:
+      'Ce site ne collecte que ce qu’il faut pour répondre à une demande d’adhésion ou à un message. Pas de publicité, pas de traceur, pas de revente.',
+    updated: 'Dernière mise à jour : décembre 2026',
+    sections: [
+      {
+        title: 'Ce qu’on collecte',
+        text:
+          'Le formulaire d’adhésion demande un nom, un email, un parcours, un niveau et un message facultatif. Le formulaire de contact de la start-up ouvre ton application email : le message part depuis ta propre adresse et n’est pas stocké sur ce site.',
+      },
+      {
+        title: 'Pourquoi on le collecte',
+        text:
+          'Uniquement pour traiter ta demande, te répondre et organiser les activités du club. Aucune donnée n’est utilisée pour de la publicité ou revendue à un tiers.',
+      },
+      {
+        title: 'Combien de temps on le garde',
+        text:
+          'Les demandes d’adhésion sont conservées le temps de traiter la demande et de suivre la saison en cours. Tu peux demander leur suppression à tout moment.',
+      },
+      {
+        title: 'Qui peut y accéder',
+        text:
+          'Seuls les membres du bureau du club qui gèrent les adhésions peuvent consulter les demandes. La base est protégée par des règles d’accès et n’est pas publique.',
+      },
+      {
+        title: 'Tes droits',
+        text:
+          'Conformément à la loi marocaine 09-08 relative à la protection des données personnelles, tu peux demander l’accès, la correction ou la suppression de tes données, et t’opposer à leur traitement. La CNDP est l’autorité nationale compétente.',
+      },
+    ],
+    contactTitle: 'Une question ?',
+    contactText:
+      'Écris-nous pour demander l’accès, la correction ou la suppression de tes données.',
+    contactCta: 'Écrire à NEXTGEN CODERS',
+  },
+
   footer: {
     blurb: "Le club de programmation de l'EST Laâyoune. Cinq parcours, des projets réels.",
     navTitle: 'Navigation',
     followTitle: 'Suivre le club',
+    privacy: 'Confidentialité',
     rights: '© 2026 NEXTGEN CODERS · EST Laâyoune',
   },
 }

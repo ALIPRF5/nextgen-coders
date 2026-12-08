@@ -107,7 +107,11 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-control border border-transparent px-5 py-3 text-[14px] font-semibold leading-none transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-2 rounded-control border border-transparent px-5 py-3 text-[14px] font-semibold leading-none transition-[color,background-color,border-color,transform] duration-200 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
   }
 
   .btn-primary {
@@ -272,6 +276,116 @@
   animation-play-state: paused;
 }
 
+/* Motion: sections print in, headings wipe, grids stagger. */
+@keyframes hero-title {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.1em);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 -6% 0);
+    transform: none;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.logo-dot {
+  animation: dot-pulse 3.4s ease-in-out infinite;
+}
+
+html.motion-ready [data-hero] h1 {
+  animation: hero-title 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html.motion-ready [data-hero] .hero-lead {
+  animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+html.motion-ready [data-hero] .hero-extra {
+  animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+html.motion-ready main section:not([data-hero]) {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.motion-ready main section.is-in:not([data-hero]) {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion-ready main section:not([data-hero]) h2.display {
+  clip-path: inset(0 0 105% 0);
+  transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
+}
+
+html.motion-ready main section.is-in:not([data-hero]) h2.display {
+  clip-path: inset(0 0 -6% 0);
+}
+
+html.motion-ready [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.motion-ready main section.is-in [data-stagger] > * {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion-ready [data-stagger] > *:nth-child(2) {
+  transition-delay: 70ms;
+}
+
+html.motion-ready [data-stagger] > *:nth-child(3) {
+  transition-delay: 140ms;
+}
+
+html.motion-ready [data-stagger] > *:nth-child(4) {
+  transition-delay: 210ms;
+}
+
+html.motion-ready [data-stagger] > *:nth-child(5) {
+  transition-delay: 280ms;
+}
+
+html.motion-ready [data-stagger] > *:nth-child(6) {
+  transition-delay: 350ms;
+}
+
+html.motion-ready [data-stagger] > *:nth-child(n + 7) {
+  transition-delay: 420ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -293,4 +407,12 @@
     animation: none !important;
     opacity: 1;
   }
+}
+
+/* Captions and metadata stay readable on phones. */
+.meta,
+.note,
+figcaption,
+.pill {
+  font-size: 12.5px;
 }

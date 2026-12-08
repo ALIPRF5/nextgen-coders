@@ -71,7 +71,7 @@ export default function About() {
             <h2 className="display mt-4 text-4xl sm:text-5xl">{t.about.timelineTitle}</h2>
           </div>
 
-          <ol>
+          <ol data-stagger>
             {timeline.map((item) => (
               <li
                 key={item.id}
@@ -95,7 +95,7 @@ export default function About() {
           <p className="meta">{t.about.valuesEyebrow}</p>
           <h2 className="display mt-4 text-4xl sm:text-5xl">{t.about.valuesTitle}</h2>
         </div>
-        <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+        <div data-stagger className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-3">
           {t.about.values.map((value) => (
             <div key={value.title} className="border-t border-line pt-5">
               <h3 className="display text-[1.8rem] leading-none">{value.title}</h3>

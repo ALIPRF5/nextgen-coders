@@ -21,7 +21,7 @@ export const boardMembers = [
   {
     id: 'chaima-labsiri',
     name: 'Chaima Labsiri',
-    role: { fr: 'Secrétaire général', en: 'General Secretary' },
+    role: { fr: 'Secrétaire générale', en: 'General Secretary' },
     photo: '/images/board/chaima-labsiri.webp',
   },
   {

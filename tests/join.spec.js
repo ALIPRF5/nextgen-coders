@@ -1,26 +1,46 @@
 import { expect, test } from '@playwright/test'
+import { existsSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import path from 'node:path'
 
 const JOIN_DB = path.resolve('data/nextgen.sqlite')
 
+// The SQLite file is created by the local API on the first join request. A
+// missing file or table is not a test failure: it only means nothing was saved
+// yet, or Supabase is handling the requests.
 function readJoinRow(email) {
-  const db = new DatabaseSync(JOIN_DB, { readOnly: true })
+  if (!existsSync(JOIN_DB)) return undefined
+  let db
   try {
+    db = new DatabaseSync(JOIN_DB, { readOnly: true })
     return db
       .prepare('SELECT * FROM join_requests WHERE email = ? ORDER BY id DESC LIMIT 1')
       .get(email)
+  } catch {
+    return undefined
   } finally {
-    db.close()
+    try {
+      db?.close()
+    } catch {
+      // The database may already be closed.
+    }
   }
 }
 
 function deleteJoinRows(email) {
-  const db = new DatabaseSync(JOIN_DB)
+  if (!existsSync(JOIN_DB)) return
+  let db
   try {
+    db = new DatabaseSync(JOIN_DB)
     db.prepare('DELETE FROM join_requests WHERE email = ?').run(email)
+  } catch {
+    // No table yet, or the file is locked: nothing to clean up.
   } finally {
-    db.close()
+    try {
+      db?.close()
+    } catch {
+      // The database may already be closed.
+    }
   }
 }
 

@@ -10,10 +10,11 @@ const pages = [
   { name: 'board', path: '/club/board', heading: /Les visages derrière le club/ },
   { name: 'join', path: '/club/join', heading: /Rejoins NEXTGEN CODERS/ },
   { name: 'contact', path: '/club/contact', heading: /Parlons code/ },
+  { name: 'privacy', path: '/privacy', heading: /Tes données, sans détour/ },
   { name: 'startup-home', path: '/startup', heading: /On conçoit\. On construit\./ },
   { name: 'startup-services', path: '/startup/services', heading: /Ce qu’on construit/ },
   { name: 'startup-projects', path: '/startup/projects', heading: /Ce qu’on a déjà construit/ },
-  { name: 'startup-founders', path: '/startup/founders', heading: /L’équipe derrière NEXTGEN CODERS/ },
+  { name: 'startup-founders', path: '/startup/founders', heading: /Le président derrière NEXTGEN CODERS/ },
   { name: 'startup-contact', path: '/startup/contact', heading: /Parlons de ton projet/ },
 ]
 
@@ -118,7 +119,7 @@ test('startup navbar reaches every startup page', async ({ page }, testInfo) => 
   const links = [
     ['Services', '/startup/services'],
     ['Projets', '/startup/projects'],
-    ['Fondateurs', '/startup/founders'],
+    ['Présidence', '/startup/founders'],
     ['Contact', '/startup/contact'],
     ['Accueil', '/startup'],
   ]
@@ -203,6 +204,7 @@ test('English version fits a phone on every page', async ({ page }, testInfo) =>
     '/club/board',
     '/club/join',
     '/club/contact',
+    '/privacy',
     '/startup',
     '/startup/services',
     '/startup/projects',
@@ -257,10 +259,20 @@ test('board page names the confirmed president', async ({ page }) => {
   await expect(page.getByText('Adam Elmallaly')).toHaveCount(0)
 })
 
-test('startup projects mark their placeholders', async ({ page }) => {
+test('startup projects list real work without empty placeholders', async ({ page }) => {
   await page.goto('/startup/projects')
-  await expect(page.getByText('À compléter', { exact: true })).toHaveCount(3)
-  await expect(page.getByText('Emplacement réservé', { exact: true }).first()).toBeVisible()
+
+  await expect(page.getByRole('heading', { name: 'Nouveau site de l’école' })).toBeVisible()
+  await expect(page.getByText('À compléter', { exact: true })).toHaveCount(0)
+  await expect(page.getByText('Projet à venir', { exact: true })).toHaveCount(0)
+})
+
+test('events page shows April 2027 as next and Autumn School as past', async ({ page }) => {
+  await page.goto('/club/events')
+
+  await expect(page.getByText('Prochain événement')).toBeVisible()
+  await expect(page.getByText('Hackathon : le meilleur site de club').first()).toBeVisible()
+  await expect(page.getByText('Autumn School : IA frugale et souveraine').first()).toBeVisible()
 })
 
 test('startup contact form validates before opening the email app', async ({ page }) => {

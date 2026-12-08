@@ -67,7 +67,7 @@ export default function Gallery() {
         {photos.length === 0 ? (
           <p className="mt-10 text-sm text-muted">{t.gallery.empty}</p>
         ) : (
-          <div className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-stagger className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {photos.map((photo, index) => (
               <figure
                 key={photo.src}

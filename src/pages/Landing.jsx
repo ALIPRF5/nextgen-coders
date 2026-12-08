@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import LanguageToggle from '../components/LanguageToggle'
 import { Logo, LogoMark } from '../components/Logo'
 import Seo from '../components/Seo'
@@ -7,6 +7,7 @@ import { CheckIcon, InstagramIcon, MapPinIcon } from '../components/icons'
 import { CLUB_BASE, STARTUP_BASE } from '../data/routes'
 import { SITE } from '../data/site'
 import { useI18n } from '../i18n'
+import { usePageReveal } from '../lib/usePageReveal'
 
 const MAP_LAT = 27.1536
 const MAP_LON = -13.2033
@@ -52,6 +53,9 @@ function PortalPanel({ to, data, inverse = false }) {
 
 export default function Landing() {
   const { t } = useI18n()
+  const { pathname } = useLocation()
+
+  usePageReveal(pathname)
 
   const facts = [
     'NEXTGEN CODERS',
@@ -96,23 +100,23 @@ export default function Landing() {
       </div>
 
       <main id="main" className="flex-1">
-        <section className="border-b border-line">
+        <section data-hero className="border-b border-line">
           <div className="shell py-14 sm:py-20 lg:py-24">
-            <p className="font-mono text-[11.5px] text-muted">
+            <p className="hero-extra font-mono text-[11.5px] text-muted">
               {t.common.location.replace(' · ', ', ')}
             </p>
 
             <h1 className="display display-tight mt-7 max-w-5xl text-[clamp(2.7rem,7.6vw,6.6rem)]">
               {t.landing.title}
             </h1>
-            <p className="mt-7 max-w-[56ch] text-[16.5px] leading-relaxed text-muted">
+            <p className="hero-lead mt-7 max-w-[56ch] text-[16.5px] leading-relaxed text-muted">
               {t.landing.lead}
             </p>
           </div>
         </section>
 
         <section className="shell py-10 sm:py-14" aria-label={t.landing.selectorLabel}>
-          <div className="grid border border-line lg:grid-cols-2">
+          <div data-stagger className="grid border border-line lg:grid-cols-2">
             <PortalPanel to={CLUB_BASE} data={t.landing.club} />
             <div className="border-t border-line lg:border-l lg:border-t-0">
               <PortalPanel to={STARTUP_BASE} data={t.landing.startup} inverse />

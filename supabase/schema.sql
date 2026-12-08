@@ -163,15 +163,15 @@ values
     20
   ),
   (
-    'Hackathon : le site de l''université, en mieux',
-    'Hackathon: the university website, better',
+    'Hackathon : le meilleur site de club',
+    'Hackathon: the best club website',
     'avril 2027',
     'April 2027',
     'date à confirmer',
     'date to be confirmed',
     'AVR.', '2027',
-    '6 équipes et 25 participants sur un seul sujet : reconstruire le site de l''université, en mieux.',
-    '6 teams and 25 participants on a single brief: rebuild the university website, better.',
+    '6 équipes et 25 participants sur un seul sujet : construire le meilleur site de club.',
+    '6 teams and 25 participants on a single brief: build the best club website.',
     'upcoming',
     '[{"value":"6","label_fr":"équipes","label_en":"teams"},{"value":"25","label_fr":"participants","label_en":"participants"}]'::jsonb,
     60

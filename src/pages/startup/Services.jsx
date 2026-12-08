@@ -71,7 +71,7 @@ export default function Services() {
             {t.startup.services.processTitle}
           </h2>
 
-          <ol className="mt-9 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ol data-stagger className="mt-9 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {t.startup.services.process.map((step) => (
               <li key={step.title} className="border-t border-line pt-5">
                 <h3 className="display text-2xl leading-none">{step.title}</h3>

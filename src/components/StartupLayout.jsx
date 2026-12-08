@@ -1,11 +1,15 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { useI18n } from '../i18n'
+import { usePageReveal } from '../lib/usePageReveal'
 import BackToTop from './BackToTop'
 import StartupFooter from './StartupFooter'
 import StartupNavbar from './StartupNavbar'
 
 export default function StartupLayout() {
   const { t } = useI18n()
+  const { pathname } = useLocation()
+
+  usePageReveal(pathname)
 
   return (
     <div className="flex min-h-screen flex-col">
