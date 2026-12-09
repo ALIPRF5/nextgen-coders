@@ -25,7 +25,7 @@ export default function Tracks() {
             <a
               key={track.id}
               href={`#${track.id}`}
-              className="link-quiet font-mono text-[11.5px] text-fg"
+              className="link-quiet inline-flex min-h-11 items-center font-mono text-[12.5px] text-fg"
             >
               {pick(track.name, lang)}
             </a>

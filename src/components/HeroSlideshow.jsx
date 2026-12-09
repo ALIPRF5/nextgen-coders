@@ -50,7 +50,7 @@ export default function HeroSlideshow({ slides, lang, school }) {
           )
         })}
 
-        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 bg-black/50 p-1 backdrop-blur-sm">
+        <div className="absolute bottom-1 right-1 z-10 flex items-center">
           {slides.map((slide, slideIndex) => {
             const active = slideIndex === index
 
@@ -61,11 +61,11 @@ export default function HeroSlideshow({ slides, lang, school }) {
                 onClick={() => setIndex(slideIndex)}
                 aria-label={`${slideIndex + 1}, ${pick(slide.caption, lang)}`}
                 aria-current={active ? 'true' : undefined}
-                className="group grid h-5 w-5 place-items-center"
+                className="group grid h-11 w-9 place-items-center"
               >
                 <span
-                  className={`block h-1.5 transition-all duration-300 motion-reduce:transition-none ${
-                    active ? 'w-5 bg-accent' : 'w-1.5 bg-white/50 group-hover:bg-white'
+                  className={`block h-1.5 shadow-[0_0_0_1px_rgba(0,0,0,0.45),0_1px_3px_rgba(0,0,0,0.5)] transition-all duration-300 motion-reduce:transition-none ${
+                    active ? 'w-5 bg-accent' : 'w-1.5 bg-white/75 group-hover:bg-white'
                   }`}
                 />
               </button>

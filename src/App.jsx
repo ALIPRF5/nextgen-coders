@@ -34,8 +34,16 @@ const LEGACY_CLUB_PATHS = [
 
 function PageLoader() {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center">
-      <div className="h-6 w-6 animate-spin rounded-full border border-line border-t-accent" />
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-[40vh] items-center justify-center"
+    >
+      <div
+        aria-hidden="true"
+        className="h-6 w-6 animate-spin rounded-full border border-line border-t-accent"
+      />
+      <span className="sr-only">Chargement / Loading</span>
     </div>
   )
 }

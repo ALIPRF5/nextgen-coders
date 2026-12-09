@@ -98,6 +98,7 @@ export default {
     seeEvents: 'Voir les événements',
     menu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
+    backToTop: 'Retour en haut',
     skipToContent: 'Aller au contenu',
     mainNav: 'Navigation principale',
     mobileNav: 'Navigation mobile',
@@ -261,6 +262,10 @@ export default {
       meetings: 'Rencontres',
     },
     empty: 'Aucune photo dans cette catégorie.',
+    openPhoto: 'Ouvrir la photo',
+    lightboxClose: 'Fermer la photo',
+    lightboxPrev: 'Photo précédente',
+    lightboxNext: 'Photo suivante',
     ctaTitle: 'Ces photos, c’est vous.',
     ctaText: 'Rejoins le club et sois sur les prochaines.',
   },
@@ -610,6 +615,8 @@ export default {
       formTitle: 'Envoyer un message',
       formLead:
         'Le formulaire ouvre ton application email avec le message déjà rempli. Aucune donnée n’est stockée sur ce site.',
+      sentText:
+        'Ton application email devrait s’ouvrir avec le message prérempli. Vérifie-le avant d’envoyer.',
       name: 'Ton nom',
       namePlaceholder: 'Nom et prénom',
       email: 'Ton email',

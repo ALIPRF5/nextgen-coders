@@ -47,13 +47,17 @@ export default function Gallery() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActive(category)}
-                  className={`border-b-2 pb-1.5 font-mono text-[11.5px] transition-colors ${
-                    isActive
-                      ? 'border-accent text-fg'
-                      : 'border-transparent text-muted hover:text-fg'
+                  className={`inline-flex min-h-11 items-center font-mono text-[11.5px] transition-colors ${
+                    isActive ? 'text-fg' : 'text-muted hover:text-fg'
                   }`}
                 >
-                  {label}
+                  <span
+                    className={`border-b-2 pb-1 ${
+                      isActive ? 'border-accent' : 'border-transparent'
+                    }`}
+                  >
+                    {label}
+                  </span>
                 </button>
               )
             })}
@@ -65,24 +69,11 @@ export default function Gallery() {
         </div>
 
         {photos.length === 0 ? (
-          <p className="mt-10 text-sm text-muted">{t.gallery.empty}</p>
+          <p className="copy mt-10">{t.gallery.empty}</p>
         ) : (
           <div data-stagger className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {photos.map((photo, index) => (
-              <figure
-                key={photo.src}
-                className="group cursor-pointer"
-                onClick={() => openLightbox(index)}
-                role="button"
-                tabIndex={0}
-                aria-label={pick(photo.caption, lang)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    openLightbox(index)
-                  }
-                }}
-              >
+              <figure key={photo.src} className="group relative">
                 <div className="relative aspect-[4/3] overflow-hidden border border-line bg-raised">
                   <img
                     src={photo.src}
@@ -95,13 +86,21 @@ export default function Gallery() {
                   />
                 </div>
                 <figcaption className="mt-3 flex items-baseline justify-between gap-4">
-                  <span className="text-[13.5px] leading-snug text-fg">
+                  <span className="text-[14.5px] leading-snug text-fg">
                     {pick(photo.caption, lang)}
                   </span>
-                  <span className="shrink-0 font-mono text-[10.5px] text-muted">
+                  <span className="shrink-0 font-mono text-[11.5px] text-muted">
                     {t.gallery.categories[photo.category]}
                   </span>
                 </figcaption>
+
+                {/* A real button covers the whole figure: whole card clickable, keyboard-ready. */}
+                <button
+                  type="button"
+                  onClick={() => openLightbox(index)}
+                  aria-label={`${t.gallery.openPhoto} — ${pick(photo.caption, lang)}`}
+                  className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+                />
               </figure>
             ))}
           </div>

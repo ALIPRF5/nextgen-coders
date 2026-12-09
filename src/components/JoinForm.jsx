@@ -24,7 +24,7 @@ function validate(values, messages) {
 function FieldError({ id, message }) {
   if (!message) return null
   return (
-    <p id={id} className="mt-2 font-mono text-[11.5px] text-accent-text">
+    <p id={id} className="mt-2 font-mono text-[12.5px] text-accent-text">
       {message}
     </p>
   )
@@ -127,7 +127,7 @@ export default function JoinForm() {
         <h2 ref={successRef} tabIndex={-1} className="display mt-5 text-4xl outline-none">
           {t.join.successTitle}
         </h2>
-        <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">
+        <p className="mt-3 max-w-md text-[16px] leading-relaxed text-muted">
           {t.join.successText}
         </p>
         <button type="button" onClick={handleReset} className="btn-outline mt-7">
@@ -150,7 +150,7 @@ export default function JoinForm() {
       </div>
 
       {joinStorage === 'local' && apiOnline !== false && (
-        <p className="border-l-2 border-accent pl-4 font-mono text-[11.5px] leading-relaxed text-muted">
+        <p className="border-l-2 border-accent pl-4 font-mono text-[12.5px] leading-relaxed text-muted">
           {t.join.localBanner}
         </p>
       )}
@@ -158,7 +158,7 @@ export default function JoinForm() {
       {joinStorage === 'local' && apiOnline === false && (
         <p
           role="status"
-          className="border-l-2 border-accent-text pl-4 font-mono text-[11.5px] leading-relaxed text-accent-text"
+          className="border-l-2 border-accent-text pl-4 font-mono text-[12.5px] leading-relaxed text-accent-text"
         >
           {t.join.offlineBanner}
         </p>
@@ -166,7 +166,7 @@ export default function JoinForm() {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="join-name" className="text-[13px] font-semibold">
+          <label htmlFor="join-name" className="text-[14px] font-semibold">
             {t.join.name} <span className="text-accent-text">*</span>
           </label>
           <input
@@ -186,7 +186,7 @@ export default function JoinForm() {
         </div>
 
         <div>
-          <label htmlFor="join-email" className="text-[13px] font-semibold">
+          <label htmlFor="join-email" className="text-[14px] font-semibold">
             {t.join.email} <span className="text-accent-text">*</span>
           </label>
           <input
@@ -207,10 +207,10 @@ export default function JoinForm() {
       </div>
 
       <fieldset>
-        <legend className="text-[13px] font-semibold">
+        <legend className="text-[14px] font-semibold">
           {t.join.track} <span className="text-accent-text">*</span>
         </legend>
-        <p className="mt-1 text-xs text-muted">{t.join.trackHint}</p>
+        <p className="mt-1 text-[13px] text-muted">{t.join.trackHint}</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {tracks.map((track) => (
             <label key={track.id} className="block cursor-pointer">
@@ -225,7 +225,7 @@ export default function JoinForm() {
                 aria-invalid={Boolean(errors.track)}
                 aria-describedby={errors.track ? 'join-track-error' : undefined}
               />
-              <span className="flex h-full items-center border border-line border-l-2 border-l-transparent px-3.5 py-3 text-sm font-medium text-muted transition-colors peer-checked:border-l-accent peer-checked:border-accent peer-checked:text-fg peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
+              <span className="flex min-h-11 h-full items-center border border-line border-l-2 border-l-transparent px-3.5 py-3 text-[15px] font-medium text-muted transition-colors peer-checked:border-l-accent peer-checked:border-accent peer-checked:text-fg peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
                 {pick(track.name, lang)}
               </span>
             </label>
@@ -235,10 +235,10 @@ export default function JoinForm() {
       </fieldset>
 
       <fieldset>
-        <legend className="text-[13px] font-semibold">
+        <legend className="text-[14px] font-semibold">
           {t.join.level} <span className="text-accent-text">*</span>
         </legend>
-        <p className="mt-1 text-xs text-muted">{t.join.levelHint}</p>
+        <p className="mt-1 text-[13px] text-muted">{t.join.levelHint}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {LEVELS.map((level) => (
             <label key={level} className="cursor-pointer">
@@ -253,7 +253,7 @@ export default function JoinForm() {
                 aria-invalid={Boolean(errors.level)}
                 aria-describedby={errors.level ? 'join-level-error' : undefined}
               />
-              <span className="inline-flex border border-line border-l-2 border-l-transparent px-4 py-2.5 text-sm font-medium text-muted transition-colors peer-checked:border-l-accent peer-checked:border-accent peer-checked:text-fg peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
+              <span className="inline-flex min-h-11 items-center border border-line border-l-2 border-l-transparent px-4 py-2.5 text-[15px] font-medium text-muted transition-colors peer-checked:border-l-accent peer-checked:border-accent peer-checked:text-fg peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink">
                 {t.join.levels[level]}
               </span>
             </label>
@@ -264,11 +264,11 @@ export default function JoinForm() {
 
       <div>
         <div className="flex items-baseline justify-between gap-3">
-          <label htmlFor="join-message" className="text-[13px] font-semibold">
+          <label htmlFor="join-message" className="text-[14px] font-semibold">
             {t.join.message}{' '}
             <span className="font-normal text-muted">({t.join.messageOptional})</span>
           </label>
-          <span className="font-mono text-[10.5px] tabular-nums text-muted">
+          <span className="font-mono text-[11.5px] tabular-nums text-muted">
             {values.message.length} / {MESSAGE_MAX}
           </span>
         </div>
@@ -288,8 +288,8 @@ export default function JoinForm() {
 
       {status === 'error' && (
         <div role="alert" className="border-l-2 border-accent-text pl-4">
-          <p className="text-sm font-semibold text-accent-text">{t.join.errorTitle}</p>
-          <p className="mt-1 text-sm leading-relaxed text-muted">
+          <p className="text-[15px] font-semibold text-accent-text">{t.join.errorTitle}</p>
+          <p className="mt-1 text-[15px] leading-relaxed text-muted">
             {t.join.errorText}
             {serverError ? ` (${serverError})` : ''}
           </p>
@@ -300,7 +300,7 @@ export default function JoinForm() {
       )}
 
       <div className="flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xs text-[12px] leading-relaxed text-muted">{t.join.privacy}</p>
+        <p className="max-w-xs text-[13px] leading-relaxed text-muted">{t.join.privacy}</p>
         <button
           type="submit"
           disabled={status === 'sending'}

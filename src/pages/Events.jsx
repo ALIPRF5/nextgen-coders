@@ -49,7 +49,7 @@ export default function Events() {
                   </span>
                 </p>
 
-                <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/65">
+                <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/70">
                   {pick(nextEvent.description, lang)}
                 </p>
 
@@ -58,7 +58,7 @@ export default function Events() {
                     {nextEvent.facts.map((fact) => (
                       <div key={`${nextEvent.id}-${fact.value}`}>
                         <dd className="display text-3xl leading-none">{fact.value}</dd>
-                        <dt className="mt-1 font-mono text-[11.5px] text-white/45">
+                        <dt className="mt-1 font-mono text-[11.5px] text-white/60">
                           {pick(fact.label, lang)}
                         </dt>
                       </div>
@@ -93,7 +93,7 @@ export default function Events() {
                   decoding="async"
                   className="aspect-[4/3] w-full border border-white/25 object-cover"
                 />
-                <figcaption className="mt-3 font-mono text-[11px] text-white/45">
+                <figcaption className="mt-3 font-mono text-[11px] text-white/60">
                   {pick(nextEvent.title, lang)}
                 </figcaption>
               </figure>

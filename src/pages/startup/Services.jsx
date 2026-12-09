@@ -42,7 +42,7 @@ export default function Services() {
                 {service.deliverables.map((item) => (
                   <li
                     key={item}
-                    className="flex gap-3 border-t border-line py-3 text-[15px] leading-snug text-fg/85 first:border-t-0"
+                    className="flex gap-3 border-t border-line py-3 text-[16px] leading-snug text-fg/85 first:border-t-0"
                   >
                     <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-accent" />
                     {item}
@@ -75,7 +75,7 @@ export default function Services() {
             {t.startup.services.process.map((step) => (
               <li key={step.title} className="border-t border-line pt-5">
                 <h3 className="display text-2xl leading-none">{step.title}</h3>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{step.text}</p>
+                <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -83,7 +83,7 @@ export default function Services() {
           <div className="mt-10 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="meta">{t.startup.services.priceLabel}</p>
-              <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-fg">
+              <p className="mt-2 max-w-xl text-[16px] leading-relaxed text-fg">
                 {t.startup.services.priceNote}
               </p>
             </div>

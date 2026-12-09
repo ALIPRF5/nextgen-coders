@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { useI18n } from '../i18n'
 
 export default function BackToTop() {
+  const { t } = useI18n()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -20,7 +22,9 @@ export default function BackToTop() {
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label="Retour en haut"
+      aria-label={t.common.backToTop}
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
       className={`fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center border border-fg bg-fg text-ink transition-all duration-300 hover:border-accent hover:bg-accent hover:text-black ${
         visible
           ? 'translate-y-0 opacity-100'

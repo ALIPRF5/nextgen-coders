@@ -14,8 +14,8 @@ export default function ThemeToggle({ withLabel = false }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className={`inline-flex items-center justify-center gap-2 border border-line text-fg transition-colors hover:border-fg ${
-        withLabel ? 'h-9 px-3' : 'h-9 w-9'
+      className={`inline-flex min-h-11 items-center justify-center gap-2 border border-line text-fg transition-colors hover:border-fg ${
+        withLabel ? 'px-3' : 'h-11 w-11'
       }`}
     >
       {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}

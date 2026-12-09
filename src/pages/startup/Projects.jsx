@@ -30,14 +30,14 @@ export default function Projects() {
               </div>
 
               <h2 className="display mt-5 text-[2rem] leading-none">{project.title}</h2>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted">{project.text}</p>
+              <p className="copy mt-3">{project.text}</p>
 
               <dl className="mt-6 border-t border-line pt-3">
                 <div className="flex flex-wrap gap-x-8 gap-y-3">
                   {project.facts.map((fact) => (
                     <div key={fact.label}>
                       <dd className="display text-2xl leading-none">{fact.value}</dd>
-                      <dt className="mt-1 font-mono text-[10px] text-muted">{fact.label}</dt>
+                      <dt className="mt-1 font-mono text-[11px] text-muted">{fact.label}</dt>
                     </div>
                   ))}
                 </div>

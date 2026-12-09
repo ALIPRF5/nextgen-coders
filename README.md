@@ -194,3 +194,14 @@ Le dépôt est sur GitHub : <https://github.com/ALIPRF5/nextgen-coders>. `.env` 
 Le dossier `.agents/skills/` et le brief `DEEPSEEK.md` sont conservés tels quels :
 ils décrivent le projet, le design system, le frontend, le backend, les tests, le
 déploiement et le SEO. Ce site est leur implémentation.
+
+La règle `frontend-ui-ux` (`.agents/skills/frontend-ui-ux/SKILL.md`) s'applique à
+chaque écran :
+
+- HTML sémantique (`header`, `nav`, `main`, `section`, `article`, `footer`) et un
+  seul `h1` par page ;
+- cibles tactiles d'au moins 44 px, focus clavier toujours visible, libellés de
+  formulaires visibles et messages d'erreur actionnables ;
+- texte de lecture à 16 px, libellés mono à 11,5 px minimum, contraste AA
+  (le gris `--muted` reste à 6:1 sur blanc et 8:1 sur noir) ;
+- états vide, chargement, erreur et succès explicites, jamais d'écran blanc.

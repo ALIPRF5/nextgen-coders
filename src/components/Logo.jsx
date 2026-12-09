@@ -17,11 +17,13 @@ export function LogoMark({ className = 'h-8 w-8' }) {
 
 export function Logo({ className = '', compactOnMobile = false }) {
   return (
-    <span className={`flex items-center gap-2.5 ${className}`}>
-      <LogoMark className="h-8 w-8" />
+    <span className={`flex items-center ${compactOnMobile ? 'gap-2 sm:gap-2.5' : 'gap-2.5'} ${className}`}>
+      <LogoMark className={compactOnMobile ? 'h-7 w-7 sm:h-8 sm:w-8' : 'h-8 w-8'} />
       <span
         className={`font-semibold uppercase leading-none tracking-[-0.01em] ${
-          compactOnMobile ? 'text-[12.5px] sm:text-[15px]' : 'text-[14px] sm:text-[15px]'
+          compactOnMobile
+            ? 'hidden text-[11px] min-[360px]:inline sm:text-[15px]'
+            : 'text-[14px] sm:text-[15px]'
         }`}
       >
         Nextgen Coders<span className="logo-dot text-accent">.</span>

@@ -70,7 +70,7 @@ export default function Home() {
 
       <section className="bg-accent text-black">
         <div className="shell grid gap-5 py-10 sm:py-12 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-14">
-          <p className="font-mono text-[11px] text-black/60">{t.home.mottoLabel}</p>
+          <p className="font-mono text-[11px] text-black/75">{t.home.mottoLabel}</p>
           <p className="display text-[clamp(2rem,5.6vw,4.4rem)] leading-[0.95]">{SITE.tagline}</p>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default function Home() {
             {t.home.pillars.map((pillar) => (
               <div key={pillar.title} className="border-t border-line pt-5">
                 <h3 className="display text-[1.6rem] leading-none">{pillar.title}</h3>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{pillar.text}</p>
+                <p className="copy mt-3">{pillar.text}</p>
               </div>
             ))}
           </div>
@@ -103,9 +103,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
               <h2 className="display text-4xl sm:text-5xl">{t.home.tracksTitle}</h2>
-              <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-muted">
-                {t.home.tracksLead}
-              </p>
+              <p className="copy mt-3 max-w-[52ch]">{t.home.tracksLead}</p>
             </div>
             <Link
               to="/club/tracks"
@@ -124,9 +122,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
             <div>
               <h3 className="display text-2xl">{t.tracks.ctaTitle}</h3>
-              <p className="mt-1 max-w-[52ch] text-[13.5px] leading-relaxed text-muted">
-                {t.tracks.ctaText}
-              </p>
+              <p className="copy mt-1 max-w-[52ch]">{t.tracks.ctaText}</p>
             </div>
             <Link to="/club/join" className="btn-primary">
               {t.common.joinCta}
@@ -139,7 +135,7 @@ export default function Home() {
         <section className="bg-night text-white">
           <div className="shell grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
             <div>
-              <p className="font-mono text-[11.5px] text-white/45">{t.home.nextEyebrow}</p>
+              <p className="font-mono text-[11.5px] text-white/60">{t.home.nextEyebrow}</p>
               <h2 className="display mt-4 text-[clamp(2.6rem,7vw,5.2rem)] leading-[0.9]">
                 {nextEvent.badge.top}{' '}
                 <span className="text-white/45">{nextEvent.badge.bottom}</span>
@@ -157,7 +153,7 @@ export default function Home() {
                   {t.common.location.replace(' · ', ', ')}
                 </span>
               </p>
-              <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-white/65">
+              <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-white/70">
                 {pick(nextEvent.description, lang)}
               </p>
             </div>

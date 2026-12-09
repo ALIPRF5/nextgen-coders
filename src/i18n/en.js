@@ -98,6 +98,7 @@ export default {
     seeEvents: 'See the events',
     menu: 'Open menu',
     closeMenu: 'Close menu',
+    backToTop: 'Back to top',
     skipToContent: 'Skip to content',
     mainNav: 'Main navigation',
     mobileNav: 'Mobile navigation',
@@ -261,6 +262,10 @@ export default {
       meetings: 'Meetups',
     },
     empty: 'No photo in this category.',
+    openPhoto: 'Open photo',
+    lightboxClose: 'Close photo',
+    lightboxPrev: 'Previous photo',
+    lightboxNext: 'Next photo',
     ctaTitle: 'These photos are you.',
     ctaText: 'Join the club and be in the next ones.',
   },
@@ -609,6 +614,8 @@ export default {
       formTitle: 'Send a message',
       formLead:
         'The form opens your email app with the message already filled in. No data is stored on this website.',
+      sentText:
+        'Your email app should open with the message prefilled. Check it before sending.',
       name: 'Your name',
       namePlaceholder: 'First and last name',
       email: 'Your email',

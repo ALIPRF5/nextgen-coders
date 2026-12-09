@@ -29,24 +29,24 @@ export default function Footer() {
                 Nextgen Coders<span className="text-accent">.</span>
               </span>
             </Link>
-            <p className="mt-5 max-w-xs text-[14.5px] leading-relaxed text-white/65">
+            <p className="mt-5 max-w-xs text-[15.5px] leading-relaxed text-white/70">
               {t.footer.blurb}
             </p>
-            <p className="mt-3 font-mono text-[11px] text-white/45">{SITE.tagline}</p>
+            <p className="mt-3 font-mono text-[12px] text-white/60">{SITE.tagline}</p>
 
             <div className="mt-7 flex items-center gap-2">
               <a
                 href={SITE.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="grid h-9 w-9 place-items-center border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-black"
+                className="grid h-11 w-11 place-items-center border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-black"
                 aria-label={SITE.instagramHandle}
               >
                 <InstagramIcon className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${SITE.email}`}
-                className="grid h-9 w-9 place-items-center border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-black"
+                className="grid h-11 w-11 place-items-center border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-black"
                 aria-label={SITE.email}
               >
                 <MailIcon className="h-4 w-4" />
@@ -55,13 +55,13 @@ export default function Footer() {
           </div>
 
           <nav aria-label={t.footer.navTitle}>
-            <h2 className="font-mono text-[11px] text-white/45">{t.footer.navTitle}</h2>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5">
+            <h2 className="font-mono text-[11.5px] text-white/60">{t.footer.navTitle}</h2>
+            <ul className="mt-3 grid grid-cols-2 gap-x-6">
               {links.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-[13.5px] text-white/70 transition-colors hover:text-white"
+                    className="inline-flex min-h-11 items-center text-[14px] text-white/80 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -71,14 +71,14 @@ export default function Footer() {
           </nav>
 
           <div>
-            <h2 className="font-mono text-[11px] text-white/45">{t.footer.followTitle}</h2>
-            <ul className="mt-5 space-y-3">
+            <h2 className="font-mono text-[11.5px] text-white/60">{t.footer.followTitle}</h2>
+            <ul className="mt-3 space-y-1">
               <li>
                 <a
                   href={SITE.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-[13.5px] text-white/80 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-2.5 text-[14px] text-white/80 transition-colors hover:text-white"
                 >
                   <InstagramIcon className="h-4 w-4" />
                   {SITE.instagramHandle}
@@ -87,26 +87,32 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="inline-flex items-center gap-2.5 break-all text-[13.5px] text-white/80 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-2.5 break-all text-[14px] text-white/80 transition-colors hover:text-white"
                 >
                   <MailIcon className="h-4 w-4 shrink-0" />
                   {SITE.email}
                 </a>
               </li>
             </ul>
-            <p className="mt-4 max-w-[16rem] font-mono text-[11px] leading-relaxed text-white/40">
+            <p className="mt-3 max-w-[16rem] font-mono text-[12px] leading-relaxed text-white/60">
               {t.common.location}
             </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 py-6 font-mono text-[11px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/15 py-5 font-mono text-[12px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>{t.footer.rights}</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link to="/privacy" className="transition-colors hover:text-white">
+          <div className="flex flex-wrap items-center gap-x-6">
+            <Link
+              to="/privacy"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+            >
               {t.footer.privacy}
             </Link>
-            <Link to={PORTAL_PATH} className="transition-colors hover:text-white">
+            <Link
+              to={PORTAL_PATH}
+              className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+            >
               {t.common.portal}
             </Link>
             <p>{t.common.school}</p>

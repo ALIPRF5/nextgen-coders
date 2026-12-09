@@ -282,6 +282,7 @@ test('startup contact form validates before opening the email app', async ({ pag
   await expect(page.getByText('Ton nom est trop court (2 caractères minimum).')).toBeVisible()
   await expect(page.getByText('Un email valide est nécessaire pour te répondre.')).toBeVisible()
   await expect(page.getByText('Écris au moins 10 caractères.')).toBeVisible()
+  await expect(page.getByLabel(/Ton nom/)).toBeFocused()
 })
 
 test('old club URLs redirect under /club', async ({ page }) => {
@@ -302,4 +303,47 @@ test('unknown URL shows the 404 page with a way home', async ({ page }) => {
   await page.getByRole('link', { name: 'Retour au portail' }).click()
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Deux portes')
+})
+
+test('every page fits a 360px phone', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'small-phone check runs once')
+  test.setTimeout(120_000)
+  await page.setViewportSize({ width: 360, height: 740 })
+
+  for (const pageInfo of pages) {
+    await page.goto(pageInfo.path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    )
+    expect(overflow, `${pageInfo.name} has no horizontal scroll at 360px`).toBeLessThanOrEqual(1)
+  }
+})
+
+test('header controls are large enough to tap', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'touch targets only apply on phones')
+  await page.goto('/club')
+
+  for (const name of ['Ouvrir le menu', 'Activer le mode sombre', 'English']) {
+    const box = await page.getByRole('button', { name }).boundingBox()
+    expect(box, `${name} is rendered`).not.toBeNull()
+    expect(box.height, `${name} is at least 44px tall`).toBeGreaterThanOrEqual(44)
+  }
+})
+
+test('gallery photos open by keyboard and return focus', async ({ page }) => {
+  await page.goto('/club/gallery')
+
+  const trigger = page.locator('figure button').first()
+  await trigger.focus()
+  await page.keyboard.press('Enter')
+
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Fermer la photo' })).toBeFocused()
+
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(trigger).toBeFocused()
 })

@@ -21,8 +21,13 @@ export default function Navbar() {
     function handleKey(event) {
       if (event.key === 'Escape') setOpen(false)
     }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKey)
+    }
   }, [open])
 
   const links = [
@@ -44,7 +49,7 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-line bg-ink/95 backdrop-blur-md">
-        <div className="shell flex h-[76px] items-center justify-between gap-6">
+        <div className="shell flex h-[76px] items-center justify-between gap-3 sm:gap-6">
           <Link
             to={PORTAL_PATH}
             aria-label={`NEXTGEN CODERS — ${t.common.portal}`}
@@ -66,7 +71,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <LanguageToggle />
             <ThemeToggle />
             <Link to={clubPath('/join')} className="btn-primary btn-sm hidden xl:inline-flex">
@@ -78,7 +83,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t.common.closeMenu : t.common.menu}
-              className="grid h-9 w-9 place-items-center border border-fg/20 text-fg transition-colors hover:border-fg lg:hidden"
+              className="grid h-11 w-11 place-items-center border border-fg/20 text-fg transition-colors hover:border-fg lg:hidden"
             >
               {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
             </button>

@@ -20,7 +20,7 @@ export default function TrackCard({ track, detailed = false }) {
             <p className="mt-4 max-w-lg text-[16.5px] leading-relaxed text-muted">
               {pick(track.tagline, lang)}
             </p>
-            <p className="mt-8 max-w-lg border-l-2 border-accent pl-4 text-sm leading-relaxed text-fg/80">
+            <p className="mt-8 max-w-lg border-l-2 border-accent pl-4 text-[16px] leading-relaxed text-fg/80">
               <span className="meta mb-1 block">{t.tracks.forLabel}</span>
               {pick(track.forWho, lang)}
             </p>
@@ -32,7 +32,7 @@ export default function TrackCard({ track, detailed = false }) {
               {pick(track.learn, lang).map((item) => (
                 <li
                   key={item}
-                  className="flex gap-3 border-t border-line py-3 text-[15px] leading-snug text-fg/85 first:border-t-0"
+                  className="flex gap-3 border-t border-line py-3 text-[16px] leading-snug text-fg/85 first:border-t-0"
                 >
                   <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-accent" />
                   {item}
@@ -59,7 +59,7 @@ export default function TrackCard({ track, detailed = false }) {
         </h3>
       </div>
 
-      <p className="mt-4 flex-1 text-[14px] leading-relaxed text-muted">
+      <p className="mt-4 flex-1 text-[15.5px] leading-relaxed text-muted">
         {pick(track.tagline, lang)}
       </p>
     </Link>

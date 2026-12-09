@@ -25,7 +25,7 @@ export default function BoardProfile({
           decoding="async"
           className="aspect-[3/4] w-full border border-line object-cover"
         />
-        <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[10.5px] text-muted">
+        <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[11.5px] text-muted">
           <span>{name}</span>
           <span>{role}</span>
         </figcaption>

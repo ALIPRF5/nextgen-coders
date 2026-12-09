@@ -83,7 +83,7 @@ export default function Board() {
           <div className="max-w-2xl">
             <p className="meta">{t.board.photosEyebrow}</p>
             <h2 className="display mt-4 text-4xl sm:text-5xl">{t.board.photosTitle}</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">{t.board.photosText}</p>
+            <p className="copy mt-3">{t.board.photosText}</p>
           </div>
           <Link to="/club/gallery" className="btn-outline shrink-0">
             {t.board.photosCta}

@@ -17,7 +17,7 @@ export default function StartupHome() {
         <div className="shell pb-12 pt-14 sm:pb-16 sm:pt-20">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
-              <p className="font-mono text-[11.5px] text-white/45">
+              <p className="font-mono text-[11.5px] text-white/60">
                 {t.startup.home.eyebrow}
               </p>
 
@@ -50,7 +50,7 @@ export default function StartupHome() {
                 decoding="async"
                 className="aspect-[4/5] w-full border border-white/25 object-cover"
               />
-              <figcaption className="mt-3 flex items-center justify-between gap-2 font-mono text-[11px] text-white/45">
+              <figcaption className="mt-3 flex items-center justify-between gap-2 font-mono text-[11px] text-white/60">
                 <span>{t.startup.home.badge}</span>
                 <span>2026</span>
               </figcaption>
@@ -63,7 +63,7 @@ export default function StartupHome() {
                 <p className="display text-4xl leading-none sm:text-5xl">
                   <CountUp value={stat.value} />
                 </p>
-                <p className="mt-2 font-mono text-[10.5px] leading-relaxed text-white/45">
+                <p className="mt-2 font-mono text-[11.5px] leading-relaxed text-white/60">
                   {stat.label}
                 </p>
               </div>
@@ -81,9 +81,7 @@ export default function StartupHome() {
             <span className="link-quiet">{t.startup.home.servicesCta}</span>
           </Link>
         </div>
-        <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-muted">
-          {t.startup.home.servicesLead}
-        </p>
+        <p className="copy mt-4 max-w-[56ch]">{t.startup.home.servicesLead}</p>
 
         <div data-stagger className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {t.startup.services.items.slice(0, 3).map((service) => (
@@ -93,7 +91,7 @@ export default function StartupHome() {
               className="group border-t border-line pt-5 transition-colors hover:border-accent"
             >
               <h3 className="display text-[1.7rem] leading-none">{service.title}</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted">{service.text}</p>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{service.text}</p>
             </Link>
           ))}
         </div>
@@ -106,16 +104,14 @@ export default function StartupHome() {
               <h2 className="display text-[clamp(2rem,4.6vw,3.4rem)]">
                 {t.startup.home.whyTitle}
               </h2>
-              <p className="mt-5 max-w-[44ch] text-[15px] leading-relaxed text-muted">
-                {t.startup.home.whyText}
-              </p>
+              <p className="copy mt-5 max-w-[44ch]">{t.startup.home.whyText}</p>
             </div>
 
             <ul data-stagger className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
               {t.startup.home.values.map((value) => (
                 <li key={value.title} className="border-t border-line pt-5">
                   <h3 className="display text-2xl leading-none">{value.title}</h3>
-                  <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{value.text}</p>
+                  <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{value.text}</p>
                 </li>
               ))}
             </ul>
@@ -132,9 +128,7 @@ export default function StartupHome() {
             <span className="link-quiet">{t.startup.home.projectsCta}</span>
           </Link>
         </div>
-        <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-muted">
-          {t.startup.home.projectsLead}
-        </p>
+        <p className="copy mt-4 max-w-[56ch]">{t.startup.home.projectsLead}</p>
 
         <div data-stagger className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {t.startup.projects.items.map((project) => (
@@ -146,7 +140,7 @@ export default function StartupHome() {
                 </span>
               </div>
               <h3 className="display mt-5 text-[1.7rem] leading-none">{project.title}</h3>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{project.text}</p>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{project.text}</p>
               <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-3">
                 {project.facts.map((fact) => (
                   <div key={fact.label}>
@@ -182,9 +176,7 @@ export default function StartupHome() {
               <h2 className="display text-[clamp(2rem,4.6vw,3.4rem)]">
                 {t.startup.home.foundersTitle}
               </h2>
-              <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-muted">
-                {t.startup.home.foundersText}
-              </p>
+              <p className="copy mt-5 max-w-[56ch]">{t.startup.home.foundersText}</p>
               <Link to={startupPath('/founders')} className="btn-outline mt-7">
                 {t.startup.home.foundersCta}
               </Link>

@@ -30,7 +30,7 @@ export default function EventCard({ event, highlight = false, priority = false }
           <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
             {event.facts.map((fact) => (
               <div key={`${event.id}-${fact.value}`}>
-                <dt className="font-mono text-[10.5px] text-muted">{pick(fact.label, lang)}</dt>
+                <dt className="font-mono text-[11.5px] text-muted">{pick(fact.label, lang)}</dt>
                 <dd className="display mt-1 text-2xl leading-none">{fact.value}</dd>
               </div>
             ))}

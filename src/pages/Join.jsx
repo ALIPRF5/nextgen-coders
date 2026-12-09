@@ -30,7 +30,7 @@ export default function Join() {
                     <span className="shrink-0 font-mono text-[11px] text-accent-text">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span className="text-[14px] leading-relaxed text-fg/80">{step}</span>
+                    <span className="text-[16px] leading-relaxed text-fg/80">{step}</span>
                   </li>
                 ))}
               </ol>
@@ -38,20 +38,20 @@ export default function Join() {
 
             <div className="border-t border-line pt-5">
               <h2 className="display text-2xl leading-none">{t.join.asideTitle}</h2>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{t.join.asideText}</p>
-              <div className="mt-5 flex flex-col gap-3 border-t border-line pt-4">
+              <p className="copy mt-3">{t.join.asideText}</p>
+              <div className="mt-4 flex flex-col gap-1 border-t border-line pt-3">
                 <a
                   href={SITE.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-[11.5px] text-fg"
+                  className="inline-flex min-h-11 items-center gap-2 font-mono text-[13px] text-fg"
                 >
                   <InstagramIcon className="h-3.5 w-3.5 shrink-0 text-accent-text" />
                   <span className="link-quiet">{SITE.instagramHandle}</span>
                 </a>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="inline-flex items-center gap-2 break-all font-mono text-[11.5px] text-fg"
+                  className="inline-flex min-h-11 items-center gap-2 break-all font-mono text-[13px] text-fg"
                 >
                   <MailIcon className="h-3.5 w-3.5 shrink-0 text-accent-text" />
                   <span className="link-quiet">{SITE.email}</span>

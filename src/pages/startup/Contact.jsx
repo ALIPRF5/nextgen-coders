@@ -28,7 +28,11 @@ export default function Contact() {
     if (form.message.trim().length < 10) next.message = copy.errors.message
 
     setErrors(next)
-    if (Object.keys(next).length > 0) return
+    if (Object.keys(next).length > 0) {
+      const firstInvalid = ['name', 'email', 'message'].find((key) => next[key])
+      document.getElementById(`startup-${firstInvalid}`)?.focus()
+      return
+    }
 
     const subject = `${copy.mailSubject} — ${form.subject || copy.subjectPlaceholder}`
     const body = `${form.message.trim()}\n\n— ${form.name.trim()}\n${form.email.trim()}`
@@ -58,7 +62,7 @@ export default function Contact() {
               <p className="mt-2 break-all text-[15px] text-fg">
                 <span className="link-quiet">{SITE.email}</span>
               </p>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">{copy.emailText}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{copy.emailText}</p>
             </a>
 
             <a
@@ -74,7 +78,7 @@ export default function Contact() {
               <p className="mt-2 text-[15px] text-fg">
                 <span className="link-quiet">{SITE.instagramHandle}</span>
               </p>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">{copy.instagramText}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{copy.instagramText}</p>
             </a>
 
             <div className="border-t border-line pt-4">
@@ -88,7 +92,7 @@ export default function Contact() {
 
           <div className="panel p-6 sm:p-8">
             <h2 className="display text-3xl sm:text-4xl">{copy.formTitle}</h2>
-            <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-muted">
+            <p className="mt-3 max-w-lg text-[15.5px] leading-relaxed text-muted">
               {copy.formLead}
             </p>
 
@@ -107,6 +111,7 @@ export default function Contact() {
                     placeholder={copy.namePlaceholder}
                     value={form.name}
                     onChange={(event) => update('name', event.target.value)}
+                    aria-required="true"
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'startup-name-error' : undefined}
                   />
@@ -130,6 +135,7 @@ export default function Contact() {
                     placeholder={copy.emailPlaceholder}
                     value={form.email}
                     onChange={(event) => update('email', event.target.value)}
+                    aria-required="true"
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'startup-email-error' : undefined}
                   />
@@ -173,6 +179,7 @@ export default function Contact() {
                   placeholder={copy.messagePlaceholder}
                   value={form.message}
                   onChange={(event) => update('message', event.target.value)}
+                  aria-required="true"
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'startup-message-error' : undefined}
                 />
@@ -184,7 +191,7 @@ export default function Contact() {
               </div>
 
               <div className="flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="max-w-xs font-mono text-[11px] leading-relaxed text-muted">
+                <p className="max-w-xs font-mono text-[12.5px] leading-relaxed text-muted">
                   {copy.requiredNote}
                 </p>
                 <button type="submit" className="btn-primary w-full shrink-0 sm:w-auto">
@@ -193,13 +200,16 @@ export default function Contact() {
               </div>
 
               {sent && (
-                <p className="flex items-start gap-2 border-l-2 border-accent pl-4 text-[13px] leading-relaxed text-fg">
+                <p
+                  role="status"
+                  className="flex items-start gap-2 border-l-2 border-accent pl-4 text-[15px] leading-relaxed text-fg"
+                >
                   <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
-                  {copy.formLead}
+                  {copy.sentText}
                 </p>
               )}
 
-              <p className="text-[12px] leading-relaxed text-muted">{copy.privacy}</p>
+              <p className="text-[13px] leading-relaxed text-muted">{copy.privacy}</p>
             </form>
           </div>
         </div>
@@ -207,7 +217,7 @@ export default function Contact() {
         <div className="mt-14 grid gap-8 border-t border-line pt-8 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
             <h2 className="display text-3xl">{copy.faqTitle}</h2>
-            <p className="mt-3 flex items-start gap-2 text-[12.5px] leading-relaxed text-muted">
+            <p className="mt-3 flex items-start gap-2 text-[15px] leading-relaxed text-muted">
               <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
               {copy.asideText}
             </p>
@@ -215,8 +225,8 @@ export default function Contact() {
           <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
             {copy.faq.map((item) => (
               <div key={item.q} className="border-t border-line pt-4">
-                <dt className="text-[13.5px] font-semibold leading-snug">{item.q}</dt>
-                <dd className="mt-2 text-[13px] leading-relaxed text-muted">{item.a}</dd>
+                <dt className="text-[14.5px] font-semibold leading-snug">{item.q}</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-muted">{item.a}</dd>
               </div>
             ))}
           </dl>

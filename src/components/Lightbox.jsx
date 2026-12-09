@@ -1,24 +1,44 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { pick, useI18n } from '../i18n'
 
 export default function Lightbox({ photo, onClose, onPrev, onNext }) {
-  const { lang } = useI18n()
+  const { lang, t } = useI18n()
+  const dialogRef = useRef(null)
+  const closeRef = useRef(null)
 
   const handleKey = useCallback(
     (event) => {
       if (event.key === 'Escape') onClose()
       if (event.key === 'ArrowLeft' && onPrev) onPrev()
       if (event.key === 'ArrowRight' && onNext) onNext()
+
+      // Keep keyboard focus inside the dialog while it is open.
+      if (event.key === 'Tab') {
+        const buttons = dialogRef.current?.querySelectorAll('button')
+        if (!buttons?.length) return
+        const first = buttons[0]
+        const last = buttons[buttons.length - 1]
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
     },
     [onClose, onPrev, onNext],
   )
 
   useEffect(() => {
+    const previouslyFocused = document.activeElement
     document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
     window.addEventListener('keydown', handleKey)
     return () => {
       document.body.style.overflow = ''
       window.removeEventListener('keydown', handleKey)
+      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus()
     }
   }, [handleKey])
 
@@ -29,13 +49,20 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={pick(photo.alt, lang)}
     >
-      <button type="button" onClick={onClose} aria-label="Fermer" className={`${control} right-4 top-4`}>
+      <button
+        ref={closeRef}
+        type="button"
+        onClick={onClose}
+        aria-label={t.gallery.lightboxClose}
+        className={`${control} right-4 top-4`}
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -59,7 +86,7 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
             e.stopPropagation()
             onPrev()
           }}
-          aria-label="Photo précédente"
+          aria-label={t.gallery.lightboxPrev}
           className={`${control} left-4 top-1/2 -translate-y-1/2`}
         >
           <svg
@@ -85,7 +112,7 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
             e.stopPropagation()
             onNext()
           }}
-          aria-label="Photo suivante"
+          aria-label={t.gallery.lightboxNext}
           className={`${control} right-4 top-1/2 -translate-y-1/2`}
         >
           <svg

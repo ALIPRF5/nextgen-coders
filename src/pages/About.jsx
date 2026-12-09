@@ -35,15 +35,11 @@ export default function About() {
             <p className="meta">{t.about.presidentTitle}</p>
             <p className="display mt-4 text-3xl leading-none">{t.about.presidentName}</p>
             <p className="mt-2 font-mono text-[11.5px] text-muted">{t.about.presidentRole}</p>
-            <p className="mt-5 max-w-sm text-[14.5px] leading-relaxed text-muted">
-              {t.about.presidentText}
-            </p>
+            <p className="copy mt-5 max-w-sm">{t.about.presidentText}</p>
 
             <div className="mt-8 border-t border-line pt-4">
               <p className="meta">{t.about.seasonTitle}</p>
-              <p className="mt-2 max-w-sm text-[13.5px] leading-relaxed text-muted">
-                {t.about.seasonText}
-              </p>
+              <p className="copy mt-2 max-w-sm">{t.about.seasonText}</p>
             </div>
           </aside>
         </div>
@@ -54,9 +50,7 @@ export default function About() {
           <div className="max-w-xl">
             <p className="meta">{t.about.galleryEyebrow}</p>
             <h2 className="display mt-3 text-3xl sm:text-5xl">{t.about.galleryTitle}</h2>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
-              {t.about.galleryTeaserText}
-            </p>
+            <p className="copy mt-3">{t.about.galleryTeaserText}</p>
           </div>
           <Link to="/club/gallery" className="btn-outline shrink-0">
             {t.about.galleryCta}
@@ -80,9 +74,7 @@ export default function About() {
                 <p className="font-mono text-[11.5px] text-fg">{pick(item.date, lang)}</p>
                 <div>
                   <h3 className="display text-xl sm:text-2xl">{pick(item.title, lang)}</h3>
-                  <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted">
-                    {pick(item.text, lang)}
-                  </p>
+                  <p className="copy mt-2 max-w-xl">{pick(item.text, lang)}</p>
                 </div>
               </li>
             ))}
@@ -99,7 +91,7 @@ export default function About() {
           {t.about.values.map((value) => (
             <div key={value.title} className="border-t border-line pt-5">
               <h3 className="display text-[1.8rem] leading-none">{value.title}</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted">{value.text}</p>
+              <p className="copy mt-3">{value.text}</p>
             </div>
           ))}
         </div>

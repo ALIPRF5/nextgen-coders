@@ -30,13 +30,13 @@ function PortalPanel({ to, data, inverse = false }) {
         <h2 className="display mt-14 text-[clamp(3rem,7vw,5.2rem)] leading-none sm:mt-20">
           {data.title}
         </h2>
-        <p className={`mt-5 max-w-[38ch] text-[15px] leading-relaxed ${inverse ? 'opacity-70' : 'text-muted'}`}>
+        <p className={`mt-5 max-w-[38ch] text-[16px] leading-relaxed ${inverse ? 'text-ink/75' : 'text-muted'}`}>
           {data.text}
         </p>
 
         <ul className="mt-8 space-y-2.5">
           {data.points.map((point) => (
-            <li key={point} className="flex items-center gap-2.5 text-[13.5px] font-medium">
+            <li key={point} className="flex items-center gap-2.5 text-[15px] font-medium">
               <CheckIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
               {point}
             </li>
@@ -88,7 +88,7 @@ export default function Landing() {
               {facts.map((fact) => (
                 <span
                   key={`${copy}-${fact}`}
-                  className="flex items-center gap-6 whitespace-nowrap px-6 font-mono text-[10.5px] text-white/55"
+                  className="flex items-center gap-6 whitespace-nowrap px-6 font-mono text-[11.5px] text-white/55"
                 >
                   {fact}
                   <span className="h-1 w-1 bg-accent" />
@@ -125,9 +125,7 @@ export default function Landing() {
 
           <div className="mt-12 grid gap-4 border-t border-line pt-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <h2 className="display text-2xl sm:text-3xl">{t.landing.noteTitle}</h2>
-            <p className="max-w-[58ch] text-[15px] leading-relaxed text-muted">
-              {t.landing.noteText}
-            </p>
+            <p className="copy max-w-[58ch]">{t.landing.noteText}</p>
           </div>
         </section>
 
@@ -136,9 +134,7 @@ export default function Landing() {
             <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
               <div>
                 <h2 className="display text-[clamp(2rem,4.8vw,3.6rem)]">{t.landing.mapTitle}</h2>
-                <p className="mt-5 max-w-[46ch] text-[15px] leading-relaxed text-muted">
-                  {t.landing.mapText}
-                </p>
+                <p className="copy mt-5 max-w-[46ch]">{t.landing.mapText}</p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <p className="inline-flex items-center gap-2 font-mono text-[11.5px] text-fg">
@@ -166,7 +162,7 @@ export default function Landing() {
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />
-                  <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 border border-black bg-black px-2.5 py-1 font-mono text-[10px] text-white">
+                  <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 border border-black bg-black px-2.5 py-1 font-mono text-[11.5px] text-white">
                     <MapPinIcon className="h-3 w-3 text-accent" />
                     {t.landing.mapLabel}
                   </span>
@@ -207,7 +203,7 @@ export default function Landing() {
             </a>
           </div>
         </div>
-        <div className="shell border-t border-line py-4 font-mono text-[10.5px] text-muted">
+        <div className="shell border-t border-line py-4 font-mono text-[11.5px] text-muted">
           {t.footer.rights}
         </div>
       </footer>

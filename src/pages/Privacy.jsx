@@ -28,9 +28,7 @@ export default function Privacy() {
                 {String(index + 1).padStart(2, '0')}
               </p>
               <h2 className="display mt-3 text-2xl sm:text-3xl">{section.title}</h2>
-              <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-muted">
-                {section.text}
-              </p>
+              <p className="copy mt-3 max-w-[56ch]">{section.text}</p>
             </article>
           ))}
         </div>
@@ -38,9 +36,7 @@ export default function Privacy() {
         <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
           <div>
             <h2 className="display text-3xl">{copy.contactTitle}</h2>
-            <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-muted">
-              {copy.contactText}
-            </p>
+            <p className="copy mt-2 max-w-[52ch]">{copy.contactText}</p>
           </div>
           <a href={`mailto:${SITE.email}`} className="btn-primary">
             <MailIcon className="h-4 w-4" />

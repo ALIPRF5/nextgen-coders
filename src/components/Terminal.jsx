@@ -43,7 +43,7 @@ export default function Terminal({ lines = CLUB_LINES, label = 'nextgen@laayoune
 
   return (
     <div className="terminal overflow-hidden">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[10.5px] text-white/40">
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[11px] text-white/60">
         <span>{label}</span>
         <span className="flex items-center gap-1.5" aria-hidden="true">
           <span className="h-1.5 w-1.5 bg-white/20" />

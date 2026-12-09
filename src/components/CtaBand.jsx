@@ -11,7 +11,7 @@ export default function CtaBand({ eyebrow, title, text, to = '/club/join', label
           {eyebrow && <p className="font-mono text-[11.5px] text-white/50">{eyebrow}</p>}
           <h2 className="display mt-4 max-w-3xl text-[clamp(2.1rem,4.6vw,4rem)]">{title}</h2>
           {text && (
-            <p className="mt-5 max-w-[52ch] text-[15.5px] leading-relaxed text-white/65">{text}</p>
+            <p className="mt-5 max-w-[52ch] text-[16px] leading-relaxed text-white/70">{text}</p>
           )}
         </div>
         <div className="lg:justify-self-end">
