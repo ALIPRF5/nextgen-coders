@@ -1,7 +1,7 @@
 # Website Audit - NEXTGEN CODERS
 
 **Date:** 9 December 2026
-**Scope:** Local Vite app at `http://127.0.0.1:5189`, production bundle built with `npm run build`, plus Playwright desktop/mobile tests.
+**Scope:** Local Vite app at `http://127.0.0.1:5189`, production bundle built with `npm run build`, Playwright desktop/mobile tests, and live production checks at `https://nextgencoders.eu.cc`.
 **Pages checked:** `/`, `/club`, `/startup`, and the route set covered by the Playwright suite.
 **Method:** Production build, Playwright suite, browser DOM review, desktop screenshot and 390 px mobile screenshot.
 
@@ -13,7 +13,7 @@
 
 | Area | Score | Evidence |
 | --- | --- | --- |
-| Performance & technical | 8/10 | `npm run build` completed successfully; the production bundle is split into route chunks. Lighthouse was not available, and public HTTPS/headers were not checked. |
+| Performance & technical | 8/10 | `npm run build` completed successfully; the production bundle is split into route chunks. The public homepage, `/club`, `/startup` and `/robots.txt` returned HTTP 200 over HTTPS. Lighthouse was not available. |
 | Design & visual quality | 9/10 | The desktop start-up page uses clear hierarchy, consistent spacing, strong typography and an intentional black/orange/white system. |
 | UX & navigation | 9/10 | 70 Playwright checks passed across desktop and mobile, covering navigation, menus, language, theme, forms and 404 behavior. |
 | Content clarity | 8/10 | The start-up and club pages clearly describe what they do and who they serve. The club board and startup leadership remain limited to confirmed facts. |
@@ -55,7 +55,8 @@
 - `npm run build` completed successfully with 127 modules transformed.
 - The build produces route-level lazy chunks and a 46.51 KB CSS bundle (9.11 KB gzip).
 - 70 of 78 Playwright tests passed; 8 viewport-incompatible tests were skipped by project configuration.
-- Lighthouse, live LCP, live TTFB and HTTPS were not checked.
+- Lighthouse, live LCP and live TTFB were not checked.
+- The public homepage, `/club`, `/startup` and `/robots.txt` returned HTTP 200 over HTTPS.
 - The local server loaded the start-up route and the production build was emitted to `dist/`.
 
 ### Design and visual quality
