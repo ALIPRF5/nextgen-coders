@@ -433,8 +433,6 @@ export default {
       lead: "La start-up de NEXTGEN CODERS transforme une idée en site, en application ou en automatisation — avec l'équipe qui a déjà organisé hackathons, ateliers et compétitions à l'EST Laâyoune.",
       primaryCta: 'Parler de ton projet',
       secondaryCta: 'Voir les services',
-      badge: 'Équipe du club · EST Laâyoune',
-      imageAlt: 'Un membre présente un projet devant la bannière NEXTGEN CODERS, à l’EST Laâyoune.',
       stats: [
         { value: '5', label: "domaines d'expertise" },
         { value: '3', label: 'projets documentés' },
@@ -593,7 +591,6 @@ export default {
       presidentLabel: 'Présidence',
       presidentRole: 'Président du club',
       presidentText: 'Le club et la start-up sont présidés par Ali El Amrani.',
-      photoAlt: 'Portrait de',
       ctaTitle: 'Tu veux travailler avec nous ?',
       ctaText: 'Écris-nous : on te dira qui suit ton projet.',
       ctaCta: 'Contacter l’équipe',

@@ -431,8 +431,6 @@ export default {
       lead: 'The NEXTGEN CODERS start-up turns an idea into a website, an application or an automation — with the team that has already run hackathons, workshops and competitions at EST Laayoune.',
       primaryCta: 'Talk about your project',
       secondaryCta: 'See the services',
-      badge: 'Club team · EST Laayoune',
-      imageAlt: 'A member presents a project in front of the NEXTGEN CODERS banner at EST Laayoune.',
       stats: [
         { value: '5', label: 'areas of expertise' },
         { value: '3', label: 'documented projects' },
@@ -587,12 +585,10 @@ export default {
       meta: 'Club president · EST Laayoune',
       title: 'The president behind NEXTGEN CODERS.',
       lead:
-        'The start-up is carried by Ali El Amrani, president of the club. Other start-up roles will be detailed here.',
+        'The start-up is carried by Ali El Amrani, president of the club.',
       presidentLabel: 'Leadership',
       presidentRole: 'Club president',
       presidentText: 'The club and the start-up are led by Ali El Amrani.',
-      photoAlt: 'Portrait of',
-
       ctaTitle: 'Want to work with us?',
       ctaText: 'Email us: we will tell you who follows your project.',
       ctaCta: 'Contact the team',

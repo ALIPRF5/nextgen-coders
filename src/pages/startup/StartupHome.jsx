@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import CountUp from '../../components/CountUp'
 import CtaBand from '../../components/CtaBand'
 import Seo from '../../components/Seo'
-import { president } from '../../data/board'
 import { startupPath } from '../../data/routes'
 import { useI18n } from '../../i18n'
 
@@ -15,46 +14,28 @@ export default function StartupHome() {
 
       <section data-hero className="border-b border-white/15 bg-night text-white">
         <div className="shell pb-12 pt-14 sm:pb-16 sm:pt-20">
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-            <div>
-              <p className="font-mono text-[11.5px] text-white/60">
-                {t.startup.home.eyebrow}
-              </p>
+          <div className="max-w-4xl">
+            <p className="font-mono text-[11.5px] text-white/60">
+              {t.startup.home.eyebrow}
+            </p>
 
-              <h1 className="display display-tight mt-6 text-[clamp(2.7rem,7.4vw,6.2rem)]">
-                <span className="block">{t.startup.home.titleLine1}</span>
-                <span className="block">{t.startup.home.titleLine2}</span>
-              </h1>
+            <h1 className="display display-tight mt-6 text-[clamp(2.7rem,7.4vw,6.2rem)]">
+              <span className="block">{t.startup.home.titleLine1}</span>
+              <span className="block">{t.startup.home.titleLine2}</span>
+            </h1>
 
-              <p className="hero-lead mt-6 max-w-[52ch] text-[16.5px] leading-relaxed text-white/65">
-                {t.startup.home.lead}
-              </p>
+            <p className="hero-lead mt-6 max-w-[52ch] text-[16.5px] leading-relaxed text-white/65">
+              {t.startup.home.lead}
+            </p>
 
-              <div className="hero-extra mt-8 flex flex-wrap gap-3">
-                <Link to={startupPath('/contact')} className="btn-primary">
-                  {t.startup.home.primaryCta}
-                </Link>
-                <Link to={startupPath('/services')} className="btn-invert">
-                  {t.startup.home.secondaryCta}
-                </Link>
-              </div>
+            <div className="hero-extra mt-8 flex flex-wrap gap-3">
+              <Link to={startupPath('/contact')} className="btn-primary">
+                {t.startup.home.primaryCta}
+              </Link>
+              <Link to={startupPath('/services')} className="btn-invert">
+                {t.startup.home.secondaryCta}
+              </Link>
             </div>
-
-            <figure className="mx-auto w-full max-w-[340px] lg:justify-self-end">
-              <img
-                src="/images/about-stage.webp"
-                alt={t.startup.home.imageAlt}
-                width="800"
-                height="1000"
-                loading="eager"
-                decoding="async"
-                className="aspect-[4/5] w-full border border-white/25 object-cover"
-              />
-              <figcaption className="mt-3 flex items-center justify-between gap-2 font-mono text-[11px] text-white/60">
-                <span>{t.startup.home.badge}</span>
-                <span>2026</span>
-              </figcaption>
-            </figure>
           </div>
 
           <div className="mt-12 grid grid-cols-3 gap-4 border-t border-white/15 pt-6 sm:mt-16">
@@ -156,31 +137,14 @@ export default function StartupHome() {
 
       <section className="border-y border-line">
         <div className="shell py-14 sm:py-20">
-          <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-16">
-            <figure className="mx-auto w-full max-w-[280px]">
-              <img
-                src={president.photo}
-                alt={`${t.startup.founders.photoAlt} ${president.name}`}
-                width="640"
-                height="800"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/5] w-full border border-line object-cover"
-              />
-              <figcaption className="mt-3 font-mono text-[11px] text-muted">
-                {president.name}, {t.startup.founders.presidentRole}
-              </figcaption>
-            </figure>
-
-            <div>
-              <h2 className="display text-[clamp(2rem,4.6vw,3.4rem)]">
-                {t.startup.home.foundersTitle}
-              </h2>
-              <p className="copy mt-5 max-w-[56ch]">{t.startup.home.foundersText}</p>
-              <Link to={startupPath('/founders')} className="btn-outline mt-7">
-                {t.startup.home.foundersCta}
-              </Link>
-            </div>
+          <div className="max-w-3xl">
+            <h2 className="display text-[clamp(2rem,4.6vw,3.4rem)]">
+              {t.startup.home.foundersTitle}
+            </h2>
+            <p className="copy mt-5 max-w-[56ch]">{t.startup.home.foundersText}</p>
+            <Link to={startupPath('/founders')} className="btn-outline mt-7">
+              {t.startup.home.foundersCta}
+            </Link>
           </div>
         </div>
       </section>

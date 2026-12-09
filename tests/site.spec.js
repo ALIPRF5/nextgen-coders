@@ -170,6 +170,21 @@ test('startup pages switch to English', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/What we build/)
 })
 
+test('start-up pages stay photo-free for business use', async ({ page }) => {
+  for (const path of [
+    '/startup',
+    '/startup/services',
+    '/startup/projects',
+    '/startup/founders',
+    '/startup/contact',
+  ]) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('main img')).toHaveCount(0)
+    await expect(page.locator('main figure')).toHaveCount(0)
+  }
+})
+
 test('theme toggle switches to dark mode and remembers it', async ({ page }) => {
   await page.goto('/club')
   const html = page.locator('html')
