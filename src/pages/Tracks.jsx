@@ -25,18 +25,20 @@ export default function Tracks() {
             <a
               key={track.id}
               href={`#${track.id}`}
-              className="link-quiet inline-flex min-h-11 items-center font-mono text-[12.5px] text-fg"
+              className="inline-flex min-h-11 items-center font-mono text-[12.5px] text-fg"
             >
-              {pick(track.name, lang)}
+              <span className="link-quiet">{pick(track.name, lang)}</span>
             </a>
           ))}
         </nav>
       </PageHeader>
 
-      <section data-stagger className="shell pb-14 sm:pb-20">
-        {tracks.map((track) => (
-          <TrackCard key={track.id} track={track} detailed />
-        ))}
+      <section className="shell pb-14 sm:pb-20">
+        <div data-stagger>
+          {tracks.map((track) => (
+            <TrackCard key={track.id} track={track} detailed />
+          ))}
+        </div>
       </section>
 
       <CtaBand eyebrow={t.tracks.eyebrow} title={t.tracks.ctaTitle} text={t.tracks.ctaText} />

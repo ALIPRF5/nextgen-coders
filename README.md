@@ -5,7 +5,8 @@ Laâyoune. Un seul domaine, trois entrées :
 
 - `/` — le portail qui présente les deux sites ;
 - `/club` — le club étudiant, ses parcours, événements, photos et bureau ;
-- `/startup` — la start-up, ses services, projets et contact.
+- `/startup` — la start-up, ses services, projets et contact, sans photo
+  (positionnement business : texte, chiffres et références uniquement).
 
 **« Code smarter, not harder. »**
 

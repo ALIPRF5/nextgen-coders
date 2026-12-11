@@ -446,7 +446,7 @@ export default {
       projectsEyebrow: 'Projets',
       projectsTitle: 'Des choses réelles, déjà livrées.',
       projectsLead:
-        "Les projets ci-dessous viennent du club et de son équipe. Les références propres à la start-up s'ajouteront ici.",
+        "Les projets ci-dessous viennent du club et de son équipe.",
       projectsCta: 'Voir les projets',
       whyEyebrow: 'Pourquoi nous',
       whyTitle: 'La même exigence que dans un hackathon.',

@@ -347,6 +347,20 @@ test('header controls are large enough to tap', async ({ page }, testInfo) => {
   }
 })
 
+test('track list becomes visible when scrolled into view', async ({ page }) => {
+  await page.goto('/club/tracks')
+
+  const articles = page.locator('main article')
+  await expect(articles).toHaveCount(5)
+
+  // The tracks are staggered behind a reveal: make sure scrolling actually
+  // brings them in instead of leaving the page blank.
+  await page.evaluate(() => window.scrollTo(0, 600))
+  await expect
+    .poll(() => articles.evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity)))
+    .toEqual(['1', '1', '1', '1', '1'])
+})
+
 test('gallery photos open by keyboard and return focus', async ({ page }) => {
   await page.goto('/club/gallery')
 

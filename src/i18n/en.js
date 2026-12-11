@@ -443,8 +443,7 @@ export default {
       servicesCta: 'All services',
       projectsEyebrow: 'Projects',
       projectsTitle: 'Real things, already shipped.',
-      projectsLead:
-        'The projects below come from the club and its team. Start-up references will be added here.',
+      projectsLead: 'The projects below come from the club and its team.',
       projectsCta: 'See the projects',
       whyEyebrow: 'Why us',
       whyTitle: 'The same standards as a hackathon.',
